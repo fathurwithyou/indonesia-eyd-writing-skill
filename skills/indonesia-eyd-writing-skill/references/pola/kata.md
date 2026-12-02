@@ -165,10 +165,11 @@ Bentuk lain yang sering keliru: `praktik` (bukan `praktek`), `subjek` (bukan `su
 
 ## 5. Jargon dan istilah asing
 
-- Pertahankan istilah teknis yang memang dipakai pembaca.
-- Jelaskan istilah asing pada kemunculan pertama jika pembaca awam.
-- Jangan mengganti istilah asing secara mekanis jika padanan Indonesianya janggal atau jarang dipakai.
-- Jangan menumpuk jargon untuk membuat tulisan terasa ilmiah.
+- Pertahankan istilah yang sehari-hari dipakai pembaca, misalnya login, email, file, link, download, upload, update, error, meeting, deadline, feedback, review, draft, template, dashboard, online, software.
+- Pakai padanan Indonesia hanya jika memang sudah umum (contoh: pengguna, peranti lunak di dokumen resmi). Jika ragu, pakai istilah yang dipakai pembaca.
+- Tulis istilah asing dengan huruf miring bila perlu, dan jelaskan sekali saat pertama muncul jika pembaca mungkin belum tahu.
+- Jangan menumpuk jargon supaya tulisan terdengar ilmiah.
+- Kata mengawang seperti `sinergi`, `holistik`, dan `optimalisasi` diganti dengan hal konkret: siapa, melakukan apa, hasilnya apa.
 
 ## 6. Daftar periksa
 

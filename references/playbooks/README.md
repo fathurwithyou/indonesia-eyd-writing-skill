@@ -1,10 +1,10 @@
 # Playbook Tugas
 
-Playbook adalah langkah kerja untuk satu jenis tugas. Pilih satu playbook, lalu ikuti langkahnya. Untuk tugas kecil, langkahnya boleh diringkas, tetapi kriteria selesainya tetap.
+Playbook adalah langkah kerja untuk satu jenis tugas. Pilih satu, lalu ikuti langkahnya. Untuk tugas kecil, langkahnya boleh diringkas, tetapi syarat selesainya tetap dipenuhi.
 
 | Playbook | Gunakan saat | Keluaran |
 | --- | --- | --- |
-| [brief.md](brief.md) | Permintaan masih kabur atau proyeknya besar | Brief yang bisa diperiksa |
+| [brief.md](brief.md) | Permintaan masih kabur atau proyeknya besar | Brief yang bisa dicek |
 | [proofread.md](proofread.md) | Hanya ejaan dan tanda baca | Naskah + daftar koreksi |
 | [line-edit.md](line-edit.md) | Kalimat dan kata perlu dirapikan, struktur tetap | Naskah + catatan singkat |
 | [structural-edit.md](structural-edit.md) | Alur, urutan, atau batas paragraf perlu diubah | Naskah + ringkasan perubahan |
@@ -12,7 +12,7 @@ Playbook adalah langkah kerja untuk satu jenis tugas. Pilih satu playbook, lalu 
 | [draft.md](draft.md) | Menulis baru dari bahan atau outline | Draf lengkap |
 | [research-write.md](research-write.md) | Proposal, laporan, abstrak, artikel ilmiah | Naskah riset |
 | [review.md](review.md) | Audit read-only, tanpa menyunting | Tabel temuan |
-| [explain-rule.md](explain-rule.md) | Menjelaskan kaidah EYD/tata bahasa | Penjelasan + sumber |
+| [explain-rule.md](explain-rule.md) | Menjelaskan aturan EYD atau tata bahasa | Penjelasan + sumber |
 
 ## Bedakan tugas
 
@@ -30,4 +30,4 @@ Playbook adalah langkah kerja untuk satu jenis tugas. Pilih satu playbook, lalu 
 
 Jika tidak ada playbook yang cocok, pilih `draft.md` atau `review.md` sesuai keluaran yang diminta, lalu catat asumsinya. Jangan memaksakan playbook yang tidak relevan.
 
-Setiap playbook menyebut profil genre, berkas `pola/` yang relevan, dan prinsip yang perlu dijaga.
+Setiap playbook menyebut panduan jenis tulisan, berkas `pola/` yang relevan, dan prinsip yang perlu dijaga.

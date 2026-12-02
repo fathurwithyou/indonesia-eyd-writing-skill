@@ -24,6 +24,7 @@ VERBATIM = re.compile(r"\\begin\{(verbatim\*?|lstlisting|minted)\}")
 
 CHECK_HEADING = re.compile(r"^ {0,3}#{1,6}\s")
 CHECK_BLOCKQUOTE = re.compile(r"^\s*>")
+QUOTED = re.compile(r'"[^"\n]+"|“[^”\n]+”')
 SENTENCE = re.compile(r"[^.!?]+[.!?]*")
 YANG = re.compile(r"\byang\b", re.IGNORECASE)
 SEHINGGA = re.compile(r"\bsehingga\b", re.IGNORECASE)
@@ -262,8 +263,10 @@ def check_lines(lines):
     """Return candidate pattern findings for (line number, text) pairs."""
     findings = []
     seen = set()
+    shown = [""]  # baris asli untuk cuplikan; teks dalam tanda petik tidak diperiksa
 
     def add(pola, status, number, line, start, end, saran):
+        line = shown[0]
         key = (pola, number, start)
         if key in seen:
             return
@@ -283,7 +286,8 @@ def check_lines(lines):
             continue
         if CHECK_HEADING.match(raw_line) or CHECK_BLOCKQUOTE.match(raw_line):
             continue
-        line = URL.sub("", raw_line)
+        shown[0] = URL.sub("", raw_line)
+        line = QUOTED.sub(lambda m: " " * len(m.group()), shown[0])
 
         for pola, status, regex, saran in LINE_CHECKS:
             for match in regex.finditer(line):

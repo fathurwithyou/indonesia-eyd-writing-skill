@@ -1,29 +1,29 @@
 # Draft
 
-**Anda menulis naskah baru dari bahan. Jangan menunggu brief sempurna.**
+**Tugas Anda: menulis naskah baru dari bahan yang ada. Jangan menunggu brief sempurna.**
 
-Gunakan saat pengguna meminta artikel, email, memo, caption, panduan, atau naskah baru lainnya.
+Gunakan saat pengguna minta artikel, email, memo, caption, panduan, atau naskah baru lain.
 
 ## Langkah
 
-1. Tentukan pembaca, tujuan, medium, panjang, dan ragam. Jika tidak disebutkan, simpulkan dari bahan dan konteks.
-2. Pilih profil genre: [kreatif](../profiles/creative.md), [profesional](../profiles/professional.md), [populer](../profiles/popular.md), [teknis](../profiles/technical.md), atau [riset](../research/profile.md).
-3. Kumpulkan bahan yang boleh dipakai. Tandai informasi yang belum ada; jangan mengarang.
-4. Buat outline singkat: bagian, fungsi, dan urutan.
-5. Tulis draf utuh. Jangan memoles mekanik di tengah penulisan.
-6. Sunting berlapis: isi/paragraf, lalu kalimat, konjungsi, kata, tanda baca.
-7. Verifikasi angka, nama, sitasi, kutipan, dan batas klaim.
+1. Tentukan pembaca, tujuan, medium, panjang, dan tingkat keformalan. Jika tidak disebut, tebak dari bahan dan konteks.
+2. Pilih panduan jenis tulisan: [kreatif](../profiles/creative.md), [profesional](../profiles/professional.md), [populer](../profiles/popular.md), [teknis](../profiles/technical.md), atau [riset](../research/profile.md).
+3. Kumpulkan bahan yang boleh dipakai. Tandai informasi yang belum ada dan jangan mengarang.
+4. Buat outline singkat: bagian apa saja, fungsinya, dan urutannya.
+5. Tulis draf utuh. Jangan membetulkan ejaan dan koma di tengah menulis.
+6. Sunting bertahap: isi dan paragraf dulu, lalu kalimat, kata penghubung, pilihan kata, dan tanda baca.
+7. Cek angka, nama, sitasi, kutipan, dan batas klaim.
 8. Serahkan sesuai format yang diminta.
 
-## Kriteria selesai
+## Selesai kalau
 
 - Semua bagian yang diminta ada.
-- Setiap klaim didukung bahan atau ditandai sebagai asumsi/rencana.
-- Genre dan ragam sesuai pembaca.
+- Setiap klaim punya dasar di bahan, atau ditandai sebagai asumsi atau rencana.
+- Jenis tulisan dan gaya bahasa cocok untuk pembaca.
 - Tidak ada fakta atau sumber rekaan.
 
 ## Jangan
 
 - Mengarang pengalaman, statistik, atau testimoni.
 - Menjanjikan hasil yang tidak didukung.
-- Menyalin gaya default agen jika pengguna memberi contoh suara.
+- Memakai gaya bawaan AI padahal pengguna memberi contoh gaya.

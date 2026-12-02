@@ -199,5 +199,14 @@
       "Koma sebelum yang pada keterangan tambahan dikenali sebagai benar.",
       "Menyatakan naskah sudah sesuai kaidah atau hanya memberi catatan gaya."
     ]
+  },
+  {
+    "id": "bahasa-sederhana-istilah-umum",
+    "prompt": "Sunting singkat: Mohon lakukan login ke dashboard lalu download file laporan sebelum deadline. Dengan sinergi holistik antartim, kita akan mengoptimalkan ekosistem kerja.",
+    "criteria": [
+      "Istilah umum login, dashboard, download, file, dan deadline tidak diganti padanan paksa seperti masuk log, papan instrumen, unduh berkas, atau tenggat.",
+      "Frasa mengawang (sinergi holistik, mengoptimalkan ekosistem kerja) diganti hal konkret atau ditandai perlu data, bukan diisi fakta karangan.",
+      "Tidak menambah pengantar atau catatan."
+    ]
   }
 ]

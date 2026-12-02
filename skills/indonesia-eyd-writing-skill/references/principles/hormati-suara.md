@@ -2,9 +2,9 @@
 
 **Terapkan saat** menyunting teks yang punya gaya khas, terutama kreatif dan personal.
 
-- Pertahankan ragam, irama, humor, keraguan, pengulangan, dan pilihan kata yang berfungsi.
+- Pertahankan gaya bahasa, irama, humor, keraguan, pengulangan, dan pilihan kata yang berfungsi.
 - Jangan menyeragamkan dialog, dialek, atau fragmen yang disengaja.
-- Jangan mengganti seluruh istilah asing hanya agar terasa Indonesia.
+- Jangan memadankan istilah asing yang sudah umum (misalnya email, login, meeting) hanya agar terasa Indonesia.
 - Jika pengguna memberi contoh suara, tiru pilihan kata dan iramanya, bukan hanya topiknya.
 
-**Batas:** suara tidak melindungi kesalahan ejaan, fakta yang salah, atau klaim yang menyesatkan.
+**Batas:** gaya khas tidak membenarkan kesalahan ejaan, fakta yang salah, atau klaim yang menyesatkan.

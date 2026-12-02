@@ -1,29 +1,29 @@
 # Brief
 
-**Anda memiliki kejelasan brief. Jangan menulis naskah dulu.**
+**Tugas Anda: memperjelas permintaan. Jangan menulis naskah dulu.**
 
-Gunakan saat permintaan kabur, proyeknya besar, atau ada beberapa arah yang mungkin. Brief yang jelas lebih murah daripada draf yang salah arah.
+Gunakan saat permintaan kabur, proyeknya besar, atau ada beberapa arah yang mungkin. Brief yang jelas lebih hemat waktu daripada draf yang salah arah.
 
 ## Langkah
 
 1. Tulis ulang tujuan dalam satu atau dua kalimat. Sebutkan pembaca, medium, dan hasil yang diminta.
-2. Tulis kriteria berhasil. Contoh: "pembaca awam paham dalam sekali baca", "klaim tidak melampaui data", "maksimal 150 kata".
+2. Tulis ukuran berhasil. Contoh: "pembaca awam paham dalam sekali baca", "klaim tidak melampaui data", "maksimal 150 kata".
 3. Catat bahan yang tersedia dan yang tidak tersedia. Jangan mengisi celah dengan fakta rekaan.
-4. Catat batasan gaya: ragam, sapaan, istilah yang harus dipertahankan, pola yang tidak disukai.
+4. Catat batasan gaya: formal atau santai, sapaan, istilah yang harus dipertahankan, pola yang tidak disukai.
 5. Jika ada informasi yang benar-benar mengubah arah, ajukan satu pertanyaan. Jika tidak, nyatakan asumsi dan lanjut.
-6. Jika perlu, pertajam dengan empat pertanyaan:
-   - Apa yang akan dilakukan editor berpengalaman yang belum diminta?
-   - Bahan mentah apa yang seharusnya menjadi titik mula?
-   - Metode apa yang dipakai: outline, reverse outline, uji baca, cek sumber?
-   - Apa yang bisa membuktikan hasilnya benar selain perasaan penulis?
+6. Jika perlu, tanyakan ke diri sendiri:
+   - Apa yang akan dilakukan editor berpengalaman walau belum diminta?
+   - Bahan apa yang jadi titik awal?
+   - Bagaimana mengeceknya: outline, uji baca, cek sumber?
+   - Bukti apa yang menunjukkan hasilnya benar, selain perasaan penulis?
 7. Serahkan brief. Jangan menulis naskah kecuali diminta.
 
-## Kriteria selesai
+## Selesai kalau
 
-- Tujuan, pembaca, medium, dan kriteria berhasil jelas.
+- Tujuan, pembaca, medium, dan ukuran berhasil jelas.
 - Bahan yang boleh dipakai dan yang tidak ada sudah dicatat.
 - Asumsi ditulis, bukan disembunyikan.
-- Tidak ada pertanyaan yang bisa dijawab dengan membaca bahan.
+- Tidak ada pertanyaan yang jawabannya sebenarnya ada di bahan.
 
 ## Jangan
 

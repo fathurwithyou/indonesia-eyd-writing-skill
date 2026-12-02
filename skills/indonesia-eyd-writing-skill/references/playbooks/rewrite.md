@@ -1,29 +1,29 @@
 # Rewrite
 
-**Anda menulis versi baru dari brief. Bahan lama adalah sumber, bukan cetakan.**
+**Tugas Anda: menulis versi baru. Naskah lama hanya bahan, jangan disalin.**
 
-Gunakan saat pengguna meminta "tulis ulang", "ubah menjadi artikel", "buat versi untuk pembaca lain", atau "ringkas dengan kata sendiri".
+Gunakan saat pengguna bilang "tulis ulang", "ubah jadi artikel", "buat versi untuk pembaca lain", atau "ringkas pakai kata sendiri".
 
 ## Langkah
 
-1. Tulis ulang brief: tujuan, pembaca, medium, panjang, ragam, dan hal yang harus dipertahankan.
-2. Ekstrak bahan yang wajib masuk: fakta, angka, nama, istilah, kutipan, dan batas klaim.
-3. Buat outline baru. Jangan mempertahankan urutan lama hanya karena sudah ada.
-4. Tulis draf baru. Jangan menyalin kalimat lama kecuali kutipan atau istilah yang harus persis.
-5. Bandingkan draf dengan bahan: apakah ada fakta yang hilang, berubah, atau ditambah?
+1. Tulis ringkasan permintaan: tujuan, pembaca, medium, panjang, formal atau santai, dan hal yang harus dipertahankan.
+2. Catat bahan yang wajib masuk: fakta, angka, nama, istilah, kutipan, dan batas klaim.
+3. Buat outline baru. Jangan pakai urutan lama hanya karena sudah ada.
+4. Tulis draf baru. Jangan salin kalimat lama, kecuali kutipan atau istilah yang harus persis.
+5. Bandingkan draf dengan bahan: adakah fakta yang hilang, berubah, atau ditambah?
 6. Periksa dengan [pola/README.md](../pola/README.md) sesuai kebutuhan.
-7. Jalankan `naskah.py check` jika tersedia. Baca ulang sebagai pembaca sasaran.
-8. Serahkan naskah. Jika ada keputusan editorial, sebutkan singkat.
+7. Jalankan `naskah.py check` jika bisa. Baca ulang seperti pembaca yang dituju.
+8. Serahkan naskah. Jika ada keputusan penting, sebutkan singkat.
 
-## Kriteria selesai
+## Selesai kalau
 
-- Brief terpenuhi.
-- Semua fakta, angka, nama, dan batas klaim dari bahan tetap ada atau sengaja dihilangkan dengan alasan.
+- Permintaan terpenuhi.
+- Semua fakta, angka, nama, dan batas klaim dari bahan tetap ada, atau dibuang dengan alasan yang jelas.
 - Tidak ada fakta, sumber, atau kutipan baru.
-- Suara dan ragam sesuai brief, bukan suara default agen.
+- Gaya penulisan sesuai permintaan, bukan gaya bawaan AI.
 
 ## Jangan
 
 - Menambah fakta agar tulisan lebih lancar.
 - Mengubah hubungan sebab-akibat atau tingkat kepastian.
-- Menyalin struktur lama tanpa memeriksa apakah masih cocok.
+- Memakai urutan lama tanpa mengecek apakah masih cocok.

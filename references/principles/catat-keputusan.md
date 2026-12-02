@@ -1,6 +1,6 @@
 # Catat Keputusan
 
-**Terapkan saat** naskah panjang, banyak bagian, atau pengguna meminta jejak audit.
+**Terapkan saat** naskah panjang, banyak bagian, atau pengguna minta catatan perubahan.
 
 - Catat keputusan editorial yang mengubah isi, struktur, atau klaim.
 - Sertakan alasan dan bukti: baris, sumber, atau aturan.

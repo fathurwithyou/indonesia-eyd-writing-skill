@@ -1,6 +1,6 @@
 # Prinsip
 
-Aturan bernama untuk keputusan yang sering muncul saat menulis dan menyunting. Baca leaf saat prinsip benar-benar dipakai; jangan mengutip nama prinsip tanpa membaca aturannya.
+Prinsip adalah pegangan singkat untuk keputusan yang sering muncul saat menulis dan menyunting. Buka berkasnya saat benar-benar memakai prinsip itu, dan jangan sebut nama prinsip tanpa membaca isinya.
 
 | Prinsip | Terapkan saat | Berkas |
 | --- | --- | --- |
@@ -16,4 +16,4 @@ Aturan bernama untuk keputusan yang sering muncul saat menulis dan menyunting. B
 | Ubah Aturan Jadi Alat | Koreksi yang sama muncul dua kali | [ubah-aturan-jadi-alat.md](ubah-aturan-jadi-alat.md) |
 | Catat Keputusan | Naskah panjang atau audit | [catat-keputusan.md](catat-keputusan.md) |
 
-Prinsip tidak menggantikan kaidah EYD atau contoh di `pola/`. Prinsip membantu memilih sikap saat aturan tidak menjawab. Untuk contoh dan penjelasan yang lebih panjang, lihat [prinsip editorial](../editorial/principles.md).
+Prinsip tidak menggantikan kaidah EYD atau contoh di `pola/`. Prinsip membantu memutuskan saat aturan tidak memberi jawaban. Untuk contoh dan penjelasan yang lebih panjang, lihat [prinsip editorial](../editorial/principles.md).

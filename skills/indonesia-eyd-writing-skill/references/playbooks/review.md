@@ -1,33 +1,33 @@
 # Review
 
-**Anda hanya melaporkan. Jangan menyunting.**
+**Tugas Anda: melaporkan temuan saja. Jangan menyunting.**
 
-Gunakan saat pengguna meminta audit, penilaian, atau second opinion. Jika host mendukung subagen, gunakan [reviewer](../../agents/reviewer.md) agar review read-only dan temuan berbukti.
+Gunakan saat pengguna minta audit, penilaian, atau second opinion. Jika bisa memakai subagen, pakai [reviewer](../../agents/reviewer.md) supaya review hanya membaca (read-only) dan setiap temuan ada buktinya.
 
 ## Langkah
 
-1. Tulis ulang maksud naskah dan pembaca sasaran.
-2. Baca naskah terhadap brief, profil genre, dan [pola/README.md](../pola/README.md).
+1. Tulis maksud naskah dan siapa pembacanya.
+2. Baca naskah terhadap brief, panduan jenis tulisan, dan [pola/README.md](../pola/README.md).
 3. Kumpulkan temuan. Setiap temuan memuat:
    - baris atau kutipan persis;
-   - pola/kaidah yang dilanggar;
-   - dampak pada pembaca atau makna;
+   - pola atau aturan yang dilanggar, beserta statusnya (Kaidah, Saran, atau Periksa);
+   - akibatnya bagi pembaca atau makna;
    - saran perbaikan yang tidak mengubah fakta.
-4. Urutkan temuan: yang mengubah makna atau melanggar kaidah lebih dulu, gaya belakangan.
+4. Urutkan temuan: yang mengubah makna atau melanggar aturan lebih dulu, soal gaya belakangan.
 5. Jangan menulis ulang naskah. Jangan menambal temuan dengan draf baru.
 6. Jika tidak ada temuan, katakan "Tidak ada temuan" dan sebutkan apa yang sudah diperiksa.
-7. Serahkan tabel temuan dan ringkasan singkat.
+7. Serahkan tabel temuan dan ringkasan singkat (dua sampai tiga kalimat).
 
-## Kriteria selesai
+## Selesai kalau
 
-- Setiap temuan punya bukti teks.
-- Tidak ada temuan yang hanya berdasarkan selera tanpa aturan.
+- Setiap temuan punya kutipan dari naskah.
+- Tidak ada temuan yang hanya soal selera tanpa aturan.
 - Tidak ada suntingan atau fakta baru.
-- Temuan yang tidak penting tidak dimasukkan.
+- Temuan sepele tidak dimasukkan.
 
 ## Jangan
 
-- Memberi komentar "kurang enak" tanpa alasan.
+- Menulis komentar "kurang enak" tanpa alasan.
 - Mengubah naskah.
 - Mengarang aturan atau sumber.
-- Menilai apakah teks ditulis AI.
+- Menebak apakah teks ditulis AI.

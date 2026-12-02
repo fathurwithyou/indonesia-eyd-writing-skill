@@ -2,9 +2,9 @@
 
 **Terapkan saat** menilai pola generik, gaya, atau "terasa seperti AI".
 
-- Nilai polanya: frasa kosong, klaim berlebih, struktur berulang, atau nada yang tidak sesuai.
+- Nilai polanya: frasa kosong, klaim berlebihan, susunan yang berulang-ulang, atau nada yang tidak cocok.
 - Jangan menyimpulkan siapa atau apa yang menulis teks.
 - Jangan menjanjikan deteksi AI atau lolos detektor.
-- Sebutkan perbaikan yang bisa diperiksa, bukan tuduhan.
+- Sebut perbaikan yang bisa dicek, bukan tuduhan.
 
 **Batas:** pola generik boleh disebut sebagai masalah gaya, bukan bukti asal teks.

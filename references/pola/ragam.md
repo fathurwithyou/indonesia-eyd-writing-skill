@@ -67,8 +67,8 @@ Hedging yang berlebihan melemahkan tulisan. Pilih satu:
 ## 5. Jargon
 
 - Pertahankan istilah yang dipakai pembaca.
-- Jelaskan istilah asing atau teknis pada kemunculan pertama.
-- Jangan mengganti istilah teknis dengan padanan yang jarang dipakai hanya agar terasa Indonesia.
+- Jelaskan istilah asing atau teknis sekali saat pertama muncul.
+- Jangan memadankan istilah yang sudah umum (login, email, file, meeting, deadline, dan sejenisnya) hanya agar terasa Indonesia. Pakai padanan hanya jika memang sudah lazim.
 - Jangan menambah jargon untuk membuat tulisan terasa ilmiah.
 
 ## 6. Pembuka dan penutup
