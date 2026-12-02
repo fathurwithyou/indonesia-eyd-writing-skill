@@ -1,19 +1,19 @@
-# Tanda Baca dan Hubungan Klausa
+# Tanda Baca
 
 ## Kapan dibuka
 
-Saat memeriksa koma, titik koma, titik dua, tanda pisah, atau petik; saat satu kalimat terasa penuh jeda; saat ragu apakah koma perlu sebelum `yang`, `sehingga`, atau `tetapi`.
+Saat memeriksa koma, titik koma, titik dua, tanda pisah, atau tanda petik; saat satu kalimat banyak jedanya; saat ragu apakah koma perlu sebelum `yang`, `sehingga`, atau `tetapi`.
 
 ## Prinsip
 
-Koma mengikuti hubungan antarklausa, bukan panjang napas. Tentukan dulu mana induk kalimat dan mana anak kalimat, lalu pilih tanda bacanya. Jangan menambah koma agar kalimat "terasa enak" jika hubungan klausanya tidak berubah.
+Koma mengikuti hubungan antarbagian kalimat, bukan panjang napas. Tentukan dulu mana bagian utama (induk kalimat, yang bisa berdiri sendiri) dan mana bagian tambahan (anak kalimat, yang diawali `karena`, `jika`, `agar`, dan sejenisnya), lalu pilih tanda bacanya. Jangan menambah koma hanya agar kalimat "terasa enak".
 
 ## 1. Koma sebelum anak kalimat
 
 EYD V, Tanda Koma angka 3 dan 4:
 
-- Anak kalimat yang mendahului induk kalimat dipisahkan dengan koma.
-- Koma tidak dipakai jika induk kalimat mendahului anak kalimat.
+- Jika anak kalimat ada di depan induk kalimat, beri koma di antaranya.
+- Jika induk kalimat ada di depan, jangan pakai koma.
 
 Contoh EYD:
 
@@ -22,19 +22,19 @@ Contoh EYD:
 - `Karena baik hati, dia mempunyai banyak teman.`
 - `Dia mempunyai banyak teman karena baik hati.`
 
-Konsekuensinya untuk pola yang sering muncul:
+Akibatnya untuk pola yang sering muncul:
 
-| Pola | Status | Tindakan |
+| Pola | Status | Yang dilakukan |
 | --- | --- | --- |
-| `, sehingga` | Kaidah | Hapus koma jika induk mendahului anak. Contoh: `Dokumen disimpan dalam format biner sehingga pencarian menjadi cepat.` |
-| `, karena` | Kaidah | Hapus koma jika induk mendahului anak. |
-| `, jika / , kalau / , apabila` | Kaidah | Hapus koma jika induk mendahului anak. |
-| `, agar / , supaya` | Kaidah | Hapus koma jika induk mendahului anak. |
-| `, walaupun / , meskipun` | Kaidah | Hapus koma jika induk mendahului anak. |
-| `, ketika / , saat / , setelah / , sebelum` | Kaidah | Hapus koma jika induk mendahului anak. |
+| `, sehingga` | Kaidah | Hapus koma jika induk kalimat di depan. Contoh: `Dokumen disimpan dalam format biner sehingga pencarian menjadi cepat.` |
+| `, karena` | Kaidah | Hapus koma jika induk kalimat di depan. |
+| `, jika / , kalau / , apabila` | Kaidah | Hapus koma jika induk kalimat di depan. |
+| `, agar / , supaya` | Kaidah | Hapus koma jika induk kalimat di depan. |
+| `, walaupun / , meskipun` | Kaidah | Hapus koma jika induk kalimat di depan. |
+| `, ketika / , saat / , setelah / , sebelum` | Kaidah | Hapus koma jika induk kalimat di depan. |
 | `, bahwa` | Kaidah | Hapus koma. `Dia mengatakan bahwa...` bukan `Dia mengatakan, bahwa...` |
 | `, tetapi / , melainkan / , sedangkan` | Kaidah | Koma justru wajib. Jangan hapus. |
-| `, namun` | Saran | `namun` adalah penghubung antarkalimat. Ganti `tetapi` atau pecah kalimat. |
+| `, namun` | Saran | `namun` dipakai di awal kalimat baru. Ganti dengan `tetapi` atau pecah kalimat. |
 | `, sementara` | Periksa | Jika bermakna `sedangkan`, koma boleh. Jika bermakna `ketika`, hapus koma. |
 
 Contoh perbaikan:
@@ -45,50 +45,50 @@ Contoh perbaikan:
 - Sebelum: `Dia pergi, karena hujan.`
 - Sesudah: `Dia pergi karena hujan.`
 
-Jika hubungannya longgar dan perlu ditegaskan, pecah kalimat. Jangan mengganti koma dengan tanda hubung.
+Jika hubungan dua bagian itu longgar, pecah jadi dua kalimat. Jangan mengganti koma dengan tanda hubung.
 
 ## 2. Koma sebelum `yang`
 
-EYD V, Tanda Koma angka 13: koma mengapit **keterangan tambahan atau keterangan aposisi**, bukan **keterangan pewatas**.
+EYD V, Tanda Koma angka 13: koma mengapit **keterangan tambahan** (informasi yang boleh dibuang tanpa mengubah maksud), bukan **keterangan pembatas** (informasi yang menentukan benda mana yang dimaksud).
 
 Contoh EYD:
 
-- `Siswa yang lulus dengan nilai tinggi akan diterima di perguruan tinggi itu tanpa tes.` — klausa `yang lulus dengan nilai tinggi` membatasi siswa mana yang dimaksud. Tanpa koma.
+- `Siswa yang lulus dengan nilai tinggi akan diterima di perguruan tinggi itu tanpa tes.` — bagian `yang lulus dengan nilai tinggi` menentukan siswa mana yang dimaksud. Tanpa koma.
 - `Soekarno, Presiden I Republik Indonesia, merupakan salah seorang pendiri Gerakan Nonblok.` — keterangan tambahan diapit koma.
 
 Uji praktis:
 
-1. Buang klausa `yang`.
+1. Buang bagian yang diawali `yang`.
 2. Apakah rujukannya masih jelas dan tetap sama?
-3. Jika ya, klausa itu keterangan tambahan: koma boleh dipakai.
-4. Jika tidak, klausa itu pewatas: jangan pakai koma.
+3. Jika ya, bagian itu keterangan tambahan: koma boleh dipakai.
+4. Jika tidak, bagian itu pembatas: jangan pakai koma.
 
 Contoh:
 
-- `Laporan itu, yang terbit pada 2020, sudah usang.` — `laporan itu` sudah jelas; klausa hanya menambah informasi. Koma tepat.
-- `Laporan yang terbit pada 2020 sudah usang.` — klausa membatasi laporan mana. Tanpa koma.
-- `Rumah seniman yang antik itu dijual murah.` — ambigu: yang antik rumahnya atau senimannya? Perbaiki urutan kata, bukan hanya koma.
+- `Laporan itu, yang terbit pada 2020, sudah usang.` — `laporan itu` sudah jelas; bagian `yang terbit pada 2020` hanya menambah informasi. Koma tepat.
+- `Laporan yang terbit pada 2020 sudah usang.` — bagian itu menentukan laporan mana. Tanpa koma.
+- `Rumah seniman yang antik itu dijual murah.` — bisa dibaca dua cara: yang antik rumahnya atau senimannya? Perbaiki urutan kata, bukan hanya koma.
 
-Jika ragu, pilih bacaan pewatas dan hilangkan koma. Koma yang tidak perlu membuat klausa penting terlihat seperti tambahan yang bisa dibuang.
+Jika ragu, anggap sebagai pembatas dan hilangkan koma. Koma yang tidak perlu membuat informasi penting terlihat seperti tambahan yang boleh dibuang.
 
-Pola `..., yang membuat...` (klausa yang merujuk seluruh kalimat sebelumnya) tidak selalu salah, tetapi sering membuat kalimat panjang. Pecah menjadi dua kalimat jika hubungannya bisa berdiri sendiri.
+Pola `..., yang membuat...` (`yang` yang merujuk ke seluruh isi kalimat sebelumnya) tidak selalu salah, tetapi sering membuat kalimat panjang. Pecah menjadi dua kalimat jika hubungannya bisa berdiri sendiri.
 
 ## 3. Koma dalam perincian
 
 - Dua unsur: tanpa koma sebelum `dan`/`atau`. Contoh: `Buku dan majalah.`
 - Tiga unsur atau lebih: koma sebelum `dan`/`atau` pada unsur terakhir. Contoh: `Buku, majalah, dan jurnal.`
-- Jangan memakai koma untuk menggabungkan dua klausa utama yang bisa berdiri sendiri. Itu comma splice; gunakan titik atau konjungsi yang tepat.
+- Jangan memakai koma saja untuk menyambung dua kalimat yang masing-masing bisa berdiri sendiri (comma splice). Pakai titik atau kata penghubung yang tepat.
 
 ## 4. Titik koma
 
 Titik koma dipakai untuk:
 
-- memisahkan klausa setara yang sudah cukup panjang;
+- memisahkan bagian kalimat yang setara dan sudah cukup panjang;
 - memisahkan butir perincian yang sudah memakai koma.
 
 Contoh: `Sore itu cuaca cerah; sejumlah keluarga tampak bersantai; para pedagang baru menggelar dagangannya.`
 
-Jangan memakai titik koma sebagai koma yang lebih "mahal".
+Jangan memakai titik koma hanya supaya terlihat lebih formal.
 
 ## 5. Titik dua
 
@@ -100,7 +100,7 @@ Titik dua dipakai setelah pernyataan lengkap yang diikuti perincian atau penjela
 
 ## 6. Tanda pisah dan tanda hubung
 
-- **Tanda pisah** (—) mengapit keterangan tambahan atau memberi jeda tegas. Jangan dipakai sebagai pengganti koma di setiap kalimat.
+- **Tanda pisah** (—) mengapit keterangan tambahan atau memberi jeda yang tegas. Jangan dipakai sebagai pengganti koma di setiap kalimat.
 - **Tanda hubung** (-) dipakai pada kata ulang, gabungan kata, dan pemenggalan kata. Jangan dipakai sebagai tanda pisah.
 - Jika tanda pisah muncul lebih dari sekali dalam satu paragraf, pertimbangkan memecah kalimat.
 
@@ -113,10 +113,10 @@ Titik dua dipakai setelah pernyataan lengkap yang diikuti perincian atau penjela
 
 ## 8. Daftar periksa
 
-- Apakah setiap koma sebelum anak kalimat sudah diperiksa arah klausanya?
-- Apakah koma sebelum `yang` benar-benar keterangan tambahan?
+- Apakah setiap koma sebelum anak kalimat sudah dicek: induk kalimat di depan atau di belakang?
+- Apakah koma sebelum `yang` benar-benar untuk keterangan tambahan?
 - Apakah koma sebelum `tetapi`/`sedangkan`/`melainkan` tetap ada?
-- Apakah tidak ada dua klausa utama yang disambung dengan koma saja?
+- Apakah tidak ada dua kalimat utuh yang disambung dengan koma saja?
 - Apakah titik dua dipakai setelah pernyataan lengkap, bukan setelah `yaitu`?
 - Apakah kutipan, angka, dan nama tetap utuh?
 

@@ -1,4 +1,4 @@
-# Paragraf dan Kohesi
+# Paragraf dan Keterkaitan Antarkalimat
 
 ## Kapan dibuka
 
@@ -10,7 +10,7 @@ Satu paragraf membawa satu gagasan utama. Kalimat-kalimat di dalamnya bekerja un
 
 ## 1. Kalimat topik
 
-Letakkan gagasan utama di awal, kecuali ada alasan retoris untuk menundanya.
+Letakkan gagasan utama di awal, kecuali ada alasan gaya untuk menundanya.
 
 - Lemah: `Ada berbagai faktor. Faktor pertama adalah harga. Faktor kedua adalah kualitas. Faktor ketiga adalah layanan.`
 - Lebih jelas: `Harga, kualitas, dan layanan menentukan keputusan pembelian. Harga menjadi pertimbangan pertama...`
@@ -47,12 +47,12 @@ Jika dua paragraf berturut-turut dimulai dengan transisi yang sama, periksa apak
 
 ## 4. Rujukan
 
-`Hal ini`, `tersebut`, `itu`, `mereka`, dan `nya` harus menunjuk satu anteseden yang jelas.
+`Hal ini`, `tersebut`, `itu`, `mereka`, dan `nya` harus menunjuk satu benda atau orang yang jelas.
 
 - Kabur: `Kebijakan itu gagal. Hal ini mengecewakan banyak pihak.`
 - Jelas: `Kebijakan itu gagal. Kegagalan tersebut mengecewakan banyak pihak.`
 
-Jika ada dua kandidat anteseden, ulangi nomina kuncinya. Jangan membuat pembaca menebak.
+Jika ada dua benda yang bisa dirujuk oleh `hal ini` atau `tersebut`, ulangi kata bendanya. Jangan membuat pembaca menebak.
 
 ## 5. Pengulangan
 

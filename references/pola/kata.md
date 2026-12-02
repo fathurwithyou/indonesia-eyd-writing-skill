@@ -39,9 +39,9 @@ Eufemisme dipakai untuk menjaga kesopanan, bukan untuk menyembunyikan fakta.
 - `kendaraan` generik; `mobil`, `motor`, `bus` spesifik.
 - Kata abstrak seperti `keadilan` dan `pendidikan` perlu contoh konkret jika pembaca awam.
 
-## 2. Kecermatan dan ekonomi bahasa
+## 2. Tepat dan hemat kata
 
-### Pleonasme yang lazim
+### Kata berlebihan (pleonasme) yang lazim
 
 Badan Bahasa mencatat pasangan berikut sebagai mubazir. Pilih salah satu.
 
@@ -147,18 +147,18 @@ Bentuk lain yang sering keliru: `praktik` (bukan `praktek`), `subjek` (bukan `su
 | `adalah` / `ialah` | `adalah` untuk definisi; `ialah` untuk penjelasan | `Logam ialah benda...` |
 | `antara lain` / `misalnya` | `antara lain` menyebut sebagian; `misalnya` memberi contoh | `Antara lain persediaan menipis.` / `Misalnya, persediaan menipis.` |
 | `dsb.` / `dll.` / `dst.` | sejenis / beragam / berurutan | `televisi, radio, dsb.` / `meja, kursi, dll.` / `Bab I, II, III, dst.` |
-| `tetapi` / `akan tetapi` / `namun` | `tetapi` intrakalimat; `akan tetapi` dan `namun` antarkalimat | `Saya ingin pergi, tetapi hujan.` / `Saya ingin pergi. Namun, hujan.` |
+| `tetapi` / `akan tetapi` / `namun` | `tetapi` di tengah kalimat; `akan tetapi` dan `namun` di awal kalimat baru | `Saya ingin pergi, tetapi hujan.` / `Saya ingin pergi. Namun, hujan.` |
 
-### Pronomina
+### Kata ganti
 
 - `saya` untuk penulis tunggal; `kami` jika penulis mewakili kelompok; `kita` melibatkan pembaca.
 - Dalam karya tulis, jangan memakai `kami` untuk menggantikan `saya` jika penulisnya satu orang.
 - Pilih satu sapaan untuk pembaca dan pakai konsisten: `Anda`, `kamu`, atau `pembaca`.
 
-## 4. Preposisi dan frasa berlebih
+## 4. Kata depan dan frasa berlebih
 
 - `membahas tentang`, `mendiskusikan tentang`, `membicarakan tentang` → cukup verbanya.
-- `maksud daripada`, `tujuan daripada` → cukup nomina + `itu`/`penelitian ini`.
+- `maksud daripada`, `tujuan daripada` → cukup kata benda + `itu`/`penelitian ini`.
 - `terbuat daripada` → `terbuat dari`.
 - `mengenai tentang` → pilih salah satu.
 - `di mana`/`yang mana` sebagai perangkai → lihat [konjungsi.md](konjungsi.md).

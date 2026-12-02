@@ -1,27 +1,27 @@
-# Konjungsi dan Hubungan Gagasan
+# Kata Penghubung
 
 ## Kapan dibuka
 
-Saat kalimat terasa disambung dengan terlalu banyak penghubung; saat ragu antara `tetapi`, `namun`, dan `akan tetapi`; saat muncul `di mana` atau `yang mana` sebagai perangkai; saat satu kalimat memuat dua penghubung yang maknanya mirip.
+Saat kalimat disambung dengan terlalu banyak penghubung; saat ragu antara `tetapi`, `namun`, dan `akan tetapi`; saat muncul `di mana` atau `yang mana` untuk menyambung kalimat; saat satu kalimat memuat dua penghubung yang maknanya mirip.
 
 ## Prinsip
 
-Konjungsi menandai hubungan: setara, bawahan, atau antarkalimat. Pilih satu penghubung untuk satu hubungan. Jangan menumpuk penghubung hanya agar kalimat terasa mengalir.
+Kata penghubung (konjungsi) menandai hubungan antarbagian: setara, bawahan, atau antarkalimat. Pilih satu penghubung untuk satu hubungan. Jangan menumpuk penghubung hanya agar kalimat terasa mengalir.
 
-## 1. Tiga kelompok yang perlu dibedakan
+## 1. Empat kelompok yang perlu dibedakan
 
 | Kelompok | Contoh | Perilaku |
 | --- | --- | --- |
-| Koordinatif | `dan`, `atau`, `tetapi`, `melainkan`, `sedangkan`, `serta` | Menghubungkan unsur setara di dalam kalimat |
-| Subordinatif | `karena`, `jika`, `kalau`, `agar`, `supaya`, `walaupun`, `meskipun`, `ketika`, `setelah`, `sebelum`, `sehingga`, `bahwa` | Membuat anak kalimat |
-| Antarkalimat | `namun`, `akan tetapi`, `oleh karena itu`, `jadi`, `dengan demikian`, `meskipun demikian` | Menghubungkan kalimat; biasanya di awal kalimat dan diikuti koma |
-| Korelatif | `tidak hanya ... tetapi juga`, `bukan ... melainkan`, `baik ... maupun`, `entah ... entah` | Berpasangan; jangan dipotong sebelah |
+| Menyambung yang setara | `dan`, `atau`, `tetapi`, `melainkan`, `sedangkan`, `serta` | Menyambung bagian yang setara di dalam satu kalimat |
+| Menambah anak kalimat | `karena`, `jika`, `kalau`, `agar`, `supaya`, `walaupun`, `meskipun`, `ketika`, `setelah`, `sebelum`, `sehingga`, `bahwa` | Membuat bagian tambahan (anak kalimat) |
+| Antarkalimat | `namun`, `akan tetapi`, `oleh karena itu`, `jadi`, `dengan demikian`, `meskipun demikian` | Menyambung dua kalimat; biasanya di awal kalimat dan diikuti koma |
+| Berpasangan | `tidak hanya ... tetapi juga`, `bukan ... melainkan`, `baik ... maupun`, `entah ... entah` | Selalu berpasangan; jangan dipakai sebelah saja |
 
 ## 2. Pasangan yang sering dipakai ganda
 
-Badan Bahasa mencontohkan pola berikut sebagai kalimat tidak efektif karena dua klausa subordinatif bertemu.
+Badan Bahasa mencontohkan pola berikut sebagai kalimat yang tidak efektif karena dua penghubung bertemu padahal satu sudah cukup.
 
-| Pola | Status | Tindakan |
+| Pola | Status | Yang dilakukan |
 | --- | --- | --- |
 | `walaupun ... tetapi` | Kaidah | Pilih `walaupun` atau `tetapi`. |
 | `meskipun ... tetapi` | Kaidah | Pilih salah satu. |
@@ -44,7 +44,7 @@ Jangan "memperbaiki" pasangan yang memang benar: `tidak hanya ... tetapi juga`, 
 
 ## 3. `di mana` dan `yang mana` sebagai perangkai
 
-Badan Bahasa mencatat pemakaian `di mana` dan `yang mana` sebagai penghubung dalam kalimat berita sebagai tidak cermat. Keduanya adalah kata tanya; dalam kalimat berita, gunakan penghubung yang sesuai atau susun ulang.
+Badan Bahasa mencatat bahwa `di mana` dan `yang mana` kurang tepat dipakai untuk menyambung kalimat berita. Keduanya kata tanya. Dalam kalimat berita, pakai penghubung lain atau susun ulang.
 
 | Sebelum | Sesudah |
 | --- | --- |
@@ -59,19 +59,19 @@ Bentuk `dimana` dan `yangmana` (tanpa spasi) tidak baku. Dalam kalimat tanya, tu
 
 ## 4. `tetapi`, `namun`, dan `akan tetapi`
 
-- `tetapi` adalah penghubung intrakalimat. Letaknya di dalam kalimat dan didahului koma: `Saya ingin pergi, tetapi hujan.`
-- `namun` dan `akan tetapi` adalah penghubung antarkalimat. Mulai kalimat baru dan ikuti dengan koma: `Saya ingin pergi. Namun, hujan.`
+- `tetapi` dipakai di tengah kalimat dan didahului koma: `Saya ingin pergi, tetapi hujan.`
+- `namun` dan `akan tetapi` dipakai di awal kalimat baru dan diikuti koma: `Saya ingin pergi. Namun, hujan.`
 - `..., namun ...` dalam satu kalimat bukan bentuk baku. Ganti dengan `tetapi` atau pecah kalimat.
 - Jangan menulis `tetapi` di awal kalimat kecuali dalam dialog atau ragam santai.
 
 ## 5. `sehingga` dan rantai akibat
 
-`sehingga` adalah konjungsi subordinatif. Jika induk kalimat mendahului anak kalimat, tidak ada koma.
+`sehingga` menambah anak kalimat. Jika induk kalimat ada di depan, jangan pakai koma.
 
 - Tepat: `Mereka terlambat sehingga tidak dapat mengikuti acara.`
 - Kurang tepat: `Mereka terlambat, sehingga tidak dapat mengikuti acara.`
 
-Rantai akibat:
+Kalau akibatnya berantai:
 
 - Satu kalimat dengan dua `sehingga` atau lebih biasanya terlalu padat. Pecah menjadi beberapa kalimat.
 - Periksa apakah setiap hubungan benar-benar akibat. Jika hanya urutan waktu, gunakan `lalu`, `kemudian`, atau kalimat baru.
@@ -79,10 +79,10 @@ Rantai akibat:
 
 `Sehingga` di awal kalimat meninggalkan anak kalimat tanpa induk. Gabungkan dengan kalimat sebelumnya atau gunakan `Akibatnya,` jika hubungan akibatnya jelas.
 
-## 6. `dan`, `serta`, dan deret klausa
+## 6. `dan`, `serta`, dan deretan bagian kalimat
 
 - `dan` untuk unsur setara; `serta` untuk unsur setara yang lebih formal.
-- Jangan merangkai banyak klausa dengan `dan` hingga kalimat kehilangan pokoknya. Pecah atau jadikan daftar.
+- Jangan merangkai banyak bagian dengan `dan` sampai kalimat kehilangan pokoknya. Pecah atau jadikan daftar.
 - Dalam perincian tiga unsur atau lebih, koma sebelum `dan`/`atau` pada unsur terakhir.
 
 ## 7. Daftar periksa
@@ -93,7 +93,7 @@ Rantai akibat:
 - Apakah `di mana`/`yang mana` benar-benar pertanyaan?
 - Apakah `namun` memulai kalimat baru dan diikuti koma?
 - Apakah setiap `sehingga` benar-benar menyatakan akibat?
-- Apakah pasangan korelatif tetap utuh?
+- Apakah penghubung yang berpasangan tetap utuh?
 
 ## Sumber
 

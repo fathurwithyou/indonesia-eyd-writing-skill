@@ -13,11 +13,11 @@ Temuan script adalah kandidat, bukan vonis. Script tidak menulis ulang naskah.
 ## Urutan periksa
 
 1. **Paragraf** — satu gagasan utama, urutan, transisi, rujukan.
-2. **Kalimat** — kelengkapan, kesejajaran, ambiguitas, panjang.
-3. **Konjungsi** — hubungan klausa, pasangan ganda, perangkai.
+2. **Kalimat** — kalimat lengkap, bentuk sejajar, makna ganda, panjang.
+3. **Konjungsi** — hubungan antarbagian kalimat, penghubung ganda, `di mana`/`yang mana`.
 4. **Kata** — ketepatan, kebakuan, pemborosan.
 5. **Tanda baca** — koma, titik koma, titik dua, pisah, petik.
-6. **Ragam** — register, klaim, pola generik.
+6. **Ragam** — tingkat keformalan, klaim, pola klise.
 
 Mekanik diperiksa terakhir karena suntingan kalimat mengubah tanda baca.
 
@@ -25,12 +25,12 @@ Mekanik diperiksa terakhir karena suntingan kalimat mengubah tanda baca.
 
 | Berkas | Fokus | ID alat yang terkait |
 | --- | --- | --- |
-| [tanda-baca.md](tanda-baca.md) | Koma dan hubungan klausa; titik koma; titik dua; pisah/hubung; petik | `tanda-baca/koma-anak-kalimat`, `tanda-baca/koma-sehingga`, `tanda-baca/koma-yang`, `tanda-baca/koma-namun`, `tanda-baca/koma-sementara` |
+| [tanda-baca.md](tanda-baca.md) | Koma; titik koma; titik dua; pisah/hubung; petik | `tanda-baca/koma-anak-kalimat`, `tanda-baca/koma-sehingga`, `tanda-baca/koma-yang`, `tanda-baca/koma-namun`, `tanda-baca/koma-sementara` |
 | [konjungsi.md](konjungsi.md) | Jenis konjungsi, pasangan ganda, penghubung antarkalimat, `di mana`/`yang mana` | `konjungsi/pasangan`, `konjungsi/di-mana`, `konjungsi/sehingga-awal`, `konjungsi/sehingga-beruntun` |
-| [kalimat.md](kalimat.md) | Fragmen, comma splice, kesejajaran, nominalisasi, ambiguitas, rantai `yang` | `kalimat/yang-beruntun` |
+| [kalimat.md](kalimat.md) | Fragmen, comma splice, kesejajaran, kata benda bentukan, makna ganda, `yang` beruntun | `kalimat/yang-beruntun` |
 | [kata.md](kata.md) | Ketepatan, kebakuan, pleonasme, preposisi, pasangan kata | `kata/pleonasme`, `kata/preposisi-berlebih`, `kata/bentuk-tidak-baku` |
-| [paragraf.md](paragraf.md) | Kalimat topik, kohesi, transisi, rujukan | — |
-| [ragam.md](ragam.md) | Register, klaim, hedging, pola generik/AI | `ragam/frasa-generik` |
+| [paragraf.md](paragraf.md) | Kalimat topik, keterkaitan antarkalimat, transisi, rujukan | — |
+| [ragam.md](ragam.md) | Tingkat keformalan, klaim, kata pelunak, pola klise | `ragam/frasa-generik` |
 
 ## Kriteria berhenti
 

@@ -1,8 +1,8 @@
-# Kalimat: Kelengkapan, Kesejajaran, dan Kejelasan
+# Kalimat: Lengkap, Sejajar, dan Jelas
 
 ## Kapan dibuka
 
-Saat kalimat perlu dibaca dua kali; saat kalimat terasa panjang tetapi tidak jelas; saat kalimat tampak diterjemahkan dari bahasa Inggris; saat satu kalimat memuat banyak klausa `yang`.
+Saat kalimat perlu dibaca dua kali; saat kalimat terasa panjang tetapi tidak jelas; saat kalimat tampak diterjemahkan dari bahasa Inggris; saat satu kalimat memuat banyak `yang`.
 
 ## Prinsip
 
@@ -28,9 +28,9 @@ Periksa:
 
 Pengecualian: judul, catatan, butir daftar, dan fragmen kreatif yang disengaja.
 
-## 2. Comma splice dan kalimat beruntun
+## 2. Dua kalimat disambung koma (comma splice)
 
-Jangan menyambung dua klausa utama yang masing-masing bisa berdiri sendiri dengan koma saja.
+Jangan menyambung dua kalimat yang masing-masing bisa berdiri sendiri hanya dengan koma.
 
 - Kurang tepat: `Analisis sudah selesai, hasilnya belum dilaporkan.`
 - Tepat: `Analisis sudah selesai. Hasilnya belum dilaporkan.` atau `Analisis sudah selesai, tetapi hasilnya belum dilaporkan.`
@@ -39,30 +39,30 @@ Jika hubungannya sebab-akibat, gunakan konjungsi yang tepat. Jangan menambah `se
 
 ## 3. Kesejajaran
 
-Unsur yang setara harus berbentuk setara: verba dengan verba, nomina dengan nomina, frasa dengan frasa.
+Bagian yang setara harus berbentuk setara: kata kerja dengan kata kerja, kata benda dengan kata benda, frasa dengan frasa.
 
 Contoh Badan Bahasa:
 
 > Tugas tersebut dilakukan dalam rangka peningkatan keberterimaan produk nasional, mendorong produktivitas dan daya guna produksi, serta menjamin mutu barang dan jasa sehingga meningkatkan daya saing.
 
-Masalahnya: `peningkatan` (nomina) bercampur dengan `mendorong` dan `menjamin` (verba). Perbaikan:
+Masalahnya: `peningkatan` (kata benda) bercampur dengan `mendorong` dan `menjamin` (kata kerja). Perbaikan:
 
 > Tugas tersebut dilakukan untuk meningkatkan keberterimaan produk nasional, mendorong produktivitas dan daya guna produksi, serta menjamin mutu barang dan jasa sehingga meningkatkan daya saing.
 
-Periksa daftar, perbandingan, dan pasangan korelatif: `tidak hanya ... tetapi juga`, `bukan ... melainkan`, `baik ... maupun`.
+Periksa daftar, perbandingan, dan penghubung berpasangan: `tidak hanya ... tetapi juga`, `bukan ... melainkan`, `baik ... maupun`.
 
-## 4. Kalimat partisipial
+## 4. Kalimat yang diawali kata kerja seperti bahasa Inggris (partisipial)
 
-Bahasa Indonesia baku tidak memakai frasa partisipial di depan induk kalimat seperti bahasa Inggris.
+Bahasa Indonesia baku tidak memakai frasa pembuka seperti "Speaking to the media, ..." dalam bahasa Inggris.
 
 - Kurang tepat: `Berbicara kepada media kemarin, Janedri mengatakan bahwa...`
 - Tepat: `Dalam wawancara dengan media kemarin, Janedri mengatakan bahwa...` atau `Janedri berbicara kepada media kemarin. Ia mengatakan bahwa...`
 
-Pola `Melihat situasi mulai memanas, petugas mengambil alih...` juga perlu diubah menjadi klausa penuh: `Karena melihat situasi mulai memanas, petugas mengambil alih...`
+Pola `Melihat situasi mulai memanas, petugas mengambil alih...` juga perlu diubah menjadi kalimat lengkap: `Karena melihat situasi mulai memanas, petugas mengambil alih...`
 
-## 5. Nominalisasi dan verba lemah
+## 5. Kata benda bentukan yang bertele-tele dan kata kerja yang lemah
 
-Nominalisasi berlebihan membuat kalimat berat dan pelakunya kabur.
+Terlalu banyak kata benda bentukan (misalnya `melakukan kunjungan` untuk `berkunjung`) membuat kalimat berat dan pelakunya tidak jelas.
 
 | Berat | Lebih lugas |
 | --- | --- |
@@ -73,7 +73,7 @@ Nominalisasi berlebihan membuat kalimat berat dan pelakunya kabur.
 | `mengajukan saran` | `menyarankan` |
 | `melakukan kunjungan` | `berkunjung` |
 
-Pertahankan nominalisasi jika istilahnya memang baku dan pelakunya tidak penting, misalnya `inflasi`, `produktivitas`, atau `kebijakan`.
+Pertahankan kata benda bentukan jika istilahnya memang baku dan pelakunya tidak penting, misalnya `inflasi`, `produktivitas`, atau `kebijakan`.
 
 ## 6. Pasif berlebihan
 
@@ -84,9 +84,9 @@ Pasif berguna jika tindakan atau objek lebih penting daripada pelaku. Namun, pas
 
 Jangan mengubah pasif menjadi aktif jika pelakunya tidak diketahui atau memang tidak penting.
 
-## 7. Ambiguitas
+## 7. Makna ganda
 
-Urutan kata yang salah dapat membuat satu kalimat punya dua bacaan.
+Urutan kata yang kurang tepat dapat membuat satu kalimat bisa dibaca dua cara.
 
 - `Rumah seniman yang antik itu dijual murah.` — yang antik rumahnya atau senimannya?
 - Perbaikan: `Rumah antik milik seniman itu dijual murah.`
@@ -97,7 +97,7 @@ Periksa kata seperti `hanya`, `baru`, `tidak`, `juga`, dan `lebih`. Letakkan dek
 
 ## 8. Rantai `yang`
 
-Tiga `yang` atau lebih dalam satu kalimat biasanya menandakan klausa bertumpuk.
+Tiga `yang` atau lebih dalam satu kalimat biasanya berarti kalimatnya terlalu bertumpuk.
 
 Contoh:
 
@@ -110,11 +110,11 @@ Perbaikan:
 Strategi:
 
 - pecah menjadi dua kalimat;
-- ubah salah satu klausa menjadi keterangan;
-- ganti `yang + verba` dengan verba aktif;
-- hilangkan `yang` jika sifatnya sudah melekat: `retrieval efisien`, bukan `retrieval yang efisien`, bila tidak menimbulkan ambiguitas.
+- ubah salah satu bagian menjadi keterangan;
+- ganti `yang` + kata kerja dengan kata kerja aktif;
+- hilangkan `yang` jika sifatnya sudah melekat: `retrieval efisien`, bukan `retrieval yang efisien`, bila tidak menimbulkan makna ganda.
 
-Jangan menghapus semua `yang`. Satu atau dua klausa relatif yang jelas tidak masalah.
+Jangan menghapus semua `yang`. Satu atau dua `yang` yang jelas tidak masalah.
 
 ## 9. Pengingkaran ganda
 
@@ -132,11 +132,11 @@ Periksa apakah dua pengingkaran memang disengaja.
 - Kabur: `Kebijakan itu gagal. Hal ini membuat semua pihak kecewa.` — apa yang membuat kecewa: kebijakan atau kegagalannya?
 - Jelas: `Kebijakan itu gagal. Kegagalan tersebut membuat semua pihak kecewa.`
 
-Jika rujukan bisa lebih dari satu, ulangi nomina kuncinya.
+Jika rujukan bisa lebih dari satu, ulangi kata bendanya.
 
 ## 11. Kalimat terlalu panjang
 
-Tidak ada batas jumlah kata yang berlaku untuk semua genre. Yang perlu diperiksa: berapa gagasan utama yang dibawa, dan apakah setiap klausa punya hubungan yang jelas.
+Tidak ada batas jumlah kata yang berlaku untuk semua genre. Yang perlu diperiksa: berapa gagasan utama yang dibawa, dan apakah setiap bagian kalimat nyambung dengan yang lain.
 
 Pecah kalimat jika:
 
@@ -147,15 +147,15 @@ Pecah kalimat jika:
 ## 12. Daftar periksa
 
 - Apakah kalimat punya subjek dan predikat?
-- Apakah ada dua klausa utama yang disambung koma saja?
+- Apakah ada dua kalimat utuh yang disambung koma saja?
 - Apakah daftar dan perbandingan sejajar?
-- Apakah ada partisipial di awal kalimat?
-- Apakah nominalisasi dan pasif menyembunyikan pelaku penting?
-- Apakah ada ambiguitas urutan kata?
+- Apakah ada kalimat yang dibuka seperti bahasa Inggris ("Berbicara kepada media, ...")?
+- Apakah kata benda bentukan dan kalimat pasif menyembunyikan pelaku penting?
+- Apakah ada kalimat yang bisa dibaca dua cara karena urutan katanya?
 - Apakah rantai `yang`/`sehingga` sudah dipecah?
 - Apakah rujukan `hal ini`/`tersebut` jelas?
 
 ## Sumber
 
 - Badan Bahasa, *Seri Penyuluhan Bahasa Indonesia: Kalimat*, §8.1 Kelugasan, Ketepatan, Kejelasan, Kehematan, Kesejajaran, dan §8.2 Kalimat Partisipial: [seri-penyuluhan-bahasa-indonesia-kalimat.md](../seri-penyuluhan/seri-penyuluhan-bahasa-indonesia-kalimat.md).
-- EYD V, Bab III, untuk tanda baca yang mengapit klausa: [eyd-edisi-v-2022.md](../eyd/eyd-edisi-v-2022.md).
+- EYD V, Bab III, untuk tanda baca yang mengapit bagian kalimat: [eyd-edisi-v-2022.md](../eyd/eyd-edisi-v-2022.md).

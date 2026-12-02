@@ -8,7 +8,7 @@ Saat nada tidak sesuai pembaca; saat tulisan terasa seperti brosur atau abstrak 
 
 Ragam mengikuti pembaca, tujuan, dan medium. Satu tulisan boleh santai atau formal, tetapi harus konsisten. Menghapus frasa generik bukan berarti membuat tulisan kasar; tujuannya membuat setiap kalimat membawa isi.
 
-## 1. Register
+## 1. Tingkat keformalan
 
 | Ragam | Ciri | Hindari |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Pola berikut adalah **saran**, bukan kaidah EYD. Beberapa bisa tepat dalam konte
 | `ragam/frasa-kosong` | `Perlu diketahui bahwa...`, `Pada dasarnya...`, `Secara umum...` | tidak menambah isi | hapus atau ganti dengan informasi |
 | `ragam/klaim-berlebih` | `memainkan peran penting`, `menjadi kunci`, `memberikan dampak signifikan` | klaim tanpa mekanisme atau bukti | sebutkan tindakan, angka, atau akibat konkret |
 | `ragam/tiga-serangkai` | memaksa tiga contoh atau tiga alasan agar terasa lengkap | bentuk dipaksakan | gunakan jumlah yang benar-benar ada |
-| `ragam/bukan-hanya` | `Bukan hanya X, tetapi juga Y` berulang | struktur retoris yang menyamarkan isi | nyatakan pokoknya langsung |
+| `ragam/bukan-hanya` | `Bukan hanya X, tetapi juga Y` berulang | susunan kalimat yang menyamarkan isi | nyatakan pokoknya langsung |
 | `ragam/penutup-mengulang` | `Dengan demikian, dapat disimpulkan bahwa...` | mengulang tanpa menambah | akhiri dengan konsekuensi atau langkah berikutnya |
 | `ragam/metafora-abstrak` | `lanskap`, `ekosistem`, `paradigma`, `sinergi` | mengaburkan objek | pakai kata konkret |
 | `ragam/hedging-berlebih` | `mungkin dapat berpotensi` | terlalu banyak pagar | satu kata ketidakpastian |
@@ -95,7 +95,7 @@ Penutup yang lebih kuat: jawab pertanyaan, sebutkan konsekuensi, atau beri langk
 
 ## 8. Daftar periksa
 
-- Apakah register konsisten dengan pembaca dan medium?
+- Apakah tingkat keformalan konsisten dengan pembaca dan medium?
 - Apakah ada pembuka generik yang bisa diganti fakta?
 - Apakah ada frasa kosong yang bisa dihapus?
 - Apakah setiap klaim punya bukti atau label ketidakpastian?
