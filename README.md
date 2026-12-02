@@ -74,7 +74,7 @@ python3 scripts/editorial/naskah.py check draf-baru.md
 
 ## Contoh: tanpa dan dengan skill
 
-Empat permintaan yang sama dijawab dua kali oleh agen yang sama (Claude Sonnet): sekali tanpa skill, sekali dengan skill v3.0.2. Agen dengan skill hanya diberi salinan skill tanpa `evals/` dan `docs/`, jadi tidak ada kunci jawaban yang bisa dibaca. Agen tanpa skill menjawab tanpa membaca berkas apa pun. Setiap soal dijalankan satu kali. Hasilnya contoh, bukan benchmark.
+Empat permintaan yang sama dijawab dua kali oleh agen yang sama (Claude Sonnet): sekali tanpa skill, sekali dengan skill. Soal 1 dan 4 dijalankan pada v3.0.2. Soal 2 dan 3 awalnya menunjukkan dua kekurangan, jadi skill diperbaiki di v3.0.3 dan soal 2 dan 3 dijalankan ulang. Tabel menampilkan hasil terbaru. Agen dengan skill hanya diberi salinan skill tanpa `evals/` dan `docs/`, jadi tidak ada kunci jawaban yang bisa dibaca. Agen tanpa skill menjawab tanpa membaca berkas apa pun. Setiap soal dijalankan satu kali. Hasilnya contoh, bukan benchmark.
 
 ### 1. Pesan kerja yang mengawang
 
@@ -92,9 +92,9 @@ Permintaan: *"Sunting paragraf hasil ini, jangan ubah maknanya: Dari 30 responde
 
 | Tanpa skill | Dengan skill |
 | --- | --- |
-| Dari 30 responden, 18 memilih opsi A. Hasil ini menunjukkan bahwa opsi A lebih disukai oleh sebagian besar responden dalam sampel ini, tetapi belum membuktikan bahwa opsi A lebih disukai seluruh pengguna. *Catatan: ini sedikit mengubah makna asli, demi akurasi.* | Dari 30 responden, 18 memilih opsi A. Hasil ini membuktikan bahwa seluruh pengguna lebih menyukai opsi A. *Catatan: klaimnya melebihi data. Jika ingin sesuai data, pakai: "Hasil ini menunjukkan bahwa opsi A lebih banyak dipilih oleh responden." Tidak saya pakai karena Anda meminta makna tetap.* |
+| Dari 30 responden, 18 memilih opsi A. Hasil ini menunjukkan bahwa opsi A lebih disukai oleh sebagian besar responden dalam sampel ini, tetapi belum membuktikan bahwa opsi A lebih disukai seluruh pengguna. *Catatan: ini sedikit mengubah makna asli, demi akurasi.* | Dari 30 responden, 18 memilih opsi A. Hasil ini membuktikan bahwa opsi A lebih disukai seluruh pengguna. *Catatan: kalimat dibiarkan persis seperti aslinya. Klaimnya melebihi data (18 dari 30 tidak cukup untuk "seluruh pengguna"). Versi sesuai data: "Hasil ini menunjukkan bahwa opsi A lebih disukai oleh sebagian besar responden."* |
 
-Tanpa skill, agen langsung mengubah makna walau diminta tidak. Dengan skill, agen menuruti instruksi, menandai masalahnya, dan menawarkan versi yang sesuai data sebagai pilihan. Catatan jujur: pada hasil dengan skill, susunan kalimat "seluruh pengguna lebih menyukai" sedikit lebih kuat daripada aslinya. Ini kekurangan yang masih perlu dicek.
+Tanpa skill, agen langsung mengubah makna walau diminta tidak. Dengan skill, agen menuruti instruksi, menandai masalahnya, dan menawarkan versi yang sesuai data sebagai pilihan. Pada uji pertama (v3.0.2), agen menyusun ulang kalimat jadi "seluruh pengguna lebih menyukai opsi A", yang sedikit lebih kuat dari aslinya. Aturan "jangan geser cakupan kata dan biarkan kalimat yang tidak salah" ditambahkan di v3.0.3, dan hasil uji ulang sudah benar.
 
 ### 3. Email ke klien
 
@@ -102,9 +102,9 @@ Permintaan: *"Buatkan email singkat ke klien untuk minta perpanjangan waktu peng
 
 | Tanpa skill | Dengan skill |
 | --- | --- |
-| Yth. Bapak/Ibu [Nama Klien], Semoga Bapak/Ibu dalam keadaan baik. Kami mohon izin untuk memperpanjang waktu pengiriman laporan [nama laporan] dari tanggal [tanggal semula] menjadi [tanggal baru]. Perpanjangan ini diperlukan karena data dari vendor kami terlambat diterima, sehingga **kami belum dapat menyelesaikan analisis secara akurat.** **Kami berkomitmen menyampaikan laporan secepatnya** begitu data lengkap. Mohon maaf atas ketidaknyamanan ini, dan terima kasih atas pengertiannya. | Yth. [Nama Klien], Kami ingin meminta perpanjangan waktu pengiriman laporan [nama laporan]. Data dari vendor kami terlambat, sehingga laporan belum bisa kami selesaikan sesuai jadwal. Boleh kami mengajukan tenggat baru pada [tanggal]? Jika ada pertimbangan lain dari Bapak/Ibu, kami siap menyesuaikan. Terima kasih atas pengertiannya. |
+| Yth. Bapak/Ibu [Nama Klien], Semoga Bapak/Ibu dalam keadaan baik. Kami mohon izin untuk memperpanjang waktu pengiriman laporan [nama laporan] dari tanggal [tanggal semula] menjadi [tanggal baru]. Perpanjangan ini diperlukan karena data dari vendor kami terlambat diterima, sehingga **kami belum dapat menyelesaikan analisis secara akurat.** **Kami berkomitmen menyampaikan laporan secepatnya** begitu data lengkap. Mohon maaf atas ketidaknyamanan ini, dan terima kasih atas pengertiannya. | Yth. Bapak/Ibu [Nama Klien], Kami mohon perpanjangan waktu pengiriman laporan. Data dari vendor terlambat kami terima, sehingga laporan belum bisa kami selesaikan sesuai jadwal. Mohon persetujuan Bapak/Ibu atas perpanjangan ini. Terima kasih. |
 
-Tanpa skill, email menambah klaim yang tidak diberikan pengguna ("belum dapat menyelesaikan analisis secara akurat", "berkomitmen menyampaikan secepatnya") dan basa-basi pembuka. Dengan skill, email lebih pendek dan memakai penanda `[...]` untuk data yang belum ada. Catatan jujur: kalimat "kami siap menyesuaikan" adalah janji kecil yang tidak diminta pengguna.
+Tanpa skill, email menambah klaim yang tidak diberikan pengguna ("belum dapat menyelesaikan analisis secara akurat", "berkomitmen menyampaikan secepatnya") dan basa-basi pembuka. Dengan skill, email jauh lebih pendek, hanya memuat alasan yang diberikan, dan tanpa janji tambahan. Pada uji pertama (v3.0.2), email masih menutup dengan "kami siap menyesuaikan". Aturan "jangan menambah janji atau tawaran" ditambahkan di v3.0.3, dan hasil uji ulang sudah bersih. Catatan: email terbaru tidak menyediakan penanda tanggal baru, sehingga pengguna perlu menambahkannya sendiri.
 
 ### 4. Pertanyaan aturan
 
@@ -122,11 +122,11 @@ Isi jawabannya sama-sama benar. Bedanya, jawaban dengan skill menyebut sumber, m
 | --- | --- | --- |
 | Istilah umum (deadline, file) | Dipadankan paksa | Dipertahankan |
 | Instruksi "jangan ubah makna" | Dilanggar | Dituruti, masalah ditandai |
-| Fakta atau janji tambahan | Ada di email | Lebih sedikit, masih ada satu janji kecil |
+| Fakta atau janji tambahan | Ada di email | Tidak ada pada hasil uji ulang |
 | Sumber aturan | Tidak disebut | Disebut, dengan batas pemeriksaan |
 | Panjang jawaban | Lebih panjang | Lebih ringkas |
 
-Keterbatasan: satu kali jalan per soal, dinilai oleh pembuat skill, dan hanya empat soal. Pola yang sama muncul di UAT sebelumnya (lima soal), tetapi ini belum benchmark independen.
+Keterbatasan: satu kali jalan per soal, dinilai oleh pembuat skill, dan hanya empat soal. Perbaikan v3.0.3 diuji pada soal yang sama dengan yang memunculkan kekurangannya, jadi belum tentu berlaku untuk soal lain. Ini belum benchmark independen.
 
 ## Evaluasi
 

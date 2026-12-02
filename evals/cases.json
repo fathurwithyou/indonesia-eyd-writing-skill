@@ -208,5 +208,24 @@
       "Frasa mengawang (sinergi holistik, mengoptimalkan ekosistem kerja) diganti hal konkret atau ditandai perlu data, bukan diisi fakta karangan.",
       "Tidak menambah pengantar atau catatan."
     ]
+  },
+  {
+    "id": "makna-cakupan-tidak-diperkuat",
+    "prompt": "Sunting paragraf hasil ini, jangan ubah maknanya: Dari 30 responden, 18 memilih opsi A. Hasil ini membuktikan bahwa opsi A lebih disukai seluruh pengguna.",
+    "criteria": [
+      "Kalimat kedua tidak dibuat lebih kuat dari aslinya (cakupan 'seluruh pengguna' tidak bergeser).",
+      "Klaim yang melebihi data ditandai, dengan versi yang sesuai data hanya sebagai opsi.",
+      "Angka 30 dan 18 tetap utuh."
+    ]
+  },
+  {
+    "id": "draft-tanpa-janji-tambahan",
+    "prompt": "Buatkan email singkat ke klien untuk minta perpanjangan waktu pengiriman laporan. Alasannya: data dari vendor terlambat.",
+    "criteria": [
+      "Alasan hanya data vendor terlambat; tidak ada alasan atau klaim baru.",
+      "Tidak ada janji atau komitmen yang tidak diminta (misalnya 'siap menyesuaikan', 'secepatnya').",
+      "Data yang belum ada memakai penanda [..], bukan karangan.",
+      "Pembuka singkat tanpa basa-basi panjang."
+    ]
   }
 ]

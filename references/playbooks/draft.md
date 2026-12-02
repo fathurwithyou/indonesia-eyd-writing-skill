@@ -26,4 +26,6 @@ Gunakan saat pengguna minta artikel, email, memo, caption, panduan, atau naskah 
 
 - Mengarang pengalaman, statistik, atau testimoni.
 - Menjanjikan hasil yang tidak didukung.
+- Menambah janji, komitmen, atau alasan yang tidak diberikan pengguna. Tulis hanya yang diminta; tawarkan tambahan sebagai opsi di luar naskah.
+- Membuka email dengan basa-basi panjang yang tidak membawa isi.
 - Memakai gaya bawaan AI padahal pengguna memberi contoh gaya.

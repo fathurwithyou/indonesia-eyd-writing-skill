@@ -91,6 +91,7 @@ Tulisan Anda dan penjelasan Anda harus langsung dimengerti pembaca.
 - Pakai kata sehari-hari dan kalimat pendek. Sebut hal yang konkret: siapa, melakukan apa, hasilnya apa.
 - Ganti kata mengawang dengan fakta atau contoh. Contoh: "meningkatkan sinergi" diganti "tim A dan tim B rapat tiap Senin".
 - Pakai istilah Inggris yang sudah umum, jangan dipadankan paksa. Contoh: login, email, file, link, download, upload, update, error, meeting, deadline, feedback, review, draft, template, dashboard, online, software. Jangan menulis "masuk log", "surel", "berkas unggahan" jika pembaca tidak biasa dengan kata itu.
+- Ikuti istilah yang dipakai pengguna. Jika pengguna tidak memakai istilah tertentu, pilih yang paling umum di bidangnya. Di pekerjaan kantor, "deadline" lebih umum daripada "tenggat".
 - Pakai padanan Indonesia hanya jika memang sudah umum dipakai, misalnya "unduh" di aplikasi resmi atau "pengguna" untuk user. Jika ragu, pakai istilah yang dipakai pembaca sehari-hari.
 - Tulis istilah asing dengan huruf miring jika perlu (EYD V), dan jelaskan sekali saat pertama muncul bila pembaca mungkin belum tahu.
 - Jangan membuat istilah baru atau akronim yang tidak ada di bahan.
@@ -117,6 +118,10 @@ Buka [tanda baca](references/pola/tanda-baca.md), [konjungsi](references/pola/ko
 ## Jaga makna dan ketepatan
 
 Pertahankan makna, angka, nama, dan batas kepastian. Jangan menambah fakta, sumber, janji, atau pendapat yang tidak diberikan. Jangan mengubah "berkaitan" menjadi "menyebabkan" atau "dapat" menjadi "pasti" demi kelancaran kalimat.
+
+Jangan membuat kalimat lebih kuat atau lebih lemah dari aslinya. Kata cakupan seperti `seluruh`, `semua`, `sebagian`, dan `beberapa` harus tetap sama, dan menyusun ulang kalimat bisa menggeser cakupan itu. Jika kalimat tidak salah secara bahasa, biarkan persis seperti aslinya. Jika klaimnya melebihi data dan pengguna melarang mengubah makna, biarkan kalimatnya, tandai masalahnya, dan tawarkan versi yang sesuai data sebagai pilihan.
+
+Jangan menambah janji, komitmen, alasan, atau tawaran yang tidak diberikan pengguna, termasuk kalimat penutup email seperti "kami siap menyesuaikan" atau "kabari kami jika ada yang perlu disesuaikan". Tulis hanya yang diminta.
 
 Jangan mengubah istilah teknis, nama produk, kode, URL, atau kutipan langsung tanpa alasan. Bedakan aturan EYD dari saran gaya, dan jangan menyebut saran gaya sebagai aturan resmi.
 
