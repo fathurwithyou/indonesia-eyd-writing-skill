@@ -2,7 +2,7 @@
 
 Gunakan profil ini untuk proposal, laporan penelitian, artikel ilmiah, dan tinjauan pustaka. Tulis dengan bahasa yang jelas dan tetap cermat. Ikuti pedoman kampus, jurnal, atau lembaga jika tersedia.
 
-Saat menulis atau memperkuat latar belakang, menyelaraskan pertanyaan riset dengan metode, atau meninjau klaim sebuah artikel, baca [Panduan Argumen Ilmiah](../editorial/research-argument.md). Untuk koreksi ejaan setempat, gunakan rujukan EYD yang sesuai.
+Saat menulis atau memperkuat latar belakang, menyelaraskan pertanyaan riset dengan metode, atau meninjau klaim sebuah artikel, baca [Panduan Argumen Ilmiah](argument.md). Untuk koreksi ejaan setempat, gunakan rujukan EYD yang sesuai.
 
 ## Pahami kebutuhan
 

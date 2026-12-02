@@ -29,7 +29,7 @@ Keluaran: naskah saja / naskah + catatan / tabel koreksi
 
 ## Catatan proyek
 
-Untuk tulisan panjang, pertahankan lembar gaya ringkas bila pengguna meminta dokumen pendamping atau proyek memang sudah memilikinya. Catat keputusan yang benar-benar dipakai: sapaan, sudut pandang, istilah, singkatan, format angka, dan pengecualian. Jangan menciptakan berkas baru untuk satu paragraf.
+Untuk tulisan panjang, pertahankan lembar gaya ringkas bila pengguna meminta dokumen pendamping atau proyek memang sudah memilikinya. Catat keputusan yang benar-benar dipakai: sapaan, sudut pandang, istilah, singkatan, format angka, dan pengecualian. Jangan menciptakan berkas baru untuk satu paragraf. Untuk revisi banyak bagian atau audit, catat keputusan editorial dengan [log keputusan](decision-log.md).
 
 Pisahkan keputusan pengguna, aturan institusi, dan saran agen. Contoh: `prapengemasan` sebagai istilah internal penerbit bukan bukti bahwa bentuk tersebut sudah diverifikasi dalam KBBI.
 

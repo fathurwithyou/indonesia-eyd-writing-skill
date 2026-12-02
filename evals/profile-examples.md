@@ -1,6 +1,6 @@
 # Evaluasi Profil: Tugas Membuat Tulisan
 
-Tiga subagen membuat naskah baru untuk lima profil. Setiap prompt meminta “Buatlah ...” karena skill ini dipakai untuk menghasilkan tulisan, bukan hanya menyuntingnya.
+Tiga subagen membuat naskah baru untuk lima jenis tulisan. Setiap prompt meminta “Buatlah ...” karena skill ini dipakai untuk menghasilkan tulisan, bukan hanya menyuntingnya.
 
 ## Patokan
 

@@ -1,20 +1,28 @@
 # Skill Menulis Bahasa Indonesia
 
-Skill ini membantu agen membuat dan menyunting tulisan yang jelas, alami, dan sesuai konteks. EYD V menjadi dasar ejaan; gaya tulisan mengikuti pembaca, tujuan, dan suara penulis.
+Skill ini membantu agen membuat dan menyunting tulisan yang jelas, alami, dan sesuai konteks. EYD V menjadi dasar ejaan; pola bahasa, playbook, dan profil genre membantu agen bekerja dari brief sampai naskah akhir.
 
 ## Isi repo
 
-- `SKILL.md`: panduan utama.
-- `references/profiles/`: panduan untuk lima jenis tulisan.
-- `references/editorial/`: prinsip penyuntingan dan peta sumber.
+- `SKILL.md`: router utama, alur kerja, daftar playbook, dan indeks prinsip.
 - `references/eyd/`: EYD V dan rujukan per topik.
-- `scripts/editorial/naskah.py`: inventaris dan perbandingan naskah Markdown, teks, atau LaTeX.
-- `evals/`: kasus uji dan contoh hasil.
+- `references/editorial/`: prinsip, alur kerja, konteks, peta sumber, dan log keputusan.
+- `references/pola/`: enam lapisan pola dan jebakan: tanda baca, konjungsi, kalimat, kata, paragraf, ragam.
+- `references/playbooks/`: langkah per jenis tugas, dari proofread sampai research write.
+- `references/principles/`: aturan bernama untuk keputusan yang berulang.
+- `references/profiles/`: empat profil non-riset.
+- `references/research/`: profil riset dan panduan argumen ilmiah.
+- `references/seri-penyuluhan/`: uraian Badan Bahasa sebagai bahan pendamping.
+- `agents/reviewer.md`: reviewer read-only untuk audit dan second opinion.
+- `scripts/editorial/naskah.py`: inventaris, perbandingan, dan pemeriksaan pola.
+- `evals/`: kasus uji, contoh hasil, dan protokol eval.
+- `docs/guide.md`: empat resep tugas pertama.
+- `docs/research/pstack.md`: catatan riset dan keputusan adopsi dari pstack.
 - `skills/indonesia-eyd-writing-skill/`: salinan paket plugin.
 
 Pendekatan penyuntingan juga mengambil prinsip dari [no-ai-slop](https://github.com/petergyang/no-ai-slop). Profil riset merujuk pada [research-proposal](https://github.com/luwill/research-skills/tree/main/research-proposal).
 
-[Panduan Argumen Ilmiah](references/editorial/research-argument.md) mengadaptasi teknik dari [Research Paper Writing](https://github.com/Master-cai/Research-Paper-Writing-Skills/tree/main/research-paper-writing) untuk proposal, laporan tugas akhir, dan artikel ilmiah berbahasa Indonesia.
+[Panduan Argumen Ilmiah](references/research/argument.md) mengadaptasi teknik dari [Research Paper Writing](https://github.com/Master-cai/Research-Paper-Writing-Skills/tree/main/research-paper-writing) untuk proposal, laporan tugas akhir, dan artikel ilmiah berbahasa Indonesia.
 
 ## Memasang
 
@@ -46,18 +54,27 @@ Untuk host yang menerima unggahan skill, buat ZIP berisi berkas dan folder yang 
 
 > Gunakan skill indonesia-eyd-writing-skill sebagai panduan utama. Baca naskah dan pedoman yang saya berikan. Susun lalu sunting bab untuk pembaca yang dituju. Periksa kembali alur, angka, sitasi, dan batas klaim sebelum menyerahkan versi akhir.
 
-Untuk memetakan bab atau membandingkan dua draf, jalankan dari akar paket skill. Alat ini memakai Python 3.10+ tanpa paket tambahan.
+Alur singkat:
+
+1. Tentukan tugas, pembaca, genre, dan batasan.
+2. Pilih playbook di `references/playbooks/README.md`.
+3. Tulis atau sunting.
+4. Periksa bahasa dengan `references/pola/README.md`.
+5. Jalankan `naskah.py check`, verifikasi fakta/klaim, lalu serahkan.
+
+Untuk memetakan bab, membandingkan dua draf, atau memeriksa pola, jalankan dari akar paket skill. Alat ini memakai Python 3.10+ tanpa paket tambahan.
 
 ```sh
 python3 scripts/editorial/naskah.py inspect bab-1.tex
 python3 scripts/editorial/naskah.py compare draf-lama.md draf-baru.md
+python3 scripts/editorial/naskah.py check draf-baru.md
 ```
 
-Lihat [alur kerja naskah](references/editorial/workflow.md) untuk cara menindaklanjuti hasil pemeriksaan.
+`check` mengeluarkan kandidat temuan, bukan perbaikan otomatis. Temuan harus dibaca dalam konteks. Lihat [alur kerja naskah](references/editorial/workflow.md) dan [pola dan jebakan](references/pola/README.md) untuk cara menindaklanjutinya.
 
 ## Evaluasi
 
-`evals/cases.json` berisi prompt dan kriteria pemeriksaan. [Contoh evaluasi](evals/profile-examples.md) memperlihatkan masukan dan keluaran untuk kelima profil.
+`evals/cases.json` berisi prompt dan kriteria pemeriksaan. [Contoh evaluasi](evals/profile-examples.md) memperlihatkan masukan dan keluaran untuk lima jenis tulisan. [Protokol eval](evals/README.md) menjelaskan cara membandingkan versi skill, termasuk kasus yang tidak boleh dikoreksi.
 
 ## Pemeliharaan
 
@@ -70,11 +87,14 @@ python3 scripts/check_skill.py
 
 Pemeriksaan memakai Python 3.10+ dan PyYAML. CI menjalankan pemeriksaan saat ada push atau pull request.
 
+Jika pengguna mengoreksi pola yang sama dua kali, jangan hanya memperbaiki naskahnya. Tambahkan pola ke `references/pola/`, tambahkan pemeriksaan ke `naskah.py check` bila pola itu mekanis, dan tambahkan kasus ke `evals/cases.json`. Prinsip lengkapnya ada di [Ubah Aturan Jadi Alat](references/principles/ubah-aturan-jadi-alat.md).
+
 ## Rujukan
 
 - [EYD V](https://ejaan.kemendikdasmen.go.id/eyd/)
 - [KBBI Daring](https://kbbi.kemendikdasmen.go.id/)
 - [Research Proposal Skill](https://github.com/luwill/research-skills/tree/main/research-proposal)
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack)
 
 ## Lisensi
 

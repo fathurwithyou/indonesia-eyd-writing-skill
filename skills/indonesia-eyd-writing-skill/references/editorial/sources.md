@@ -7,9 +7,11 @@
 | Ejaan, kapitalisasi, penulisan kata, tanda baca, serapan | EYD V; `references/eyd/eyd-edisi-v-2022.md` dan berkas per topik | Tidak menetapkan struktur riset, mutu argumen, atau seluruh persoalan tata bahasa. |
 | Bentuk baku dan arti kata | KBBI Daring, https://kbbi.kemendikdasmen.go.id/ | Tidak ada salinan KBBI dalam paket; jangan mengaku sudah memeriksanya tanpa akses. |
 | Penjelasan kalimat dan pilihan kata | `references/seri-penyuluhan/` | Bahan pendamping; periksa konteks dan edisi bila berbenturan dengan EYD V. |
-| Ikhtisar cepat | `references/highlights/` | Ringkasan tidak menggantikan naskah resmi. |
+| Pola dan jebakan bahasa | `references/pola/`; EYD V; Seri Penyuluhan | Ringkasan kerja; kaidah resmi tetap EYD. Pola berstatus saran bukan aturan resmi. |
+| Langkah per jenis tugas | `references/playbooks/` | Saran alur kerja, bukan kaidah bahasa. |
+| Prinsip keputusan | `references/principles/` | Saran editorial; jangan dikutip sebagai aturan EYD. |
 | Struktur bab, gaya sitasi, tata letak | Pedoman jurnal, penerbit, organisasi, atau proyek yang diberikan pengguna | Jangan mengatasnamakan EYD untuk aturan lokal. |
-| Alur, suara, keterbacaan, pilihan genre | Profil dan prinsip editorial dalam skill | Saran editorial, bukan ketentuan Badan Bahasa. |
+| Alur, suara, keterbacaan, pilihan genre | Profil, playbook, dan prinsip editorial dalam skill | Saran editorial, bukan ketentuan Badan Bahasa. |
 | Kebenaran klaim riset atau fakta produk | Dokumen sumber, data, artikel ilmiah, spesifikasi yang relevan | Pedoman bahasa tidak membuktikan klaim faktual. |
 
 ## Cara membaca korpus lokal

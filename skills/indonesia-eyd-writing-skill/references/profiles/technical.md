@@ -6,6 +6,26 @@ Gunakan profil ini untuk panduan, dokumentasi, spesifikasi, dan teks antarmuka. 
 
 Cari tahu siapa pembacanya, apa yang ingin mereka lakukan, serta versi produk dan lingkungan yang dipakai. Untuk spesifikasi, jelaskan mana perilaku yang sudah ada dan mana yang masih berupa usulan. Untuk ringkasan penelitian teknis, jelaskan fungsi metrik, cara pengukuran, serta variabel bebas dan kontrol bila tersedia. Gunakan daftar, tabel, diagram, atau struktur berkas jika membantu pembaca memahami rancangan.
 
+## Pilih mode dokumen
+
+Satu dokumen, satu mode. Jangan mencampur mode dalam satu halaman.
+
+- **Tutorial:** pembaca belajar sambil melakukan. Setiap langkah menghasilkan sesuatu yang terlihat.
+- **How-to:** pembaca ingin menyelesaikan tugas. Langsung ke tindakan, sebutkan kondisi dan cabang.
+- **Referensi:** pembaca mencari fakta. Kering, lengkap, dan mengikuti struktur objeknya.
+- **Penjelasan:** pembaca ingin tahu mengapa. Beri konteks, keputusan, dan batasan.
+
+## Tulis kalimat yang dapat diikuti
+
+- Satu instruksi per kalimat. Pecah instruksi yang panjang.
+- Letakkan kondisi sebelum langkah: "Jika build berstatus approved, jalankan..."
+- Gunakan verba perintah untuk langkah: "Jalankan", "Periksa", "Buka".
+- Sebut pelaku jika penting. Pasif hanya jika pelaku tidak diketahui atau tidak relevan.
+- Satu istilah untuk satu hal. Jangan mengganti nama perintah, tombol, atau berkas dengan sinonim.
+- Tulis nama perintah, jalur, dan pengenal persis seperti aslinya.
+- Hindari "cukup", "mudah", "tinggal", dan "cepat" dalam prosedur; sebutkan kondisi sebenarnya.
+- Perkenalkan daftar dengan kalimat lengkap dan buat butirnya sejajar.
+
 ## Jelaskan dengan urut
 
 Mulailah dari hasil yang ingin dicapai. Sebutkan hal yang perlu disiapkan sebelum memberi langkah, lalu urutkan petunjuknya agar pembaca bisa mengikutinya. Jika tahu hasil yang seharusnya terlihat, jelaskan juga. Terangkan istilah teknis saat pertama kali muncul dan gunakan istilah yang sama untuk hal yang sama.

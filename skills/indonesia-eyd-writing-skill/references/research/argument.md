@@ -40,6 +40,19 @@ Contoh bersifat ilustratif. Dalam naskah nyata, dukung klaim tentang perilaku si
 2. **Cocokkan klaim utama dengan bukti.** Klaim tentang metode terdahulu memerlukan sumber. Klaim tentang cara kerja metode sendiri memerlukan uraian desain atau implementasi. Klaim tentang kinerja memerlukan hasil pada pembanding dan kondisi yang disebut. Jika dukungannya belum tersedia, persempit klaim, nyatakan sebagai pertanyaan, atau hapus.
 3. **Baca dari sudut penguji atau reviewer.** Periksa apakah kontribusinya jelas, istilah konsisten, mekanismenya dapat diikuti, perbandingannya adil, dan kesimpulannya sebanding dengan cakupan bukti. Gunakan kerangka balik dan catatan klaim sebagai alat penyuntingan. Sertakan catatan tersebut dalam keluaran jika pengguna meminta audit.
 
+## Periksa angka dan klaim
+
+Sebelum menulis angka atau klaim di abstrak, isi, atau tabel:
+
+1. **Apa yang diukur?** Sebutkan metrik, satuan, sampel, dan kondisi.
+2. **Bagaimana diukur?** Sebutkan instrumen, prosedur, pembanding, dan jumlah ulangan.
+3. **Apakah selisihnya berarti?** Periksa ukuran efek, variasi, interval kepercayaan, atau uji yang dipakai. Jangan menyebut "signifikan" tanpa dasar.
+4. **Apakah klaim sesuai desain?** Korelasi bukan sebab-akibat; sampel kecil bukan generalisasi.
+5. **Apakah angkanya konsisten?** Cocokkan abstrak, isi, tabel, dan gambar.
+6. **Apakah sumbernya primer?** Jangan mengarang sitasi atau mengutip sumber yang belum dibaca.
+
+Jika salah satu belum bisa dijawab, persempit klaim atau tandai sebagai hal yang perlu diverifikasi.
+
 ## Rujukan
 
 Panduan ini mengadaptasi teknik pembuka, kerangka balik, penjelasan metode, dan pemeriksaan klaim dari [Research Paper Writing oleh Master-cai](https://github.com/Master-cai/Research-Paper-Writing-Skills/tree/77e7c2c1ba06f7d71844873147665437a03aac1b/research-paper-writing), berlisensi MIT. Contoh berbahasa Indonesia ditulis untuk panduan ini.

@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Validate routing, metadata and plugin packaging; does not grade writing quality."""
+"""Validate routing, metadata, packaging, and the pattern checker; does not grade writing quality."""
 import json
 import re
+import sys
 from pathlib import Path
 
 import yaml
 
 from sync_distribution import DEST, ROOT, differences
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from editorial.naskah import check_lines
 
 
 def require(condition, message):
@@ -27,14 +31,60 @@ def check_package(base):
     require(len(links) >= 8, "Expected profile and editorial routing links")
     for link in links:
         require((base / link).is_file(), f"Missing routing target: {link}")
-    require(len(list((base / "references/profiles").glob("*.md"))) == 5, "Expected five profiles")
-    for folder in ("eyd", "seri-penyuluhan", "highlights"):
+    require("references/pola/README.md" in links, "Missing pattern guidance link")
+    require("references/playbooks/README.md" in links or any(link.startswith("references/playbooks/") for link in links), "Missing playbook link")
+    require("references/principles/README.md" in links or any(link.startswith("references/principles/") for link in links), "Missing principle link")
+    require("references/research/profile.md" in links, "Missing research profile link")
+    require("references/README.md" in links, "Missing reference map link")
+
+    require(len(list((base / "references/profiles").glob("*.md"))) == 4, "Expected four non-research profiles")
+    for folder in ("eyd", "seri-penyuluhan", "editorial", "pola", "playbooks", "principles", "research"):
         require(any((base / "references" / folder).glob("*.md")), f"Missing references: {folder}")
     require((base / "references/eyd/eyd-edisi-v-2022.md").is_file(), "Missing primary EYD source")
+    require((base / "references/README.md").is_file(), "Missing reference map")
+    require((base / "references/pola/README.md").is_file(), "Missing pattern index")
+    require((base / "references/playbooks/README.md").is_file(), "Missing playbook index")
+    require((base / "references/principles/README.md").is_file(), "Missing principle index")
+    require((base / "references/research/profile.md").is_file(), "Missing research profile")
+    require((base / "references/research/argument.md").is_file(), "Missing research argument guide")
+    require(not (base / "references/highlights").exists(), "Exam highlights should be removed")
+    require(not (base / "references/profiles/research.md").exists(), "Research profile should live in references/research/")
+    require(not (base / "references/editorial/research-argument.md").exists(), "Research argument should live in references/research/")
     require((base / "scripts/editorial/naskah.py").is_file(), "Missing editorial tool")
+
     interface = yaml.safe_load((base / "agents/openai.yaml").read_text())["interface"]
     require(25 <= len(interface["short_description"]) <= 64, "Invalid UI blurb length")
     require("$" + data["name"] in interface["default_prompt"], "Default prompt must mention skill")
+
+
+def check_patterns():
+    sample = [
+        (1, "Sistem menyimpan indeks, sehingga pencarian cepat."),
+        (2, "Laporan itu, yang terbit pada 2020, sudah usang."),
+        (3, "Walaupun data lengkap, tetapi analisis belum jalan."),
+        (4, "Generasi muda adalah merupakan penerus bangsa."),
+        (5, "Ia berkunjung ke Yogyakarta di mana ia kuliah."),
+        (6, "Sistem yang dikembangkan tim yang berfokus pada retrieval yang efisien menyimpan indeks."),
+    ]
+    found = {item["pola"] for item in check_lines(sample)}
+    expected = {
+        "tanda-baca/koma-sehingga",
+        "tanda-baca/koma-yang",
+        "konjungsi/pasangan",
+        "kata/pleonasme",
+        "konjungsi/di-mana",
+        "kalimat/yang-beruntun",
+    }
+    missing = expected - found
+    require(not missing, f"Pattern checker missed: {sorted(missing)}")
+    clean = [
+        (
+            1,
+            "Siswa yang lulus diterima. Dia pergi, tetapi saya tinggal. "
+            "Mereka terlambat sehingga tidak ikut. Di mana lokasi kantor?",
+        )
+    ]
+    require(not check_lines(clean), "Pattern checker produced a false positive on clean text")
 
 
 def main():
@@ -51,7 +101,12 @@ def main():
     require(len({c["id"] for c in cases}) == len(cases), "Duplicate case IDs")
     for case in cases:
         require(case["prompt"] and case["criteria"], f"Incomplete case: {case['id']}")
-    print(f"PASS: two packages, five profiles, matching distribution, manifests, {len(cases)} evaluation cases.")
+    require(any(c["id"].startswith("pola-") for c in cases), "Expected pattern evaluation cases")
+    check_patterns()
+    print(
+        f"PASS: two packages, four profiles, pattern checker, matching distribution, "
+        f"manifests, {len(cases)} evaluation cases."
+    )
 
 
 if __name__ == "__main__":

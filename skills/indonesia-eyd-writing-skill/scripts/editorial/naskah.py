@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inventaris dan perbandingan naskah UTF-8. Python 3.10+, pustaka standar."""
+"""Inventaris, perbandingan, dan pemeriksaan pola naskah UTF-8. Python 3.10+, pustaka standar."""
 
 import argparse
 from collections import Counter
@@ -21,6 +21,139 @@ URL = re.compile(r"https?://[^\s<>{}\[\]\\\"')]+")
 NUMBER = re.compile(r"(?<![\w.,])[-−+]?\d+(?:[.,]\d+)*(?:[ \t]*\\?%)?(?![\w])")
 PLACEHOLDER = re.compile(r"\[(?:TODO|TBD|ISI\b|PERLU\b)[^\]\n]*\]", re.IGNORECASE)
 VERBATIM = re.compile(r"\\begin\{(verbatim\*?|lstlisting|minted)\}")
+
+CHECK_HEADING = re.compile(r"^ {0,3}#{1,6}\s")
+CHECK_BLOCKQUOTE = re.compile(r"^\s*>")
+SENTENCE = re.compile(r"[^.!?]+[.!?]*")
+YANG = re.compile(r"\byang\b", re.IGNORECASE)
+SEHINGGA = re.compile(r"\bsehingga\b", re.IGNORECASE)
+DI_MANA = re.compile(r"\b(di mana|yang mana|dimana|yangmana)\b", re.IGNORECASE)
+SEHINGGA_AWAL = re.compile(r"^\s*Sehingga\b", re.IGNORECASE)
+
+LINE_CHECKS = [
+    (
+        "tanda-baca/koma-anak-kalimat",
+        "kaidah",
+        re.compile(
+            r",\s+(?:karena|jika|kalau|apabila|bila|agar|supaya|walaupun|meskipun|sekalipun|ketika|saat|setelah|sebelum|bahwa)\b",
+            re.IGNORECASE,
+        ),
+        "Koma sebelum anak kalimat yang mengiringi induk. EYD tidak memakai koma; hapus koma atau pecah kalimat.",
+    ),
+    (
+        "tanda-baca/koma-sehingga",
+        "kaidah",
+        re.compile(r",\s+sehingga\b", re.IGNORECASE),
+        "Koma sebelum 'sehingga' tidak dipakai jika induk kalimat mendahului anak kalimat. Hapus koma atau pecah kalimat.",
+    ),
+    (
+        "tanda-baca/koma-yang",
+        "periksa",
+        re.compile(r",\s+yang\b", re.IGNORECASE),
+        "Koma sebelum 'yang' hanya untuk keterangan tambahan. Jika klausanya membatasi rujukan, hapus koma.",
+    ),
+    (
+        "tanda-baca/koma-namun",
+        "saran",
+        re.compile(r",\s+namun\b", re.IGNORECASE),
+        "'namun' adalah penghubung antarkalimat. Ganti dengan 'tetapi' atau pecah kalimat.",
+    ),
+    (
+        "tanda-baca/koma-sementara",
+        "periksa",
+        re.compile(r",\s+sementara\b", re.IGNORECASE),
+        "Periksa makna 'sementara': jika 'sedangkan', koma boleh; jika 'ketika', hapus koma.",
+    ),
+]
+
+PAIR_CHECKS = [
+    (
+        "konjungsi/pasangan",
+        "kaidah",
+        re.compile(
+            r"\b(?:walaupun|meskipun|sekalipun|biarpun)\b[^.!?]{0,200}\b(?:tetapi|tapi|namun)\b",
+            re.IGNORECASE,
+        ),
+        "Pasangan walaupun/meskipun + tetapi/namun. Pilih satu konjungsi.",
+    ),
+    (
+        "konjungsi/pasangan",
+        "saran",
+        re.compile(
+            r"\b(?:jika|kalau|apabila|bila|manakala)\b[^.!?]{0,200}\bmaka\b",
+            re.IGNORECASE,
+        ),
+        "Hapus 'maka' pada pola jika ... maka; dalam tulis formal 'maka' umumnya mubazir.",
+    ),
+    (
+        "konjungsi/pasangan",
+        "saran",
+        re.compile(r"\b(?:karena|sebab)\b[^.!?]{0,200}\bmaka\b", re.IGNORECASE),
+        "Hapus 'maka' pada pola karena ... maka.",
+    ),
+    (
+        "konjungsi/pasangan",
+        "kaidah",
+        re.compile(r"\bsehingga\b[^.!?]{0,200}\bmaka\b", re.IGNORECASE),
+        "Hapus 'maka' pada pola sehingga ... maka.",
+    ),
+    (
+        "konjungsi/pasangan",
+        "saran",
+        re.compile(r"\b(?:agar|supaya)\b[^.!?]{0,200}\b(?:agar|supaya)\b", re.IGNORECASE),
+        "Pilih 'agar' atau 'supaya'.",
+    ),
+]
+
+PLEONASM_CHECKS = [
+    (re.compile(r"\badalah\s+merupakan\b", re.IGNORECASE), "Pilih 'adalah' atau 'merupakan'."),
+    (re.compile(r"\bagar\s+supaya\b", re.IGNORECASE), "Pilih 'agar' atau 'supaya'."),
+    (re.compile(r"\bseperti\s+misalnya\b", re.IGNORECASE), "Pilih 'seperti' atau 'misalnya'."),
+    (re.compile(r"\bcontohnya\s+seperti\b", re.IGNORECASE), "Pilih 'contohnya' atau 'seperti'."),
+    (re.compile(r"\blalu\s+kemudian\b", re.IGNORECASE), "Pilih 'lalu' atau 'kemudian'."),
+    (re.compile(r"\bkalau\s+seandainya\b", re.IGNORECASE), "Pilih 'kalau' atau 'seandainya'."),
+    (re.compile(r"\bdemi\s+untuk\b", re.IGNORECASE), "Pilih 'demi' atau 'untuk'."),
+    (re.compile(r"\bsangat\b[^.!?]{0,80}\bsekali\b", re.IGNORECASE), "Pilih 'sangat ...' atau '... sekali'."),
+    (re.compile(r"\bhanya\b[^.!?]{0,80}\bsaja\b", re.IGNORECASE), "Pilih 'hanya ...' atau '... saja'."),
+    (
+        re.compile(r"\b(?:para|sejumlah|beberapa|seluruh|semua|berbagai)\s+(\w+)-\1\b", re.IGNORECASE),
+        "Penanda jamak ganda; pilih salah satu.",
+    ),
+    (re.compile(r"\bpara\s+hadirin\b", re.IGNORECASE), "Gunakan 'hadirin' saja."),
+    (re.compile(r"\bsaling\s+\w+-\w+\b", re.IGNORECASE), "Makna 'saling' ganda; pilih satu bentuk."),
+    (re.compile(r"\bsaling\s+ber\w+an\b", re.IGNORECASE), "Makna 'saling' ganda; pilih satu bentuk."),
+]
+
+PREPOSITION_CHECKS = [
+    (
+        re.compile(r"\b(?:membahas|mendiskusikan|membicarakan)\s+tentang\b", re.IGNORECASE),
+        "Hapus 'tentang'; verbanya sudah transitif.",
+    ),
+    (
+        re.compile(r"\b(?:maksud|tujuan)\s+daripada\b", re.IGNORECASE),
+        "Hapus 'daripada'; bukan perbandingan.",
+    ),
+    (re.compile(r"\bterbuat\s+daripada\b", re.IGNORECASE), "Gunakan 'terbuat dari'."),
+    (re.compile(r"\bmengenai\s+tentang\b", re.IGNORECASE), "Pilih 'mengenai' atau 'tentang'."),
+]
+
+NONSTANDARD = re.compile(
+    r"\b(?:akte|aktifitas|analisa|beaya|diagnosa|effektif|efektip|effisien|Pebruari|photo|hipotesa|ijin|jadual|Jum'at|kwalitas|kwantitas|questioner|kwitansi|methode|metoda|Nopember|obyek|prosen|prosentase|produktifitas|Rabo|Rebo|resiko|sistim|tehnik|technik|jaman|merubah|merobah|dirubah|dirobah|perobahan)\b",
+    re.IGNORECASE,
+)
+
+GENERIC_PHRASES = [
+    "dalam era digital",
+    "di era digital",
+    "seiring dengan perkembangan",
+    "seiring perkembangan",
+    "tidak dapat dipungkiri",
+    "perlu diketahui bahwa",
+    "pada dasarnya",
+    "secara umum",
+    "dapat disimpulkan bahwa",
+]
+GENERIC = re.compile("|".join(re.escape(phrase) for phrase in GENERIC_PHRASES), re.IGNORECASE)
 
 
 def latex_without_comment(line):
@@ -114,6 +247,150 @@ def compare(before, after):
     return changes
 
 
+def snippet(line, start, end):
+    left = max(0, start - 35)
+    right = min(len(line), end + 35)
+    text = line[left:right].strip()
+    if left > 0:
+        text = "…" + text
+    if right < len(line):
+        text = text + "…"
+    return text
+
+
+def check_lines(lines):
+    """Return candidate pattern findings for (line number, text) pairs."""
+    findings = []
+    seen = set()
+
+    def add(pola, status, number, line, start, end, saran):
+        key = (pola, number, start)
+        if key in seen:
+            return
+        seen.add(key)
+        findings.append(
+            {
+                "pola": pola,
+                "status": status,
+                "baris": number,
+                "cuplikan": snippet(line, start, end),
+                "saran": saran,
+            }
+        )
+
+    for number, raw_line in lines:
+        if not raw_line.strip():
+            continue
+        if CHECK_HEADING.match(raw_line) or CHECK_BLOCKQUOTE.match(raw_line):
+            continue
+        line = URL.sub("", raw_line)
+
+        for pola, status, regex, saran in LINE_CHECKS:
+            for match in regex.finditer(line):
+                add(pola, status, number, line, match.start(), match.end(), saran)
+        for pola, status, regex, saran in PAIR_CHECKS:
+            for match in regex.finditer(line):
+                add(pola, status, number, line, match.start(), match.end(), saran)
+        for regex, saran in PLEONASM_CHECKS:
+            for match in regex.finditer(line):
+                add("kata/pleonasme", "saran", number, line, match.start(), match.end(), saran)
+        for regex, saran in PREPOSITION_CHECKS:
+            for match in regex.finditer(line):
+                add("kata/preposisi-berlebih", "saran", number, line, match.start(), match.end(), saran)
+        for match in NONSTANDARD.finditer(line):
+            add(
+                "kata/bentuk-tidak-baku",
+                "kaidah",
+                number,
+                line,
+                match.start(),
+                match.end(),
+                "Bentuk tidak baku; gunakan bentuk baku.",
+            )
+        for match in GENERIC.finditer(line):
+            add(
+                "ragam/frasa-generik",
+                "saran",
+                number,
+                line,
+                match.start(),
+                match.end(),
+                "Frasa generik; ganti dengan informasi konkret atau hapus.",
+            )
+
+        for sentence_match in SENTENCE.finditer(line):
+            sentence = sentence_match.group(0)
+            base = sentence_match.start()
+
+            if "?" not in sentence:
+                for match in DI_MANA.finditer(sentence):
+                    form = match.group(1).lower()
+                    if form in {"dimana", "yangmana"}:
+                        saran = (
+                            "Bentuk tidak baku; tulis 'di mana'/'yang mana', tetapi dalam kalimat berita "
+                            "hindari sebagai perangkai."
+                        )
+                    else:
+                        saran = (
+                            "'di mana'/'yang mana' bukan perangkai dalam kalimat berita; ganti 'tempat', "
+                            "'yang', 'dan', atau susun ulang."
+                        )
+                    add(
+                        "konjungsi/di-mana",
+                        "saran",
+                        number,
+                        line,
+                        base + match.start(),
+                        base + match.end(),
+                        saran,
+                    )
+
+            awal = SEHINGGA_AWAL.match(sentence)
+            if awal:
+                add(
+                    "konjungsi/sehingga-awal",
+                    "saran",
+                    number,
+                    line,
+                    base + awal.start(),
+                    base + awal.end(),
+                    "'Sehingga' di awal kalimat meninggalkan anak kalimat tanpa induk. Gabung atau gunakan 'Akibatnya,'.",
+                )
+
+            yang_matches = list(YANG.finditer(sentence))
+            if len(yang_matches) >= 3:
+                match = yang_matches[2]
+                add(
+                    "kalimat/yang-beruntun",
+                    "saran",
+                    number,
+                    line,
+                    base + match.start(),
+                    base + match.end(),
+                    "Tiga 'yang' atau lebih dalam satu kalimat. Pecah atau ubah salah satu menjadi keterangan.",
+                )
+
+            sehingga_matches = list(SEHINGGA.finditer(sentence))
+            if len(sehingga_matches) >= 2:
+                match = sehingga_matches[1]
+                add(
+                    "konjungsi/sehingga-beruntun",
+                    "saran",
+                    number,
+                    line,
+                    base + match.start(),
+                    base + match.end(),
+                    "Dua 'sehingga' atau lebih dalam satu kalimat. Pecah dan periksa hubungan sebab-akibatnya.",
+                )
+
+    findings.sort(key=lambda item: (item["baris"], item["pola"], item["cuplikan"]))
+    return findings
+
+
+def check(path):
+    return check_lines(prose_lines(path))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -122,15 +399,25 @@ def main():
     difference = commands.add_parser("compare", help="Bandingkan inventaris dua versi naskah.")
     difference.add_argument("before", type=Path)
     difference.add_argument("after", type=Path)
+    checker = commands.add_parser("check", help="Temukan kandidat pola bahasa dan tanda baca.")
+    checker.add_argument("file", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "inspect":
             result = {"berkas": str(args.file), "inventaris": inspect(args.file)}
-        else:
+        elif args.command == "compare":
             result = {
                 "sebelum": str(args.before),
                 "sesudah": str(args.after),
                 "perubahan": compare(inspect(args.before), inspect(args.after)),
+            }
+        else:
+            findings = check(args.file)
+            counts = Counter(item["pola"] for item in findings)
+            result = {
+                "berkas": str(args.file),
+                "ringkasan": {"temuan": len(findings), "per_pola": dict(sorted(counts.items()))},
+                "temuan": findings,
             }
     except (OSError, UnicodeError) as exc:
         parser.error(str(exc))

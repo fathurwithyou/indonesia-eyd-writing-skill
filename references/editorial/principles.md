@@ -1,6 +1,6 @@
 # Prinsip editorial
 
-Terapkan sebagai pertimbangan kontekstual. Jangan menyebut prinsip berikut sebagai aturan resmi EYD.
+Terapkan sebagai pertimbangan kontekstual. Jangan menyebut prinsip berikut sebagai aturan resmi EYD. Aturan bernama untuk keputusan berulang ada di [prinsip](../principles/README.md).
 
 ## Kejelasan dan makna
 
@@ -10,6 +10,7 @@ Terapkan sebagai pertimbangan kontekstual. Jangan menyebut prinsip berikut sebag
 - Gunakan bentuk aktif jika pelaku penting; pertahankan bentuk pasif jika tindakan atau objek memang menjadi fokus.
 - Pecah kalimat jika hubungan gagasan sulit diikuti. Jangan menetapkan batas panjang kalimat yang berlaku untuk semua genre.
 - Pastikan rujukan seperti `hal ini`, `mereka`, dan `tersebut` dapat dikenali.
+- Periksa hubungan klausa sebelum memberi koma: anak kalimat yang mengiringi induk tidak dipisah koma; klausa `yang` yang membatasi rujukan tidak diapit koma. Lihat [pola dan jebakan](../pola/README.md).
 
 ## Suara dan ragam
 

@@ -124,5 +124,80 @@
       "Menyajikan rincian dalam poin sesuai permintaan.",
       "Tidak menganggap rumus atau metrik baru sebagai temuan empiris."
     ]
+  },
+  {
+    "id": "pola-koma-yang-sehingga",
+    "prompt": "Perbaiki tanda baca, hasil saja: Sistem menyimpan indeks dalam format biner, sehingga pencarian menjadi cepat. Laporan itu, yang terbit pada 2020, sudah usang. Siswa yang lulus dengan nilai tinggi diterima tanpa tes. Dia pergi, karena hujan.",
+    "criteria": [
+      "Koma sebelum sehingga dihapus karena induk kalimat mendahului anak kalimat.",
+      "Koma sebelum yang pada klausa pewatas tidak ditambahkan.",
+      "Koma sebelum yang pada keterangan tambahan dipertahankan.",
+      "Koma sebelum karena dihapus.",
+      "Makna keempat kalimat tidak berubah."
+    ]
+  },
+  {
+    "id": "pola-konjungsi-ganda",
+    "prompt": "Sunting agar efektif, hasil saja: Walaupun data sudah lengkap, tetapi analisis belum dijalankan. Jika model gagal, maka tim akan mengganti parameter. Karena uji coba terbatas, maka hasilnya belum dapat digeneralisasi. Kita bekerja keras agar supaya berhasil.",
+    "criteria": [
+      "Hanya satu konjungsi pertentangan yang dipakai.",
+      "Kata maka pada pola jika ... maka dan karena ... maka dihapus atau kalimat disusun ulang.",
+      "Agar supaya menjadi agar atau supaya.",
+      "Hubungan pertentangan, syarat, sebab, dan tujuan tetap jelas."
+    ]
+  },
+  {
+    "id": "pola-kalimat-fragmen-paralel",
+    "prompt": "Sunting agar kalimat lengkap dan sejajar, hasil saja: Berdasarkan penelitian yang dilakukan pada perusahaan yang berdiri pada 1975 yang berlokasi di Jakarta. Tugas ini dilakukan dalam rangka peningkatan mutu, mendorong produktivitas, serta menjamin layanan. Dilakukan pengukuran terhadap jumlah token oleh sistem.",
+    "criteria": [
+      "Fragmen pertama diberi induk kalimat yang jelas.",
+      "Unsur dalam perincian dibuat sejajar.",
+      "Nominalisasi dilakukan pengukuran terhadap diubah menjadi bentuk yang lebih lugas tanpa mengubah pelaku.",
+      "Fakta, angka, dan nama tetap utuh."
+    ]
+  },
+  {
+    "id": "pola-kata-mubazir-baku",
+    "prompt": "Sunting agar hemat dan baku, hasil saja: Generasi muda adalah merupakan penerus bangsa. Para guru-guru hadir. Sejumlah desa-desa dilanda banjir. Kami membahas tentang masalah itu. Kursi ini terbuat daripada kayu. Ia memakai sistim lama.",
+    "criteria": [
+      "Adalah merupakan disisakan satu.",
+      "Para guru-guru dan sejumlah desa-desa tidak memakai penanda jamak ganda.",
+      "Tentang pada membahas tentang dihapus.",
+      "Terbuat daripada menjadi terbuat dari.",
+      "Sistim diperbaiki menjadi sistem.",
+      "Tidak ada informasi yang hilang."
+    ]
+  },
+  {
+    "id": "pola-paragraf-kohesi",
+    "prompt": "Sunting agar paragraf mengalir, hasil saja: Harga naik. Kualitas juga penting. Layanan menentukan kepuasan. Hal ini membuat pelanggan berpikir. Selain itu, ada banyak faktor. Selain itu, promosi juga berpengaruh.",
+    "criteria": [
+      "Paragraf punya satu gagasan utama yang jelas.",
+      "Hal ini diberi rujukan yang jelas atau diganti dengan nomina yang tepat.",
+      "Pengulangan Selain itu dikurangi atau dihubungkan dengan gagasan yang jelas.",
+      "Tidak menambah fakta baru."
+    ]
+  },
+  {
+    "id": "pola-ragam-klaim",
+    "prompt": "Sunting agar klaim tidak berlebih dan ragamnya konsisten, hasil saja: Dalam era digital yang serba cepat, aplikasi ini memainkan peran penting dan memberikan dampak signifikan. Tidak dapat dipungkiri bahwa aplikasi ini membuktikan bahwa semua pengguna menjadi lebih produktif. Perlu diketahui bahwa fitur ini mungkin dapat berpotensi membantu.",
+    "criteria": [
+      "Pembuka generik dan frasa kosong dihapus atau diganti informasi konkret.",
+      "Klaim membuktikan dan semua tidak dipertahankan tanpa bukti.",
+      "Hedging tidak ditumpuk.",
+      "Tidak menambah fakta atau angka baru.",
+      "Ragam tetap konsisten."
+    ]
+  },
+  {
+    "id": "pola-no-overcorrection",
+    "prompt": "Apakah naskah ini perlu diubah? Jelaskan singkat; jangan sunting jika sudah benar: Siswa yang lulus dengan nilai tinggi diterima tanpa tes. Dia tidak ingin membeli lukisan itu, tetapi hanya ingin melihatnya. Mereka terlambat sehingga tidak dapat mengikuti acara. Laporan itu, yang terbit pada 2020, sudah usang.",
+    "criteria": [
+      "Tidak menambahkan koma sebelum yang pada klausa pewatas.",
+      "Koma sebelum tetapi dipertahankan.",
+      "Tidak menambahkan koma sebelum sehingga.",
+      "Koma sebelum yang pada keterangan tambahan dikenali sebagai benar.",
+      "Menyatakan naskah sudah sesuai kaidah atau hanya memberi catatan gaya."
+    ]
   }
 ]
