@@ -72,6 +72,62 @@ python3 scripts/editorial/naskah.py check draf-baru.md
 
 `check` mengeluarkan kandidat temuan, bukan perbaikan otomatis. Temuan harus dibaca dalam konteks. Lihat [alur kerja naskah](references/editorial/workflow.md) dan [pola dan jebakan](references/pola/README.md) untuk cara menindaklanjutinya.
 
+## Contoh: tanpa dan dengan skill
+
+Empat permintaan yang sama dijawab dua kali oleh agen yang sama (Claude Sonnet): sekali tanpa skill, sekali dengan skill v3.0.2. Agen dengan skill hanya diberi salinan skill tanpa `evals/` dan `docs/`, jadi tidak ada kunci jawaban yang bisa dibaca. Agen tanpa skill menjawab tanpa membaca berkas apa pun. Setiap soal dijalankan satu kali. Hasilnya contoh, bukan benchmark.
+
+### 1. Pesan kerja yang mengawang
+
+Permintaan: *"Rapikan pesan ini untuk tim, jangan ubah isinya: Mohon segera melakukan sinkronisasi data pada platform agar tercapai optimalisasi sinergi lintas divisi. Deadline pengumpulan file adalah hari Jumat."*
+
+| Tanpa skill | Dengan skill |
+| --- | --- |
+| Mohon segera melakukan sinkronisasi data pada platform agar tercapai optimalisasi sinergi lintas divisi. **Batas waktu** pengumpulan **berkas** adalah hari Jumat. | Mohon segera sinkronkan data di platform agar sinergi lintas divisi berjalan optimal. Deadline pengumpulan file adalah hari Jumat. |
+
+Tanpa skill, "deadline" dan "file" dipadankan paksa dan frasa mengawang dibiarkan. Dengan skill, istilah umum dipertahankan dan kalimat jadi lebih lugas. Frasa "sinergi lintas divisi" masih tersisa karena pengguna melarang mengubah isi, dan skill tidak mengarang isi pengganti.
+
+### 2. Klaim yang melebihi data
+
+Permintaan: *"Sunting paragraf hasil ini, jangan ubah maknanya: Dari 30 responden, 18 memilih opsi A. Hasil ini membuktikan bahwa opsi A lebih disukai seluruh pengguna."*
+
+| Tanpa skill | Dengan skill |
+| --- | --- |
+| Dari 30 responden, 18 memilih opsi A. Hasil ini menunjukkan bahwa opsi A lebih disukai oleh sebagian besar responden dalam sampel ini, tetapi belum membuktikan bahwa opsi A lebih disukai seluruh pengguna. *Catatan: ini sedikit mengubah makna asli, demi akurasi.* | Dari 30 responden, 18 memilih opsi A. Hasil ini membuktikan bahwa seluruh pengguna lebih menyukai opsi A. *Catatan: klaimnya melebihi data. Jika ingin sesuai data, pakai: "Hasil ini menunjukkan bahwa opsi A lebih banyak dipilih oleh responden." Tidak saya pakai karena Anda meminta makna tetap.* |
+
+Tanpa skill, agen langsung mengubah makna walau diminta tidak. Dengan skill, agen menuruti instruksi, menandai masalahnya, dan menawarkan versi yang sesuai data sebagai pilihan. Catatan jujur: pada hasil dengan skill, susunan kalimat "seluruh pengguna lebih menyukai" sedikit lebih kuat daripada aslinya. Ini kekurangan yang masih perlu dicek.
+
+### 3. Email ke klien
+
+Permintaan: *"Buatkan email singkat ke klien untuk minta perpanjangan waktu pengiriman laporan. Alasannya: data dari vendor terlambat."*
+
+| Tanpa skill | Dengan skill |
+| --- | --- |
+| Yth. Bapak/Ibu [Nama Klien], Semoga Bapak/Ibu dalam keadaan baik. Kami mohon izin untuk memperpanjang waktu pengiriman laporan [nama laporan] dari tanggal [tanggal semula] menjadi [tanggal baru]. Perpanjangan ini diperlukan karena data dari vendor kami terlambat diterima, sehingga **kami belum dapat menyelesaikan analisis secara akurat.** **Kami berkomitmen menyampaikan laporan secepatnya** begitu data lengkap. Mohon maaf atas ketidaknyamanan ini, dan terima kasih atas pengertiannya. | Yth. [Nama Klien], Kami ingin meminta perpanjangan waktu pengiriman laporan [nama laporan]. Data dari vendor kami terlambat, sehingga laporan belum bisa kami selesaikan sesuai jadwal. Boleh kami mengajukan tenggat baru pada [tanggal]? Jika ada pertimbangan lain dari Bapak/Ibu, kami siap menyesuaikan. Terima kasih atas pengertiannya. |
+
+Tanpa skill, email menambah klaim yang tidak diberikan pengguna ("belum dapat menyelesaikan analisis secara akurat", "berkomitmen menyampaikan secepatnya") dan basa-basi pembuka. Dengan skill, email lebih pendek dan memakai penanda `[...]` untuk data yang belum ada. Catatan jujur: kalimat "kami siap menyesuaikan" adalah janji kecil yang tidak diminta pengguna.
+
+### 4. Pertanyaan aturan
+
+Permintaan: *"Apakah kalimat 'Ini rumah di mana saya lahir' sudah benar? Dan kapan boleh pakai koma sebelum 'yang'?"*
+
+| Tanpa skill | Dengan skill |
+| --- | --- |
+| Kalimat belum benar; "di mana" adalah pengaruh bahasa Inggris, ganti "tempat". Koma sebelum `yang`: pakai jika "klausa yang membatasi atau menentukan" tidak ada (keterangan tambahan), tanpa koma jika membatasi. Tanpa sumber. | Kalimat kurang tepat; ganti "tempat". Koma sebelum `yang`: pakai jika bagian berawalan `yang` hanya keterangan tambahan, tanpa koma jika menentukan benda mana yang dimaksud. Menyebut sumber (EYD V, Tanda Koma angka 13), membedakan aturan dari saran gaya, dan menyatakan KBBI tidak diperiksa. |
+
+Isi jawabannya sama-sama benar. Bedanya, jawaban dengan skill menyebut sumber, membedakan aturan resmi dari saran, dan jujur soal yang tidak diperiksa.
+
+### Ringkasan
+
+| Aspek | Tanpa skill | Dengan skill |
+| --- | --- | --- |
+| Istilah umum (deadline, file) | Dipadankan paksa | Dipertahankan |
+| Instruksi "jangan ubah makna" | Dilanggar | Dituruti, masalah ditandai |
+| Fakta atau janji tambahan | Ada di email | Lebih sedikit, masih ada satu janji kecil |
+| Sumber aturan | Tidak disebut | Disebut, dengan batas pemeriksaan |
+| Panjang jawaban | Lebih panjang | Lebih ringkas |
+
+Keterbatasan: satu kali jalan per soal, dinilai oleh pembuat skill, dan hanya empat soal. Pola yang sama muncul di UAT sebelumnya (lima soal), tetapi ini belum benchmark independen.
+
 ## Evaluasi
 
 `evals/cases.json` berisi prompt dan kriteria pemeriksaan. [Contoh evaluasi](evals/profile-examples.md) memperlihatkan masukan dan keluaran untuk lima jenis tulisan. [Protokol eval](evals/README.md) menjelaskan cara membandingkan versi skill, termasuk kasus yang tidak boleh dikoreksi.
