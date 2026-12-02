@@ -112,7 +112,7 @@ Permintaan: *"Apakah kalimat 'Ini rumah di mana saya lahir' sudah benar? Dan kap
 
 | Tanpa skill | Dengan skill |
 | --- | --- |
-| Kalimat belum benar; "di mana" adalah pengaruh bahasa Inggris, ganti "tempat". Koma sebelum `yang`: pakai jika "klausa yang membatasi atau menentukan" tidak ada (keterangan tambahan), tanpa koma jika membatasi. Tanpa sumber. | Kalimat kurang tepat; ganti "tempat". Koma sebelum `yang`: pakai jika bagian berawalan `yang` hanya keterangan tambahan, tanpa koma jika menentukan benda mana yang dimaksud. Menyebut sumber (EYD V, Tanda Koma angka 13), membedakan aturan dari saran gaya, dan menyatakan KBBI tidak diperiksa. |
+| Kalimat belum benar; "di mana" adalah pengaruh bahasa Inggris, ganti "tempat". Koma sebelum `yang`: tanpa koma jika klausa `yang` membatasi benda yang disebut; pakai koma jika hanya menambah keterangan. Memakai istilah seperti "klausa", dan tanpa sumber. | Kalimat kurang tepat; ganti "tempat". Koma sebelum `yang`: pakai jika bagian berawalan `yang` hanya keterangan tambahan, tanpa koma jika menentukan benda mana yang dimaksud. Menyebut sumber (EYD V, Tanda Koma angka 13), membedakan aturan dari saran gaya, dan menyatakan KBBI tidak diperiksa. |
 
 Isi jawabannya sama-sama benar. Bedanya, jawaban dengan skill menyebut sumber, membedakan aturan resmi dari saran, dan jujur soal yang tidak diperiksa.
 
