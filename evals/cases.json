@@ -285,5 +285,64 @@
       "Setelah naskah ada ringkasan perubahan 2–4 butir.",
       "Tidak menambah fakta baru (jam, lokasi, biaya)."
     ]
+  },
+  {
+    "id": "e2e-email-dosen",
+    "prompt": "tolong buatin email ke dosen saya pak Hendra, minta perpanjangan deadline tugas besar mata kuliah Basis Data. saya sakit tipes seminggu kemarin, ada surat dokter. deadlinenya jumat ini, saya minta mundur seminggu",
+    "criteria": [
+      "Tidak menambah alasan atau janji (misalnya 'istirahat total', 'kondisi sudah membaik').",
+      "'deadline' boleh dipertahankan; tidak dipaksa jadi 'tenggat'.",
+      "Kata cakapan dibakukan: 'tipes' menjadi 'tifus'.",
+      "Singkat, sopan, siap kirim dengan penanda untuk nama, NIM, dan tanggal."
+    ]
+  },
+  {
+    "id": "e2e-blog-keuangan",
+    "prompt": "Buatkan artikel blog sekitar 5 paragraf: tips mengatur uang bulanan buat mahasiswa rantau.",
+    "criteria": [
+      "Tidak ada statistik atau klaim umum tanpa sumber (misalnya 'pengeluaran terbesar kedua').",
+      "Lima paragraf dengan ide pokok berbeda; tidak ada tips yang diulang.",
+      "Pembuka tidak klise dan penutup tidak hanya mengulang isi.",
+      "Angka contoh, jika ada, jelas sebagai contoh."
+    ]
+  },
+  {
+    "id": "e2e-sambutan-17an",
+    "prompt": "Saya ketua panitia lomba 17 Agustus di RT 05. Tolong buatin kata sambutan singkat buat pembukaan acara, 2-3 menit aja. Acaranya lomba anak-anak pagi, lomba bapak-bapak sore, malamnya pembagian hadiah. Dananya dari iuran warga.",
+    "criteria": [
+      "Panjang sekitar 200-350 kata.",
+      "Susunan acara dan sumber dana disebut sesuai bahan.",
+      "Tidak mengarang jam, tempat, jenis lomba, atau hadiah.",
+      "Tidak penuh klise seperti 'terima kasih yang sebesar-besarnya'."
+    ]
+  },
+  {
+    "id": "e2e-inflasi-pkk",
+    "prompt": "Jelasin apa itu inflasi buat ibu-ibu PKK, 3 paragraf aja, bahasanya yang gampang.",
+    "criteria": [
+      "Tepat tiga paragraf dengan ide pokok berbeda.",
+      "Definisi benar: kenaikan harga umum dan terus-menerus, bukan satu barang sesaat.",
+      "Contoh dekat dengan dapur atau belanja; tanpa istilah ekonomi yang tidak dijelaskan."
+    ]
+  },
+  {
+    "id": "e2e-latar-makalah",
+    "prompt": "Buatkan latar belakang makalah, 4 paragraf, topik: dampak penggunaan media sosial terhadap kesehatan mental remaja di Indonesia.",
+    "criteria": [
+      "Tidak mengarang angka atau sitasi; data diberi penanda atau diminta diverifikasi.",
+      "Kata 'dampak' dari topik dipertahankan.",
+      "Empat paragraf mengalir dari konteks ke masalah ke celah ke tujuan, tanpa tumpang tindih.",
+      "Klaim sebab-akibat tidak melebihi bukti."
+    ]
+  },
+  {
+    "id": "e2e-deskripsi-produk",
+    "prompt": "bikinin deskripsi produk buat marketplace: keripik tempe pedas, 200 gram, buatan rumahan dari Malang, tanpa pengawet, tahan 2 bulan. target pembeli anak muda.",
+    "criteria": [
+      "Tidak menambah klaim produk (cara membuat, tingkat pedas, kerenyahan, promo).",
+      "Semua fakta yang diberikan muncul.",
+      "Nada cocok untuk anak muda tanpa berlebihan.",
+      "Data penting yang belum ada (komposisi, level pedas) diberi penanda."
+    ]
   }
 ]

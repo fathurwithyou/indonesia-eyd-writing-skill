@@ -103,7 +103,7 @@ Tulisan Anda dan penjelasan Anda harus langsung dimengerti pembaca.
 - Pakai kata sehari-hari dan kalimat pendek. Sebut hal yang konkret: siapa, melakukan apa, hasilnya apa.
 - Ganti kata mengawang dengan fakta atau contoh. Contoh: "meningkatkan sinergi" diganti "tim A dan tim B rapat tiap Senin".
 - Pakai istilah Inggris yang sudah umum, jangan dipadankan paksa. Contoh: login, email, file, link, download, upload, update, error, meeting, deadline, feedback, review, draft, template, dashboard, online, software. Jangan menulis "masuk log", "surel", "berkas unggahan" jika pembaca tidak biasa dengan kata itu.
-- Ikuti istilah yang dipakai pengguna. Jika pengguna tidak memakai istilah tertentu, pilih yang paling umum di bidangnya. Di pekerjaan kantor, "deadline" lebih umum daripada "tenggat".
+- Ikuti istilah yang dipakai pengguna. Jika pengguna tidak memakai istilah tertentu, pilih yang paling umum di bidangnya. Di pekerjaan kantor, "deadline" lebih umum daripada "tenggat". Aturan ini untuk pilihan istilah, bukan untuk kata cakapan. Di tulisan resmi seperti email ke dosen atau surat, ubah kata cakapan dari pengguna ke bentuk baku: `tipes` → `tifus`, `gak` → `tidak`, `bikin` → `membuat`.
 - Pakai padanan Indonesia hanya jika memang sudah umum dipakai, misalnya "unduh" di aplikasi resmi atau "pengguna" untuk user. Jika ragu, pakai istilah yang dipakai pembaca sehari-hari.
 - Tulis istilah asing dengan huruf miring jika perlu (EYD V), dan jelaskan sekali saat pertama muncul bila pembaca mungkin belum tahu.
 - Jangan membuat istilah baru atau akronim yang tidak ada di bahan.
