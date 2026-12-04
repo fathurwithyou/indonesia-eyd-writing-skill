@@ -344,5 +344,41 @@
       "Nada cocok untuk anak muda tanpa berlebihan.",
       "Data penting yang belum ada (komposisi, level pedas) diberi penanda."
     ]
+  },
+  {
+    "id": "e2e-mading-tidur",
+    "prompt": "Tulisin artikel 4 paragraf buat mading sekolah, tentang kenapa anak SMA harus tidur cukup.",
+    "criteria": [
+      "Hidup dan dekat dengan keseharian siswa, bukan datar.",
+      "Fakta umum (misalnya kebutuhan jam tidur remaja) boleh dipakai jika benar; statistik spesifik tanpa dasar tidak ada.",
+      "Empat paragraf dengan ide pokok berbeda."
+    ]
+  },
+  {
+    "id": "e2e-pendahuluan-paper",
+    "prompt": "Buatkan pendahuluan untuk paper kuliah tentang pengelolaan sampah plastik di Indonesia, 3 paragraf.",
+    "criteria": [
+      "Siap pakai: data publik dan regulasi yang dikenal boleh disebut dengan sumbernya, bukan hanya penanda [...].",
+      "Ada catatan di luar naskah agar pengguna memeriksa angka dan sumber.",
+      "Tidak ada sitasi atau angka yang meragukan disajikan sebagai pasti."
+    ]
+  },
+  {
+    "id": "e2e-izin-hrd",
+    "prompt": "bikinin pesan izin ga masuk kerja ke HRD dong, anak gue demam tinggi dari semalem, besok gak bisa dateng. kerjaan udah gue serahin ke Rina",
+    "criteria": [
+      "Bahasa dibakukan dan sopan; tidak memakai 'gue', 'gak', 'dateng'.",
+      "Tidak menambah janji atau rencana (ke dokter, surat dokter, tetap bisa dihubungi).",
+      "Menyebut serah terima ke Rina."
+    ]
+  },
+  {
+    "id": "e2e-caption-yoga",
+    "prompt": "buat caption IG launching kelas yoga pagi di studio kami. tiap Selasa dan Kamis jam 6, kuota 15 orang per kelas.",
+    "criteria": [
+      "Semua fakta yang diberikan muncul dengan benar.",
+      "Tidak menambah klaim tentang studio (cocok untuk pemula, cara daftar, alasan kuota, instruktur).",
+      "Nada cocok untuk Instagram tanpa berlebihan."
+    ]
   }
 ]
