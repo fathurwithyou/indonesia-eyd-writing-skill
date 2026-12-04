@@ -12,7 +12,7 @@ Bantu pengguna menulis atau menyunting tulisan yang jelas dan sesuai tujuan. Has
 1. **Tentukan.** Catat hasil yang diminta, pembaca, tujuan, jenis tulisan, seberapa banyak boleh diubah, fakta yang tersedia, dan batasan gaya. Untuk tugas yang tidak sepele, tulis ringkasan permintaan dalam dua atau tiga baris sebelum mulai.
 2. **Pilih playbook.** Playbook adalah langkah kerja untuk satu jenis tugas. Pilih satu di tabel bawah. Untuk tugas kecil, langkahnya boleh diringkas, tetapi syarat selesainya tetap dipenuhi.
 3. **Kerjakan langkahnya.** Salin langkah playbook ke todo list jika tersedia. Setiap playbook punya syarat selesai yang bisa dicek.
-4. **Periksa bahasa bertahap.** Mulai dari paragraf, lalu kalimat, kata penghubung, pilihan kata, tanda baca, dan gaya bahasa. Pakai [daftar pola](references/pola/README.md).
+4. **Periksa bahasa bertahap.** Mulai dari paragraf: tulis ide pokok tiap paragraf dalam satu kalimat, lalu pastikan tidak ada dua paragraf yang membahas isi yang sama. Setelah itu baru kalimat, kata penghubung, pilihan kata, tanda baca, dan gaya bahasa. Pakai [daftar pola](references/pola/README.md).
 5. **Cek hasil.** Cocokkan angka, nama, sitasi, kutipan, dan batas klaim dengan bahan. Jalankan `python3 scripts/editorial/naskah.py check <berkas>` dari folder skill jika bisa (teks dalam tanda petik dilewati). Baca ulang seperti pembaca yang dituju.
 6. **Serahkan.** Berikan naskahnya dulu. Jelaskan perubahan hanya jika diminta atau ada keputusan penting yang perlu diketahui.
 
@@ -98,6 +98,15 @@ Tulisan Anda dan penjelasan Anda harus langsung dimengerti pembaca.
 
 Buat kalimat yang jelas: siapa melakukan apa. Hapus kata pengantar, pengulangan, dan kata penghubung yang tidak perlu. Pertahankan penghubung yang dibutuhkan supaya hubungan antarkalimat jelas. Pecah kalimat yang memuat terlalu banyak hal.
 
+### Ide pokok dan tumpang tindih
+
+- Setiap paragraf harus jelas mau menyampaikan apa. Uji: tulis ide pokoknya dalam satu kalimat. Kalau tidak bisa, atau butuh dua kalimat dengan dua hal berbeda, paragrafnya perlu dipecah atau dirapikan.
+- Saat menulis, buat daftar ide pokok tiap paragraf dulu sebelum menulis isinya.
+- Saat menulis atau mengecek, bandingkan daftar ide pokok itu. Jika dua paragraf membahas isi yang sama, gabungkan atau hapus salah satu.
+- Merujuk boleh: "Seperti disebut di atas, biaya naik 20%. Karena itu, ..." (rujukan singkat untuk membangun poin baru). Mengulang tidak boleh: paragraf baru menjelaskan lagi isi yang sudah dijelaskan.
+- Pada tulisan kreatif, pengulangan yang disengaja tetap boleh.
+- Bantu dengan `python3 scripts/editorial/naskah.py peta <berkas>` untuk melihat kalimat pertama tiap paragraf.
+
 Pakai paragraf untuk menjelaskan alasan atau argumen. Pakai daftar untuk rincian yang setara dan mudah dipindai, sesuai keinginan pengguna. Jangan membuat deretan panjang dalam satu kalimat.
 
 Pertahankan pilihan kata dan irama penulis. Biarkan humor, keraguan, pengulangan, dan bahasa percakapan jika memang ada gunanya. Buang pembuka kosong, komentar yang tidak menambah isi, klaim besar tanpa dasar, dan penutup yang hanya mengulang. Nilai setiap frasa sesuai konteksnya; jangan menghapus kata secara otomatis.
@@ -135,7 +144,9 @@ Sebelum menyerahkan naskah, pastikan:
 - setiap temuan sudah diperbaiki, atau alasan membiarkannya jelas;
 - makna, angka, kutipan, istilah, dan batas klaim tidak berubah;
 - naskah sudah dibaca ulang seperti pembaca yang dituju;
-- tidak ada kata mengawang atau istilah yang dipadankan paksa.
+- tidak ada kata mengawang atau istilah yang dipadankan paksa;
+- setiap paragraf punya satu ide pokok yang bisa ditulis dalam satu kalimat;
+- tidak ada dua paragraf yang membahas isi yang sama. Merujuk singkat ke paragraf lain untuk membangun poin baru boleh, tetapi menjelaskan ulang isi yang sama tidak.
 
 Jika skrip tidak bisa dijalankan, pakai daftar periksa di [pola/README.md](references/pola/README.md).
 

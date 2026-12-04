@@ -10,7 +10,7 @@ import yaml
 from sync_distribution import DEST, ROOT, differences
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from editorial.naskah import check_lines
+from editorial.naskah import check_lines, paragraph_map
 
 
 def require(condition, message):
@@ -85,6 +85,12 @@ def check_patterns():
         )
     ]
     require(not check_lines(clean), "Pattern checker produced a false positive on clean text")
+    peta = paragraph_map([(1, "# Bab"), (2, "Biaya naik 20%. Tim cemas."), (3, ""), (4, "Karena itu, rapat dipangkas.")])
+    require(
+        [(p["paragraf"], p["bagian"], p["kalimat_pertama"], p["kalimat"]) for p in peta]
+        == [(1, "Bab", "Biaya naik 20%.", 2), (2, "Bab", "Karena itu, rapat dipangkas.", 1)],
+        "Paragraph map is wrong",
+    )
 
 
 def main():

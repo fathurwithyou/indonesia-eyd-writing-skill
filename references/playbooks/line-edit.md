@@ -13,8 +13,9 @@ Gunakan saat pengguna minta tulisan lebih jelas, ringkas, atau rapi, tetapi tida
 5. Periksa [pola/kata.md](../pola/kata.md): kata berlebihan, bentuk tidak baku, kata depan, dan pasangan kata.
 6. Periksa [pola/tanda-baca.md](../pola/tanda-baca.md) setelah kalimatnya selesai dirapikan.
 7. Pertahankan istilah, angka, kutipan, dan batas klaim. Jangan menambah fakta.
-8. Baca ulang seperti pembaca yang dituju. Jalankan `naskah.py check` jika tersedia.
-9. Serahkan naskah dan catatan singkat jika ada keputusan yang perlu diketahui.
+8. Jika ada paragraf tanpa ide pokok yang jelas atau dua paragraf yang membahas isi yang sama, jangan memindahkan paragraf. Tandai saja di catatan dan sarankan structural edit.
+9. Baca ulang seperti pembaca yang dituju. Jalankan `naskah.py check` jika tersedia.
+10. Serahkan naskah dan catatan singkat jika ada keputusan yang perlu diketahui.
 
 ## Selesai kalau
 

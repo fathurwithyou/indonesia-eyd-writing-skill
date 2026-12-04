@@ -7,7 +7,7 @@ Gunakan saat pengguna minta audit, penilaian, atau second opinion. Jika bisa mem
 ## Langkah
 
 1. Tulis maksud naskah dan siapa pembacanya.
-2. Baca naskah terhadap brief, panduan jenis tulisan, dan [pola/README.md](../pola/README.md).
+2. Tulis ide pokok tiap paragraf dalam satu kalimat, lalu cek paragraf yang ide pokoknya kabur dan paragraf yang membahas isi yang sama. Baca naskah terhadap brief, panduan jenis tulisan, dan [pola/README.md](../pola/README.md).
 3. Kumpulkan temuan. Setiap temuan memuat:
    - baris atau kutipan persis;
    - pola atau aturan yang dilanggar, beserta statusnya (Kaidah, Saran, atau Periksa);

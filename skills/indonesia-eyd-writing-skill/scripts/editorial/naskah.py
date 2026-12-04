@@ -391,6 +391,38 @@ def check_lines(lines):
     return findings
 
 
+def paragraph_map(lines):
+    """Group (line number, text) pairs into paragraphs; headings start a new section."""
+    result, section, current = [], "", []
+
+    def flush():
+        if current:
+            text = " ".join(part.strip() for _, part in current)
+            sentences = [m.strip() for m in SENTENCE.findall(text) if m.strip()]
+            result.append(
+                {
+                    "paragraf": len(result) + 1,
+                    "baris": current[0][0],
+                    "bagian": section,
+                    "kalimat_pertama": sentences[0] if sentences else text,
+                    "kalimat": len(sentences),
+                    "kata": len(text.split()),
+                }
+            )
+            current.clear()
+
+    for number, line in lines:
+        if not line.strip():
+            flush()
+        elif CHECK_HEADING.match(line):
+            flush()
+            section = line.strip().lstrip("#").strip()
+        else:
+            current.append((number, line))
+    flush()
+    return result
+
+
 def check(path):
     return check_lines(prose_lines(path))
 
@@ -405,6 +437,8 @@ def main():
     difference.add_argument("after", type=Path)
     checker = commands.add_parser("check", help="Temukan kandidat pola bahasa dan tanda baca.")
     checker.add_argument("file", type=Path)
+    mapper = commands.add_parser("peta", help="Tampilkan kalimat pertama tiap paragraf untuk mengecek ide pokok dan tumpang tindih.")
+    mapper.add_argument("file", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "inspect":
@@ -415,6 +449,8 @@ def main():
                 "sesudah": str(args.after),
                 "perubahan": compare(inspect(args.before), inspect(args.after)),
             }
+        elif args.command == "peta":
+            result = {"berkas": str(args.file), "paragraf": paragraph_map(prose_lines(args.file))}
         else:
             findings = check(args.file)
             counts = Counter(item["pola"] for item in findings)

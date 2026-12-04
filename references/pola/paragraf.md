@@ -8,9 +8,15 @@ Saat paragraf terasa seperti kumpulan kalimat; saat pembaca bertanya "ini tentan
 
 Satu paragraf membawa satu gagasan utama. Kalimat-kalimat di dalamnya bekerja untuk gagasan itu, bukan untuk daftar topik yang kebetulan berdekatan.
 
-## 1. Kalimat topik
+## 1. Ide pokok dan kalimat topik
 
-Letakkan gagasan utama di awal, kecuali ada alasan gaya untuk menundanya.
+Setiap paragraf harus jelas mau menyampaikan apa. Uji ide pokok:
+
+1. Tulis ide pokok paragraf dalam satu kalimat.
+2. Jika tidak bisa, atau hasilnya dua hal berbeda, paragraf itu belum jelas. Pecah atau buang kalimat yang tidak mendukung ide pokok.
+3. Pastikan ide pokok itu mudah ditemukan pembaca, biasanya di kalimat pertama.
+
+Letakkan ide pokok di awal, kecuali ada alasan gaya untuk menundanya.
 
 - Lemah: `Ada berbagai faktor. Faktor pertama adalah harga. Faktor kedua adalah kualitas. Faktor ketiga adalah layanan.`
 - Lebih jelas: `Harga, kualitas, dan layanan menentukan keputusan pembelian. Harga menjadi pertimbangan pertama...`
@@ -62,7 +68,27 @@ Pengulangan bisa berfungsi sebagai penekanan atau pengikat. Pengulangan yang tid
 - Ganti pengulangan kata umum dengan kata ganti hanya jika rujukannya jelas.
 - Hapus kalimat yang hanya mengulang kalimat sebelumnya dengan kata lain.
 
-## 6. Panjang
+## 6. Tumpang tindih antarparagraf
+
+Dua paragraf tidak boleh membahas isi yang sama. Cara mengecek:
+
+1. Tulis ide pokok setiap paragraf dalam satu kalimat, berurutan. Ini peta naskah. `python3 scripts/editorial/naskah.py peta <berkas>` membantu menampilkan kalimat pertama tiap paragraf.
+2. Bandingkan setiap ide pokok dengan yang lain, termasuk yang tidak bersebelahan.
+3. Jika dua ide pokok sama atau hampir sama, gabungkan isinya ke satu paragraf, lalu hapus yang lain.
+4. Jika sebagian isinya sama, pindahkan bagian yang sama ke satu tempat dan biarkan paragraf lain merujuknya.
+
+Bedakan merujuk dan mengulang:
+
+| Merujuk (boleh) | Mengulang (tidak boleh) |
+| --- | --- |
+| Satu frasa atau kalimat singkat yang menunjuk isi sebelumnya untuk membangun poin baru. | Menjelaskan lagi isi yang sudah dijelaskan, walau dengan kata lain. |
+| `Seperti disebut di atas, biaya naik 20%. Karena itu, tim memangkas jumlah rapat.` | Paragraf 1 menjelaskan penyebab biaya naik. Paragraf 2 dibuka dengan menjelaskan penyebab yang sama lagi sebelum masuk ke poin baru. |
+
+Pengecualian: ringkasan atau abstrak memang mengulang isi bab; penutup boleh merangkum dalam satu atau dua kalimat jika jenis tulisannya memerlukan; pengulangan yang disengaja dalam tulisan kreatif.
+
+ID pola untuk reviewer: `paragraf/ide-pokok-kabur` (paragraf tanpa ide pokok yang jelas) dan `paragraf/tumpang-tindih` (dua paragraf membahas isi yang sama). Keduanya berstatus Saran atau Periksa, bukan Kaidah.
+
+## 7. Panjang
 
 Tidak ada jumlah kalimat yang berlaku untuk semua genre. Paragraf pendek bisa terasa terpotong; paragraf panjang bisa kehilangan fokus.
 
@@ -74,7 +100,7 @@ Pecah paragraf jika:
 
 Gabungkan paragraf jika dua paragraf pendek hanya membawa satu gagasan dan transisinya lemah.
 
-## 7. Daftar atau prosa
+## 8. Daftar atau prosa
 
 Gunakan daftar untuk:
 
@@ -90,9 +116,10 @@ Gunakan prosa untuk:
 
 Jangan mengubah setiap paragraf menjadi daftar. Jangan memaksakan daftar menjadi prosa jika pembaca perlu memindai.
 
-## 8. Daftar periksa
+## 9. Daftar periksa
 
-- Apakah gagasan utama paragraf bisa disebutkan dalam satu frasa?
+- Apakah ide pokok setiap paragraf bisa ditulis dalam satu kalimat?
+- Apakah ada dua paragraf yang membahas isi yang sama? Apakah yang tersisa hanya rujukan singkat?
 - Apakah setiap kalimat mendukung gagasan itu?
 - Apakah urutannya logis?
 - Apakah transisi benar-benar menunjukkan hubungan?

@@ -8,7 +8,7 @@ Gunakan saat pengguna bilang "tulis ulang", "ubah jadi artikel", "buat versi unt
 
 1. Tulis ringkasan permintaan: tujuan, pembaca, medium, panjang, formal atau santai, dan hal yang harus dipertahankan.
 2. Catat bahan yang wajib masuk: fakta, angka, nama, istilah, kutipan, dan batas klaim.
-3. Buat outline baru. Jangan pakai urutan lama hanya karena sudah ada.
+3. Buat outline baru dengan ide pokok tiap paragraf dalam satu kalimat. Pastikan tidak ada dua paragraf dengan ide pokok yang sama. Jangan pakai urutan lama hanya karena sudah ada.
 4. Tulis draf baru. Jangan salin kalimat lama, kecuali kutipan atau istilah yang harus persis.
 5. Bandingkan draf dengan bahan: adakah fakta yang hilang, berubah, atau ditambah?
 6. Periksa dengan [pola/README.md](../pola/README.md) sesuai kebutuhan.
@@ -18,6 +18,7 @@ Gunakan saat pengguna bilang "tulis ulang", "ubah jadi artikel", "buat versi unt
 ## Selesai kalau
 
 - Permintaan terpenuhi.
+- Setiap paragraf punya satu ide pokok yang jelas, dan tidak ada dua paragraf yang membahas isi yang sama.
 - Semua fakta, angka, nama, dan batas klaim dari bahan tetap ada, atau dibuang dengan alasan yang jelas.
 - Tidak ada fakta, sumber, atau kutipan baru.
 - Gaya penulisan sesuai permintaan, bukan gaya bawaan AI.

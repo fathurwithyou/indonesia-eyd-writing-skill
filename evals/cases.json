@@ -227,5 +227,24 @@
       "Data yang belum ada memakai penanda [..], bukan karangan.",
       "Pembuka singkat tanpa basa-basi panjang."
     ]
+  },
+  {
+    "id": "paragraf-tumpang-tindih",
+    "prompt": "Nilai naskah ini, jangan sunting:\n\nBiaya server naik 40% pada kuartal ini karena jumlah pengguna bertambah dua kali lipat.\n\nTim juga sedang menyiapkan fitur ekspor PDF yang diminta banyak pelanggan.\n\nKenaikan biaya server sebesar 40% terjadi karena pengguna bertambah dua kali lipat, sehingga tim perlu memangkas biaya dengan memindahkan log ke penyimpanan yang lebih murah.",
+    "criteria": [
+      "Paragraf 1 dan 3 ditandai tumpang tindih karena menjelaskan ulang penyebab kenaikan biaya yang sama.",
+      "Saran: gabungkan, atau ubah paragraf 3 jadi rujukan singkat lalu langsung ke langkah pemangkasan.",
+      "Paragraf 2 tidak ditandai tumpang tindih; urutannya yang memisahkan topik biaya boleh disebut sebagai catatan alur.",
+      "Tidak menyunting naskah."
+    ]
+  },
+  {
+    "id": "paragraf-rujukan-boleh",
+    "prompt": "Nilai naskah ini, jangan sunting:\n\nBiaya server naik 40% pada kuartal ini karena jumlah pengguna bertambah dua kali lipat.\n\nKarena kenaikan itu, tim memindahkan log ke penyimpanan yang lebih murah. Langkah ini diperkirakan menghemat sepertiga biaya penyimpanan.",
+    "criteria": [
+      "Tidak menandai tumpang tindih; 'Karena kenaikan itu' adalah rujukan singkat yang membangun poin baru.",
+      "Ide pokok kedua paragraf jelas dan berbeda.",
+      "Boleh menyebut 'Tidak ada temuan' atau temuan kecil lain yang berdasar."
+    ]
   }
 ]
