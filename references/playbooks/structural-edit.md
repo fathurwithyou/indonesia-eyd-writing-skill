@@ -20,7 +20,9 @@ Gunakan saat bagian, paragraf, atau urutan isi perlu diubah, pembaca kehilangan 
    - ringkasan atau abstrak masih sesuai isi;
    - tidak ada isi yang hilang atau ganda.
 8. Baca ulang dari awal. Jalankan `naskah.py check` jika tersedia.
-9. Serahkan naskah dan ringkasan perubahan.
+9. Serahkan naskah, lalu ringkasan perubahan dalam dua sampai empat butir (apa yang digabung, dipindah, atau dihapus). Ringkasan ini wajib walau naskahnya pendek.
+
+Sebelum menyerahkan, tinjau sendiri dengan [daftar tinjau](../../SKILL.md#daftar-tinjau), perbaiki, dan ulangi sampai bersih.
 
 ## Selesai kalau
 

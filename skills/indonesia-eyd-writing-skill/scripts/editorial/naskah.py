@@ -391,6 +391,30 @@ def check_lines(lines):
     return findings
 
 
+ABBREVIATIONS = {
+    "dr", "drs", "dra", "ir", "prof", "h", "hj", "kh", "st", "sdr", "sdri", "bpk", "yth", "no",
+    "hlm", "dll", "dsb", "dst", "tsb", "mis", "kol", "jl", "tel", "a.n", "u.p", "s.d", "m.si", "s.t", "s.h", "s.e",
+}
+SENTENCE_END = re.compile(r"""[.!?]+["'”’)\]]*(?=\s+["'“‘(\[]?[A-Z0-9])""")
+
+
+def split_sentences(text):
+    """Split on . ! ? followed by a capital letter; skip common abbreviations and initials."""
+    # ponytail: heuristic splitter, not a full Indonesian sentence tokenizer.
+    sentences, start = [], 0
+    for match in SENTENCE_END.finditer(text):
+        word = text[start:match.start()].split()[-1:] or [""]
+        token = word[0].lower().rstrip(".")
+        if token in ABBREVIATIONS or (len(token) == 1 and token.isalpha()):
+            continue
+        sentences.append(text[start:match.end()].strip())
+        start = match.end()
+    tail = text[start:].strip()
+    if tail:
+        sentences.append(tail)
+    return sentences
+
+
 def paragraph_map(lines):
     """Group (line number, text) pairs into paragraphs; headings start a new section."""
     result, section, current = [], "", []
@@ -398,7 +422,7 @@ def paragraph_map(lines):
     def flush():
         if current:
             text = " ".join(part.strip() for _, part in current)
-            sentences = [m.strip() for m in SENTENCE.findall(text) if m.strip()]
+            sentences = split_sentences(text)
             result.append(
                 {
                     "paragraf": len(result) + 1,

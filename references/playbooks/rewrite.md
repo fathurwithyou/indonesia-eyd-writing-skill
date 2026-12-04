@@ -15,6 +15,8 @@ Gunakan saat pengguna bilang "tulis ulang", "ubah jadi artikel", "buat versi unt
 7. Jalankan `naskah.py check` jika bisa. Baca ulang seperti pembaca yang dituju.
 8. Serahkan naskah. Jika ada keputusan penting, sebutkan singkat.
 
+Sebelum menyerahkan, tinjau sendiri dengan [daftar tinjau](../../SKILL.md#daftar-tinjau), perbaiki, dan ulangi sampai bersih.
+
 ## Selesai kalau
 
 - Permintaan terpenuhi.

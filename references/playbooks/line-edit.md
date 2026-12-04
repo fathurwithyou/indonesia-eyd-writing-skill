@@ -17,6 +17,8 @@ Gunakan saat pengguna minta tulisan lebih jelas, ringkas, atau rapi, tetapi tida
 9. Baca ulang seperti pembaca yang dituju. Jalankan `naskah.py check` jika tersedia.
 10. Serahkan naskah dan catatan singkat jika ada keputusan yang perlu diketahui.
 
+Sebelum menyerahkan, tinjau sendiri dengan [daftar tinjau](../../SKILL.md#daftar-tinjau), perbaiki, dan ulangi sampai bersih.
+
 ## Selesai kalau
 
 - Tidak ada kalimat yang perlu dibaca dua kali untuk dipahami.

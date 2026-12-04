@@ -91,6 +91,8 @@ def check_patterns():
         == [(1, "Bab", "Biaya naik 20%.", 2), (2, "Bab", "Karena itu, rapat dipangkas.", 1)],
         "Paragraph map is wrong",
     )
+    tricky = paragraph_map([(1, 'Uji pada dr. Ani dan Prof. Budi selesai. Budi berkata, "Saya datang." Nilai naik 3.5 poin.')])
+    require(tricky[0]["kalimat"] == 3 and tricky[0]["kalimat_pertama"].endswith("selesai."), "Sentence splitter broke on abbreviations or quotes")
 
 
 def main():

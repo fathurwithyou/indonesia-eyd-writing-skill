@@ -21,6 +21,8 @@ Gunakan untuk proposal, laporan penelitian, abstrak, artikel ilmiah, dan tinjaua
 8. Sunting bahasa dengan [pola/README.md](../pola/README.md).
 9. Serahkan naskah dan catatan tentang klaim atau batasan yang masih perlu diputuskan penulis.
 
+Sebelum menyerahkan, tinjau sendiri dengan [daftar tinjau](../../SKILL.md#daftar-tinjau), perbaiki, dan ulangi sampai bersih.
+
 ## Selesai kalau
 
 - Pertanyaan, metode, hasil, dan kesimpulan sejalan.
@@ -32,6 +34,8 @@ Gunakan untuk proposal, laporan penelitian, abstrak, artikel ilmiah, dan tinjaua
 ## Jangan
 
 - Menulis hasil yang belum ada sebagai temuan.
+- Mengganti istilah dalam judul atau topik pengguna (misalnya "pengaruh" jadi "hubungan") tanpa memberi tahu. Pertahankan istilahnya, lalu jelaskan batas rancangan di catatan.
+- Memasukkan catatan proses seperti "abstrak ini belum memuat temuan" ke dalam naskah. Untuk proposal, tulis rencana dengan kata kerja masa depan ("akan dikumpulkan").
 - Mengubah hubungan biasa (korelasi) menjadi sebab-akibat.
 - Menambah sitasi untuk memenuhi kuota.
 - Menyebut "signifikan" tanpa dasar statistik atau bukti yang sesuai.
