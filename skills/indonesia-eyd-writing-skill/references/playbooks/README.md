@@ -11,6 +11,7 @@ Playbook adalah langkah kerja untuk satu jenis tugas. Pilih satu, lalu ikuti lan
 | [rewrite.md](rewrite.md) | Naskah perlu ditulis ulang dari brief/bahan | Naskah baru |
 | [draft.md](draft.md) | Menulis baru dari bahan atau outline | Draf lengkap |
 | [research-write.md](research-write.md) | Proposal, laporan, abstrak, artikel ilmiah | Naskah riset |
+| [audit-perbaiki.md](audit-perbaiki.md) | Tulisan jadi perlu dicek dan langsung dibetulkan | Naskah diperbaiki + ringkasan + hal yang perlu keputusan |
 | [review.md](review.md) | Audit read-only, tanpa menyunting | Tabel temuan |
 | [explain-rule.md](explain-rule.md) | Menjelaskan aturan EYD atau tata bahasa | Penjelasan + sumber |
 
@@ -24,7 +25,8 @@ Playbook adalah langkah kerja untuk satu jenis tugas. Pilih satu, lalu ikuti lan
 | "Tulis ulang" | `rewrite.md` | Menyalin naskah lama dengan perubahan kecil |
 | "Buat artikel/email" | `draft.md` | Menunggu brief sempurna |
 | "Tulis proposal/abstrak" | `research-write.md` | Mengarang hasil |
-| "Nilai/audit naskah" | `review.md` | Langsung menyunting |
+| "Audit dan perbaiki makalah ini" | `audit-perbaiki.md` | Hanya memberi daftar temuan |
+| "Nilai naskah, jangan diubah" | `review.md` | Langsung menyunting |
 | "Apakah ini benar?" | `explain-rule.md` | Mengubah naskah tanpa diminta |
 | "Bantu saya memulai" | `brief.md` | Langsung menulis |
 

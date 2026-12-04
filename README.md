@@ -54,6 +54,12 @@ Untuk host yang menerima unggahan skill, buat ZIP berisi berkas dan folder yang 
 
 > Gunakan skill indonesia-eyd-writing-skill sebagai panduan utama. Baca naskah dan pedoman yang saya berikan. Susun lalu sunting bab untuk pembaca yang dituju. Periksa kembali alur, angka, sitasi, dan batas klaim sebelum menyerahkan versi akhir.
 
+Untuk mengaudit dan langsung memperbaiki tulisan yang sudah ada, misalnya makalah:
+
+> Pakai skill indonesia-eyd-writing-skill. Audit dan perbaiki makalah di `makalah.md`: susunan, argumen, kalimat, dan ejaan. Sunting berkasnya langsung, lalu beri ringkasan perubahan dan daftar hal yang perlu saya putuskan.
+
+Agent akan memeriksa dari tingkat besar ke kecil, membetulkan semua yang tidak mengubah isi, dan menandai hal yang butuh keputusan Anda, seperti klaim yang melebihi data atau sitasi yang kurang. Jika Anda hanya ingin dinilai tanpa diubah, katakan "nilai saja, jangan diubah".
+
 Alur singkat:
 
 1. Tentukan tugas, pembaca, genre, dan batasan.

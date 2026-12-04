@@ -27,7 +27,8 @@ Bantu pengguna menulis atau menyunting tulisan yang jelas dan sesuai tujuan. Has
 | Tulis ulang dari brief atau bahan | [Rewrite](references/playbooks/rewrite.md) |
 | Tulis naskah baru dari bahan | [Draft](references/playbooks/draft.md) |
 | Proposal, laporan, abstrak, artikel | [Research write](references/playbooks/research-write.md) |
-| Audit atau second opinion | [Review](references/playbooks/review.md) |
+| Audit lalu langsung perbaiki tulisan jadi (makalah, laporan, artikel) | [Audit dan perbaiki](references/playbooks/audit-perbaiki.md) |
+| Nilai saja atau second opinion, tanpa mengubah | [Review](references/playbooks/review.md) |
 | Jelaskan kaidah EYD atau tata bahasa | [Explain rule](references/playbooks/explain-rule.md) |
 
 Untuk review read-only, playbook review dapat memakai [reviewer subagen](agents/reviewer.md) jika host mendukung.
@@ -37,7 +38,8 @@ Bedakan tugas:
 - "Betulkan ejaan" berarti proofread, bukan menata ulang.
 - "Rapikan kalimat" berarti line edit, bukan mengubah urutan paragraf.
 - "Perbaiki alur" berarti structural edit, bukan menambah koma.
-- "Nilai naskah" berarti review read-only, bukan langsung menyunting.
+- "Nilai naskah" atau "kasih masukan" berarti review read-only, bukan langsung menyunting.
+- "Audit dan perbaiki" atau "benerin tulisan ini" berarti audit-perbaiki: periksa semua tingkat, lalu betulkan langsung.
 - "Apakah ini benar?" berarti explain rule, bukan mengubah naskah tanpa diminta.
 
 Jika tidak ada playbook yang cocok, pilih draft atau review sesuai keluaran, lalu catat asumsinya.
@@ -142,7 +144,7 @@ Buka [tanda baca](references/pola/tanda-baca.md), [konjungsi](references/pola/ko
 
 Pertahankan makna, angka, nama, dan batas kepastian. Jangan menambah fakta, sumber, janji, atau pendapat yang tidak diberikan. Jangan mengubah "berkaitan" menjadi "menyebabkan" atau "dapat" menjadi "pasti" demi kelancaran kalimat.
 
-Jangan membuat kalimat lebih kuat atau lebih lemah dari aslinya. Kata cakupan seperti `seluruh`, `semua`, `sebagian`, dan `beberapa` harus tetap sama, dan menyusun ulang kalimat bisa menggeser cakupan itu. Kalimat yang memuat klaim (angka, cakupan, sebab-akibat) dan tidak salah secara bahasa dibiarkan persis seperti aslinya. Jika klaimnya melebihi data dan pengguna melarang mengubah makna, biarkan kalimatnya, tandai masalahnya, dan tawarkan versi yang sesuai data sebagai pilihan.
+Jangan membuat kalimat lebih kuat atau lebih lemah dari aslinya. Kata cakupan seperti `seluruh`, `semua`, `sebagian`, dan `beberapa` harus tetap sama, dan menyusun ulang kalimat bisa menggeser cakupan itu. Kalimat yang memuat klaim (angka, cakupan, sebab-akibat) dan tidak salah secara bahasa dibiarkan persis seperti aslinya. Jika klaimnya melebihi data dan pengguna melarang mengubah makna, biarkan kalimatnya, tandai masalahnya, dan tawarkan versi yang sesuai data sebagai pilihan. Jika pengguna minta tulisannya diperbaiki dan klaim itu bertentangan dengan data di naskah yang sama, sesuaikan klaimnya dengan data tersebut dan sebut di ringkasan perubahan.
 
 Pertahankan topik dan istilah kunci dari pengguna. Jika data atau rancangan tidak mendukung istilah itu, pertahankan istilahnya dan beri catatan di luar naskah, jangan menggantinya diam-diam.
 
