@@ -38,7 +38,7 @@ Plugin ini berisi satu skill inti dan enam skill khusus. Skill inti memegang atu
 | `indonesia-eyd-review` | Menilai tanpa mengubah, atau second opinion |
 | `indonesia-eyd-jelaskan-kaidah` | Pertanyaan aturan EYD V dan tata bahasa |
 
-Skill khusus memakai tautan relatif ke `../indonesia-eyd-writing-skill/`, jadi pasang bersama skill inti. Plugin Claude Code memasang semuanya sekaligus.
+Skill khusus memakai tautan relatif ke `../indonesia-eyd-writing-skill/`, jadi selalu dipasang bersama skill inti. Plugin Claude Code memasang ketujuhnya sekaligus.
 
 ## Memasang
 
@@ -48,7 +48,7 @@ Skill khusus memakai tautan relatif ke `../indonesia-eyd-writing-skill/`, jadi p
 npx skills add fathurwithyou/indonesia-eyd-writing-skill --skill indonesia-eyd-writing-skill
 ```
 
-Skill khusus dipasang bersama skill inti dengan `npx skills add fathurwithyou/indonesia-eyd-writing-skill -g -y`.
+Skills CLI hanya memasang skill inti. Skill inti sudah memuat semua playbook dan memilihnya sendiri, tetapi enam skill khusus hanya tersedia lewat plugin Claude Code di bawah.
 
 ### Plugin Claude Code
 
