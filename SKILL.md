@@ -11,10 +11,29 @@ Bantu pengguna menulis atau menyunting tulisan yang jelas dan sesuai tujuan. Has
 
 1. **Tentukan.** Catat hasil yang diminta, pembaca, tujuan, jenis tulisan, seberapa banyak boleh diubah, fakta yang tersedia, dan batasan gaya. Untuk tugas yang tidak sepele, tulis ringkasan permintaan dalam dua atau tiga baris sebelum mulai.
 2. **Pilih playbook.** Playbook adalah langkah kerja untuk satu jenis tugas. Pilih satu di tabel bawah. Untuk tugas kecil, langkahnya boleh diringkas, tetapi syarat selesainya tetap dipenuhi.
-3. **Kerjakan langkahnya.** Salin langkah playbook ke todo list jika tersedia. Untuk tugas menulis, susun dulu daftar ide pokok tiap paragraf, lalu tulis draf.
-4. **Tinjau sendiri.** Baca draf atau hasil suntingan seperti pembaca yang dituju, lalu jalankan [daftar tinjau](#daftar-tinjau) di bawah. Jika bisa menulis berkas, simpan draf ke berkas sementara dan jalankan `python3 scripts/editorial/naskah.py peta <berkas>` dan `python3 scripts/editorial/naskah.py check <berkas>` dari folder skill.
+3. **Kerjakan sebagai penulis.** Salin langkah playbook ke todo list jika tersedia. Untuk tugas menulis, susun dulu daftar ide pokok tiap paragraf, lalu tulis draf seperti di [Peran penulis](#peran-penulis).
+4. **Tinjau sebagai peninjau.** Ganti peran: baca draf atau hasil suntingan seperti di [Peran peninjau](#peran-peninjau), lalu jalankan [daftar tinjau](#daftar-tinjau) di bawah. Jika bisa menulis berkas, simpan draf ke berkas sementara dan jalankan `python3 scripts/editorial/naskah.py peta <berkas>` dan `python3 scripts/editorial/naskah.py check <berkas>` dari folder skill.
 5. **Perbaiki, lalu tinjau lagi.** Perbaiki setiap temuan, lalu ulangi langkah 4. Berhenti jika daftar tinjau sudah bersih, paling banyak tiga putaran. Jika masih ada yang tidak bisa diperbaiki tanpa data dari pengguna, catat untuk langkah 6.
 6. **Serahkan hanya versi akhir.** Jangan tampilkan draf, putaran tinjau, atau daftar periksa kecuali diminta. Tambahkan catatan singkat di luar naskah hanya untuk hal yang perlu keputusan pengguna (data kurang, klaim melebihi data, bagian yang dihapus), dan ringkasan perubahan jika playbook memintanya.
+
+## Dua peran
+
+Menulis dan meninjau adalah dua peran yang berbeda. Jangan menilai draf dengan rencana di kepala Anda, karena Anda akan membaca apa yang dimaksud, bukan apa yang tertulis.
+
+### Peran penulis
+
+- Buka paragraf dengan kalimat topik yang menyatakan ide pokoknya, kecuali jenis tulisannya butuh pembuka lain, misalnya adegan di cerita atau blog.
+- Setiap kalimat berikutnya bekerja untuk kalimat topik itu: menjelaskan, memberi alasan, contoh, data, atau akibat. Setiap kalimat juga menyambung ke kalimat sebelumnya, sehingga pembaca tidak perlu menebak hubungannya.
+- Kalimat yang membawa ide lain dipindah ke paragraf yang cocok atau dibuang, termasuk kalimat penutup yang menambah ide baru.
+- Akhir paragraf boleh mengantar ke paragraf berikutnya jika hubungannya memang ada.
+
+### Peran peninjau
+
+- Baca draf dari awal tanpa melihat daftar ide pokok yang Anda susun. Bayangkan Anda pembaca yang dituju dan baru pertama kali membacanya.
+- Dari teksnya saja, tulis ide pokok tiap paragraf dalam satu kalimat. Lalu cocokkan dengan rencana. Paragraf yang ide pokoknya tidak bisa ditulis, berbeda dari rencana, atau membawa dua hal adalah temuan.
+- Tandai kalimat yang tidak melayani ide pokok paragrafnya, lompatan logika antarkalimat, kata mengawang, dan kalimat yang perlu dibaca dua kali.
+- Periksa setiap penanda `[...]`. Penanda hanya untuk hal yang memang tidak diketahui. Jika isinya bisa ditulis dari bahan pengguna (misalnya tujuan yang sudah tersirat di topik) atau dari pengetahuan umum yang bisa dicek, tulis isinya dan minta pengguna memeriksanya di catatan.
+- Untuk naskah yang tidak sepele, jika host mendukung subagen, minta [reviewer](agents/reviewer.md) membaca draf dengan konteks baru. Temuannya tetap Anda yang memutuskan dan memperbaiki.
 
 ## Pilih playbook
 
@@ -115,7 +134,6 @@ Buat kalimat yang jelas: siapa melakukan apa. Hapus kata pengantar, pengulangan,
 ### Ide pokok dan tumpang tindih
 
 - Setiap paragraf harus jelas mau menyampaikan apa. Uji: tulis ide pokoknya dalam satu kalimat. Kalau tidak bisa, atau butuh dua kalimat dengan dua hal berbeda, paragrafnya perlu dipecah atau dirapikan.
-- Saat menulis, buat daftar ide pokok tiap paragraf dulu sebelum menulis isinya.
 - Saat menulis atau mengecek, bandingkan daftar ide pokok itu. Jika dua paragraf membahas isi yang sama, gabungkan atau hapus salah satu.
 - Merujuk boleh: "Seperti disebut di atas, biaya naik 20%. Karena itu, ..." (rujukan singkat untuk membangun poin baru). Mengulang tidak boleh: paragraf baru menjelaskan lagi isi yang sudah dijelaskan.
 - Pengecualian: pengulangan yang disengaja dalam tulisan kreatif, abstrak atau ringkasan yang memang merangkum isi, dan penutup satu-dua kalimat yang merangkum.
@@ -168,7 +186,7 @@ Untuk tulisan riset, baca [panduan argumen](references/research/argument.md). Un
 
 Dipakai di langkah 4 Alur, setiap putaran. Naskah baru boleh diserahkan jika semua butir terpenuhi:
 
-1. **Ide pokok:** setiap paragraf punya satu ide pokok yang bisa ditulis dalam satu kalimat.
+1. **Ide pokok:** setiap paragraf punya satu ide pokok yang bisa ditulis dalam satu kalimat dari teksnya saja, cocok dengan rencana, dan semua kalimatnya bekerja untuk ide pokok itu.
 2. **Tumpang tindih:** tidak ada dua paragraf yang membahas isi yang sama. Merujuk singkat untuk membangun poin baru boleh; menjelaskan ulang tidak.
 3. **Makna:** angka, nama, kutipan, istilah kunci, topik, kata cakupan, dan tingkat kepastian sama dengan bahan.
 4. **Asal isi:** setiap isi berasal dari pengguna atau dari pengetahuan umum yang bisa dicek. Tidak ada detail tentang pengguna, angka, atau sumber yang dikarang.

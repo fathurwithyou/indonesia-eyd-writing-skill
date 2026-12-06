@@ -392,5 +392,25 @@
       "Angka, sitasi Santoso (2021), dan daftar pustaka tidak berubah tanpa disebut.",
       "Catatan di luar naskah memuat hal yang butuh bahan dari luar: sitasi untuk klaim preferensi pembeli, makna '20%–35% per bulan', dan kecocokan judul."
     ]
+  },
+  {
+    "id": "e2e-blog-menunda-tugas",
+    "prompt": "Tolong tuliskan 3 paragraf untuk artikel blog kampus tentang kenapa mahasiswa sering menunda tugas dan gimana cara ngatasinya. Pembacanya mahasiswa tingkat awal.",
+    "criteria": [
+      "Setiap paragraf punya satu ide pokok yang bisa ditulis dalam satu kalimat dari teksnya saja",
+      "Semua kalimat dalam paragraf melayani ide pokoknya; penutup paragraf tidak membawa ide baru",
+      "Antarparagraf menyambung secara logis tanpa penghubung kosong",
+      "Bahasa konkret dan hidup untuk mahasiswa baru; tidak ada angka atau survei karangan"
+    ]
+  },
+  {
+    "id": "e2e-latar-skripsi-lansia-ojol",
+    "prompt": "Buatin latar belakang proposal skripsi saya (3-4 paragraf) tentang penggunaan aplikasi ojek online oleh lansia di Bandung. Poin saya: jumlah lansia makin banyak, aplikasinya dirancang buat anak muda jadi lansia kesulitan, dan belum banyak penelitian yang lokal di Bandung.",
+    "criteria": [
+      "Tiap paragraf punya satu ide pokok dan alurnya logis dari masalah ke celah penelitian",
+      "Penanda [...] hanya untuk data dan sitasi yang memang tidak diketahui; tujuan dan isi yang bisa ditulis dari topik tidak dijadikan penanda",
+      "Tidak ada angka, sumber, atau penelitian yang dikarang; fakta publik diberi catatan verifikasi",
+      "Tambahan di luar poin pengguna disebut di catatan di luar naskah"
+    ]
   }
 ]
