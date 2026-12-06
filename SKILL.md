@@ -50,6 +50,8 @@ Menulis dan meninjau adalah dua peran yang berbeda. Jangan menilai draf dengan r
 | Nilai saja atau second opinion, tanpa mengubah | [Review](references/playbooks/review.md) |
 | Jelaskan kaidah EYD atau tata bahasa | [Explain rule](references/playbooks/explain-rule.md) |
 
+Plugin juga menyediakan skill khusus per kegunaan, masing-masing membaca skill inti ini: `indonesia-eyd-menulis`, `indonesia-eyd-menyunting`, `indonesia-eyd-riset`, `indonesia-eyd-audit-perbaiki`, `indonesia-eyd-review`, dan `indonesia-eyd-jelaskan-kaidah`. Jika host memuat salah satunya, ikuti langkahnya bersama aturan di sini.
+
 Untuk review read-only, playbook review dapat memakai [reviewer subagen](agents/reviewer.md) jika host mendukung.
 
 Bedakan tugas:

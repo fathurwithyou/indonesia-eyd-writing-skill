@@ -57,6 +57,36 @@ def check_package(base):
     require("$" + data["name"] in interface["default_prompt"], "Default prompt must mention skill")
 
 
+USE_CASE_SKILLS = (
+    "indonesia-eyd-menulis",
+    "indonesia-eyd-menyunting",
+    "indonesia-eyd-riset",
+    "indonesia-eyd-audit-perbaiki",
+    "indonesia-eyd-review",
+    "indonesia-eyd-jelaskan-kaidah",
+)
+
+
+def check_use_case_skills():
+    skills = ROOT / "skills"
+    found = {p.name for p in skills.iterdir() if p.is_dir()} - {"indonesia-eyd-writing-skill"}
+    require(found == set(USE_CASE_SKILLS), f"Unexpected use-case skills: {sorted(found ^ set(USE_CASE_SKILLS))}")
+    for name in USE_CASE_SKILLS:
+        base = skills / name
+        text = (base / "SKILL.md").read_text()
+        parts = text.split("---", 2)
+        require(len(parts) == 3 and not parts[0].strip(), f"Missing frontmatter: {name}")
+        data = yaml.safe_load(parts[1])
+        require(isinstance(data, dict) and set(data) == {"name", "description"}, f"Expected name and description: {name}")
+        require(data["name"] == name, f"Skill name must match folder: {name}")
+        require(isinstance(data["description"], str) and 40 <= len(data["description"]) <= 1024, f"Invalid description: {name}")
+        require(len(text.split()) < 450, f"Use-case skill is too large: {name}")
+        links = re.findall(r"\]\((\.\./indonesia-eyd-writing-skill/[^)#]*)(?:#[^)]*)?\)", text)
+        require(links, f"No link to the core skill: {name}")
+        for link in links:
+            require((base / link).resolve().is_file(), f"Broken link in {name}: {link}")
+
+
 def check_patterns():
     sample = [
         (1, "Sistem menyimpan indeks, sehingga pencarian cepat."),
@@ -110,10 +140,11 @@ def main():
     for case in cases:
         require(case["prompt"] and case["criteria"], f"Incomplete case: {case['id']}")
     require(any(c["id"].startswith("pola-") for c in cases), "Expected pattern evaluation cases")
+    check_use_case_skills()
     check_patterns()
     print(
-        f"PASS: two packages, four profiles, pattern checker, matching distribution, "
-        f"manifests, {len(cases)} evaluation cases."
+        f"PASS: two packages, {len(USE_CASE_SKILLS)} use-case skills, four profiles, pattern checker, "
+        f"matching distribution, manifests, {len(cases)} evaluation cases."
     )
 
 

@@ -18,11 +18,27 @@ Skill ini membantu agen membuat dan menyunting tulisan yang jelas, alami, dan se
 - `evals/`: kasus uji, contoh hasil, dan protokol eval.
 - `docs/guide.md`: empat resep tugas pertama.
 - `docs/research/pstack.md`: catatan riset dan keputusan adopsi dari pstack.
-- `skills/indonesia-eyd-writing-skill/`: salinan paket plugin.
+- `skills/indonesia-eyd-writing-skill/`: salinan paket inti untuk plugin.
+- `skills/indonesia-eyd-*/`: enam skill per kegunaan (lihat di bawah), tipis dan bergantung pada skill inti.
 
 Pendekatan penyuntingan juga mengambil prinsip dari [no-ai-slop](https://github.com/petergyang/no-ai-slop). Profil riset merujuk pada [research-proposal](https://github.com/luwill/research-skills/tree/main/research-proposal).
 
 [Panduan Argumen Ilmiah](references/research/argument.md) mengadaptasi teknik dari [Research Paper Writing](https://github.com/Master-cai/Research-Paper-Writing-Skills/tree/main/research-paper-writing) untuk proposal, laporan tugas akhir, dan artikel ilmiah berbahasa Indonesia.
+
+## Skill per kegunaan
+
+Plugin ini berisi satu skill inti dan enam skill khusus. Skill inti memegang aturan bersama (prinsip, asal isi, pola, EYD V, daftar tinjau, dua peran penulis dan peninjau). Skill khusus hanya memuat langkah satu kegunaan dan membaca skill inti, sehingga agent memuat yang dibutuhkan saja.
+
+| Skill | Dipakai saat |
+| --- | --- |
+| `indonesia-eyd-menulis` | Menulis naskah baru dari ide, poin, atau catatan acak |
+| `indonesia-eyd-menyunting` | Koreksi ejaan, rapikan kalimat, perbaiki alur, atau tulis ulang |
+| `indonesia-eyd-riset` | Proposal, latar belakang, abstrak, laporan, artikel ilmiah |
+| `indonesia-eyd-audit-perbaiki` | Tulisan jadi yang diperiksa semua tingkat lalu langsung dibetulkan |
+| `indonesia-eyd-review` | Menilai tanpa mengubah, atau second opinion |
+| `indonesia-eyd-jelaskan-kaidah` | Pertanyaan aturan EYD V dan tata bahasa |
+
+Skill khusus memakai tautan relatif ke `../indonesia-eyd-writing-skill/`, jadi pasang bersama skill inti. Plugin Claude Code memasang semuanya sekaligus.
 
 ## Memasang
 
@@ -31,6 +47,8 @@ Pendekatan penyuntingan juga mengambil prinsip dari [no-ai-slop](https://github.
 ```bash
 npx skills add fathurwithyou/indonesia-eyd-writing-skill --skill indonesia-eyd-writing-skill
 ```
+
+Skill khusus dipasang bersama skill inti dengan `npx skills add fathurwithyou/indonesia-eyd-writing-skill -g -y`.
 
 ### Plugin Claude Code
 
