@@ -4,26 +4,26 @@ Skill ini membantu agen membuat dan menyunting tulisan yang jelas, alami, dan se
 
 ## Isi repo
 
-- `SKILL.md`: router utama, alur kerja, daftar playbook, dan indeks prinsip.
-- `references/eyd/`: EYD V dan rujukan per topik.
-- `references/editorial/`: prinsip, alur kerja, konteks, peta sumber, dan log keputusan.
-- `references/pola/`: enam lapisan pola dan jebakan: tanda baca, konjungsi, kalimat, kata, paragraf, ragam.
-- `references/playbooks/`: langkah per jenis tugas, dari proofread sampai research write.
-- `references/principles/`: aturan bernama untuk keputusan yang berulang.
-- `references/profiles/`: empat profil non-riset.
-- `references/research/`: profil riset dan panduan argumen ilmiah.
-- `references/seri-penyuluhan/`: uraian Badan Bahasa sebagai bahan pendamping.
-- `agents/reviewer.md`: reviewer read-only untuk audit dan second opinion.
-- `scripts/editorial/naskah.py`: inventaris, perbandingan, dan pemeriksaan pola.
+- `skills/indonesia-eyd-writing-skill/`: skill inti. `SKILL.md` adalah router utama, alur kerja, daftar playbook, dan indeks prinsip; isinya (path relatif ke folder itu):
+  - `references/eyd/`: EYD V dan rujukan per topik.
+  - `references/editorial/`: prinsip, alur kerja, konteks, peta sumber, dan log keputusan.
+  - `references/pola/`: enam lapisan pola dan jebakan: tanda baca, konjungsi, kalimat, kata, paragraf, ragam.
+  - `references/playbooks/`: langkah per jenis tugas, dari proofread sampai research write.
+  - `references/principles/`: aturan bernama untuk keputusan yang berulang.
+  - `references/profiles/`: empat profil non-riset.
+  - `references/research/`: profil riset dan panduan argumen ilmiah.
+  - `references/seri-penyuluhan/`: uraian Badan Bahasa sebagai bahan pendamping.
+  - `agents/reviewer.md`: reviewer read-only untuk audit dan second opinion.
+  - `scripts/editorial/naskah.py`: inventaris, perbandingan, dan pemeriksaan pola.
 - `evals/`: kasus uji, contoh hasil, dan protokol eval.
 - `docs/guide.md`: empat resep tugas pertama.
 - `docs/research/pstack.md`: catatan riset dan keputusan adopsi dari pstack.
-- `skills/indonesia-eyd-writing-skill/`: salinan paket inti untuk plugin.
 - `skills/indonesia-eyd-*/`: enam skill per kegunaan (lihat di bawah), tipis dan bergantung pada skill inti.
+- `scripts/check_skill.py`: pemeriksa struktur, tautan, dan pola.
 
 Pendekatan penyuntingan juga mengambil prinsip dari [no-ai-slop](https://github.com/petergyang/no-ai-slop). Profil riset merujuk pada [research-proposal](https://github.com/luwill/research-skills/tree/main/research-proposal).
 
-[Panduan Argumen Ilmiah](references/research/argument.md) mengadaptasi teknik dari [Research Paper Writing](https://github.com/Master-cai/Research-Paper-Writing-Skills/tree/main/research-paper-writing) untuk proposal, laporan tugas akhir, dan artikel ilmiah berbahasa Indonesia.
+[Panduan Argumen Ilmiah](skills/indonesia-eyd-writing-skill/references/research/argument.md) mengadaptasi teknik dari [Research Paper Writing](https://github.com/Master-cai/Research-Paper-Writing-Skills/tree/main/research-paper-writing) untuk proposal, laporan tugas akhir, dan artikel ilmiah berbahasa Indonesia.
 
 ## Skill per kegunaan
 
@@ -38,7 +38,7 @@ Plugin ini berisi satu skill inti dan enam skill khusus. Skill inti memegang atu
 | `indonesia-eyd-review` | Menilai tanpa mengubah, atau second opinion |
 | `indonesia-eyd-jelaskan-kaidah` | Pertanyaan aturan EYD V dan tata bahasa |
 
-Skill khusus memakai tautan relatif ke `../indonesia-eyd-writing-skill/`, jadi selalu dipasang bersama skill inti. Plugin Claude Code memasang ketujuhnya sekaligus.
+Skill khusus memakai tautan relatif ke `../indonesia-eyd-writing-skill/`, jadi selalu dipasang bersama skill inti. Skills CLI dan plugin Claude Code memasang ketujuhnya sekaligus.
 
 ## Memasang
 
@@ -48,7 +48,7 @@ Skill khusus memakai tautan relatif ke `../indonesia-eyd-writing-skill/`, jadi s
 npx skills add fathurwithyou/indonesia-eyd-writing-skill --skill indonesia-eyd-writing-skill
 ```
 
-Skills CLI hanya memasang skill inti. Skill inti sudah memuat semua playbook dan memilihnya sendiri, tetapi enam skill khusus hanya tersedia lewat plugin Claude Code di bawah.
+Skills CLI memasang ketujuh skill. Untuk satu skill saja, tambahkan `--skill <nama>`, dan selalu sertakan `indonesia-eyd-writing-skill` karena skill khusus bergantung padanya.
 
 ### Plugin Claude Code
 
@@ -59,14 +59,14 @@ Skills CLI hanya memasang skill inti. Skill inti sudah memuat semua playbook dan
 
 ### Pasang manual
 
-Salin `SKILL.md`, `references/`, `agents/`, dan `scripts/editorial/` ke salah satu folder berikut:
+Salin semua folder di dalam `skills/` (tujuh folder) ke salah satu folder berikut. Skill khusus bergantung pada skill inti, jadi jangan menyalin sebagian:
 
 | Aplikasi | Dalam proyek | Untuk semua proyek |
 | --- | --- | --- |
-| Codex | `.agents/skills/indonesia-eyd-writing-skill/` | `~/.agents/skills/indonesia-eyd-writing-skill/` |
-| Claude Code | `.claude/skills/indonesia-eyd-writing-skill/` | `~/.claude/skills/indonesia-eyd-writing-skill/` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
 
-Untuk host yang menerima unggahan skill, buat ZIP berisi berkas dan folder yang sama.
+Untuk host yang menerima unggahan skill, buat ZIP per folder skill, dan unggah skill inti bersama skill khusus yang Anda pakai.
 
 ## Menggunakan
 
@@ -86,7 +86,7 @@ Alur singkat:
 4. Periksa bahasa dengan `references/pola/README.md`.
 5. Jalankan `naskah.py check`, verifikasi fakta/klaim, lalu serahkan.
 
-Untuk memetakan bab, membandingkan dua draf, atau memeriksa pola, jalankan dari akar paket skill. Alat ini memakai Python 3.10+ tanpa paket tambahan.
+Untuk memetakan bab, membandingkan dua draf, atau memeriksa pola, jalankan dari folder `skills/indonesia-eyd-writing-skill/`. Alat ini memakai Python 3.10+ tanpa paket tambahan.
 
 ```sh
 python3 scripts/editorial/naskah.py inspect bab-1.tex
@@ -94,7 +94,7 @@ python3 scripts/editorial/naskah.py compare draf-lama.md draf-baru.md
 python3 scripts/editorial/naskah.py check draf-baru.md
 ```
 
-`check` mengeluarkan kandidat temuan, bukan perbaikan otomatis. Temuan harus dibaca dalam konteks. Lihat [alur kerja naskah](references/editorial/workflow.md) dan [pola dan jebakan](references/pola/README.md) untuk cara menindaklanjutinya.
+`check` mengeluarkan kandidat temuan, bukan perbaikan otomatis. Temuan harus dibaca dalam konteks. Lihat [alur kerja naskah](skills/indonesia-eyd-writing-skill/references/editorial/workflow.md) dan [pola dan jebakan](skills/indonesia-eyd-writing-skill/references/pola/README.md) untuk cara menindaklanjutinya.
 
 ## Contoh: tanpa dan dengan skill
 
@@ -158,16 +158,15 @@ Keterbatasan: satu kali jalan per soal, dinilai oleh pembuat skill, dan hanya em
 
 ## Pemeliharaan
 
-Ubah sumber di repo utama, lalu sinkronkan salinan plugin dan periksa strukturnya:
+Sumber skill ada di `skills/`, tidak ada salinan lain. Setelah mengubah, periksa strukturnya:
 
 ```bash
-python3 scripts/sync_distribution.py
 python3 scripts/check_skill.py
 ```
 
 Pemeriksaan memakai Python 3.10+ dan PyYAML. CI menjalankan pemeriksaan saat ada push atau pull request.
 
-Jika pengguna mengoreksi pola yang sama dua kali, jangan hanya memperbaiki naskahnya. Tambahkan pola ke `references/pola/`, tambahkan pemeriksaan ke `naskah.py check` bila pola itu mekanis, dan tambahkan kasus ke `evals/cases.json`. Prinsip lengkapnya ada di [Ubah Aturan Jadi Alat](references/principles/ubah-aturan-jadi-alat.md).
+Jika pengguna mengoreksi pola yang sama dua kali, jangan hanya memperbaiki naskahnya. Tambahkan pola ke `references/pola/`, tambahkan pemeriksaan ke `naskah.py check` bila pola itu mekanis, dan tambahkan kasus ke `evals/cases.json`. Prinsip lengkapnya ada di [Ubah Aturan Jadi Alat](skills/indonesia-eyd-writing-skill/references/principles/ubah-aturan-jadi-alat.md).
 
 ## Rujukan
 

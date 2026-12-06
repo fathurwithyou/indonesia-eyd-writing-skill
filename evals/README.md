@@ -31,7 +31,7 @@ Eval dipakai untuk menguji perubahan skill, bukan untuk menilai tulisan pengguna
 Uji utama adalah uji menulis, bukan uji mencari kesalahan. Agent diberi permintaan menulis seperti yang diketik pengguna sungguhan, lalu tulisan akhirnya dinilai. Teks lengkap yang sengaja dibuat redundan hanya dipakai sebagai uji tambahan.
 
 1. Tulis prompt pendek dengan gaya pengguna asli: boleh tidak baku, boleh kurang lengkap. Jangan menyebut aturan yang sedang diuji.
-2. Jalankan setiap prompt dua kali: agent tanpa skill (tidak boleh membaca berkas) dan agent dengan salinan skill tanpa `evals/`, `docs/`, dan skrip validasi.
+2. Jalankan setiap prompt dua kali: agent tanpa skill (tidak boleh membaca berkas) dan agent dengan salinan folder `skills/` (tanpa `evals/`, `docs/`, dan skrip validasi).
 3. Nilai kedua tulisan dengan rubrik yang sama:
    - **Setia bahan:** tidak ada fakta, angka, klaim, atau janji yang tidak diberikan pengguna. Data yang kurang diberi penanda atau catatan.
    - **Ide pokok:** setiap paragraf punya satu ide pokok, dan tidak ada dua paragraf yang membahas isi yang sama.

@@ -10,7 +10,7 @@ Gunakan indonesia-eyd-writing-skill. Koreksi ejaan dan tanda baca paragraf ini, 
 "Adonan di simpan didapur. Teknik fermentasi belum di uji. Meskipun demikian hasilnya cukup memuaskan."
 ```
 
-Yang dipakai: [proofread](../references/playbooks/proofread.md), [tanda baca](../references/pola/tanda-baca.md), [EYD](../references/eyd/eyd-edisi-v-2022.md).
+Yang dipakai: [proofread](../skills/indonesia-eyd-writing-skill/references/playbooks/proofread.md), [tanda baca](../skills/indonesia-eyd-writing-skill/references/pola/tanda-baca.md), [EYD](../skills/indonesia-eyd-writing-skill/references/eyd/eyd-edisi-v-2022.md).
 
 Keluaran: naskah + daftar koreksi singkat. Tidak ada perubahan susunan atau pilihan kata.
 
@@ -22,7 +22,7 @@ Gunakan indonesia-eyd-writing-skill. Rapikan pesan ini untuk pemasok, tetap sopa
 "Bu pesanan kemasan kami kapan dikirim ya? boleh kabarin jadwalnya?"
 ```
 
-Yang dipakai: [line edit](../references/playbooks/line-edit.md), [profil profesional](../references/profiles/professional.md).
+Yang dipakai: [line edit](../skills/indonesia-eyd-writing-skill/references/playbooks/line-edit.md), [profil profesional](../skills/indonesia-eyd-writing-skill/references/profiles/professional.md).
 
 Keluaran: pesan yang langsung ke keperluan, tanpa menambah tenggat atau janji.
 
@@ -34,7 +34,7 @@ Gunakan indonesia-eyd-writing-skill. Tulis abstrak 120 kata dari catatan ini. Ja
 Catatan: 24 petak, kelembapan naik 40% ke 47%, belum diuji signifikansi, mulsa.
 ```
 
-Yang dipakai: [research write](../references/playbooks/research-write.md), [profil riset](../references/research/profile.md), [panduan argumen](../references/research/argument.md).
+Yang dipakai: [research write](../skills/indonesia-eyd-writing-skill/references/playbooks/research-write.md), [profil riset](../skills/indonesia-eyd-writing-skill/references/research/profile.md), [panduan argumen](../skills/indonesia-eyd-writing-skill/references/research/argument.md).
 
 Keluaran: abstrak dengan angka dan batas klaim utuh; bagian yang belum ada ditandai, bukan dikarang.
 
@@ -44,7 +44,7 @@ Keluaran: abstrak dengan angka dan batas klaim utuh; bagian yang belum ada ditan
 Gunakan indonesia-eyd-writing-skill. Audit bab ini. Jangan sunting. Laporkan temuan dengan baris dan aturan.
 ```
 
-Yang dipakai: [review](../references/playbooks/review.md), [pola](../references/pola/README.md), reviewer subagen jika tersedia.
+Yang dipakai: [review](../skills/indonesia-eyd-writing-skill/references/playbooks/review.md), [pola](../skills/indonesia-eyd-writing-skill/references/pola/README.md), reviewer subagen jika tersedia.
 
 Keluaran: tabel temuan dengan kutipan, pola/kaidah, dampak, dan saran. "Tidak ada temuan" adalah hasil yang sah.
 

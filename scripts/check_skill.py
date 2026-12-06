@@ -7,9 +7,10 @@ from pathlib import Path
 
 import yaml
 
-from sync_distribution import DEST, ROOT, differences
+ROOT = Path(__file__).resolve().parents[1]
+CORE = ROOT / "skills" / "indonesia-eyd-writing-skill"
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(CORE / "scripts"))
 from editorial.naskah import check_lines, paragraph_map
 
 
@@ -87,6 +88,16 @@ def check_use_case_skills():
             require((base / link).resolve().is_file(), f"Broken link in {name}: {link}")
 
 
+def check_markdown_links():
+    for path in ROOT.rglob("*.md"):
+        if ".git" in path.parts:
+            continue
+        for link in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", path.read_text()):
+            if link.startswith(("http://", "https://", "mailto:")):
+                continue
+            require((path.parent / link).resolve().exists(), f"Broken link in {path.relative_to(ROOT)}: {link}")
+
+
 def check_patterns():
     sample = [
         (1, "Sistem menyimpan indeks, sehingga pencarian cepat."),
@@ -126,9 +137,8 @@ def check_patterns():
 
 
 def main():
-    check_package(ROOT)
-    check_package(DEST)
-    require(not differences(), "Plugin copy has drifted; run scripts/sync_distribution.py")
+    check_package(CORE)
+    require(not (ROOT / "SKILL.md").exists(), "Core skill must live only in skills/, not the repo root")
     plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
     market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"][0]
     require(plugin["name"] == market["name"] == "indonesia-eyd-writing-skill", "Plugin name mismatch")
@@ -141,10 +151,11 @@ def main():
         require(case["prompt"] and case["criteria"], f"Incomplete case: {case['id']}")
     require(any(c["id"].startswith("pola-") for c in cases), "Expected pattern evaluation cases")
     check_use_case_skills()
+    check_markdown_links()
     check_patterns()
     print(
-        f"PASS: two packages, {len(USE_CASE_SKILLS)} use-case skills, four profiles, pattern checker, "
-        f"matching distribution, manifests, {len(cases)} evaluation cases."
+        f"PASS: core skill, {len(USE_CASE_SKILLS)} use-case skills, four profiles, pattern checker, "
+        f"manifests, {len(cases)} evaluation cases."
     )
 
 
