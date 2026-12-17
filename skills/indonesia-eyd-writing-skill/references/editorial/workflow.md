@@ -22,9 +22,10 @@ python3 scripts/editorial/naskah.py check draf-baru.md
 
 - **`inspect`** mengeluarkan inventaris JSON per baris. Gunakan judul sebagai peta awal dan angka, kunci sitasi, tautan HTTP, serta penanda seperti `[TODO]` sebagai titik pemeriksaan.
 - **`compare`** melaporkan nilai dan jumlah kemunculan yang berubah. Jika memerlukan lokasi, jalankan `inspect` pada draf terkait. Bandingkan dua versi dalam format sumber yang sama.
-- **`check`** melaporkan kandidat pola bahasa: koma, konjungsi, rantai `yang`/`sehingga`, pleonasme, dan frasa generik. Temuan adalah kandidat, bukan kesalahan otomatis. Alat tidak menulis ulang naskah.
+- **`check`** melaporkan kandidat pola bahasa pada tingkat paragraf (termasuk baris yang terpotong pada Markdown atau LaTeX): koma, titik tanpa spasi, konjungsi, rantai `yang`/`sehingga`, pleonasme, frasa generik, dan frasa yang mendramatisasi. Temuan adalah kandidat, bukan kesalahan otomatis. Alat tidak menulis ulang naskah.
+- **`peta`** merangkum kalimat pertama, jumlah kalimat, dan jumlah kata tiap paragraf pada Markdown maupun LaTeX untuk memeriksa ide pokok dan tumpang tindih.
 
-Alat memahami judul Markdown ATX, perintah judul dan sitasi LaTeX yang lazim, dan sitasi Markdown berbentuk `[@kunci]`. Pembacaannya berbasis baris. Periksa sendiri makro khusus, perintah lintas baris, atau perubahan letak dan makna yang tetap memakai angka sama. Hasil inventaris membantu menemukan bagian yang perlu dibaca. Pemeriksaan ejaan, ketepatan fakta, dan hubungan klaim dengan bukti tetap dilakukan melalui pembacaan.
+Alat memahami judul Markdown ATX, perintah judul dan sitasi LaTeX yang lazim, lingkungan matematika/kode, serta sitasi Markdown berbentuk `[@kunci]`. Periksa sendiri makro khusus atau perubahan letak dan makna yang tetap memakai angka sama. Hasil inventaris membantu menemukan bagian yang perlu dibaca. Pemeriksaan ejaan, ketepatan fakta, dan hubungan klaim dengan bukti tetap dilakukan melalui pembacaan.
 
 Jika Python tidak tersedia, lakukan langkah yang sama dengan membaca naskah dan membandingkan bagian hasil revisi. Untuk dokumen biner, gunakan teks yang diekstrak dan periksa versi asli saat tata letak atau catatan kaki memengaruhi makna.
 

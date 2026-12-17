@@ -163,13 +163,32 @@ Bentuk lain yang sering keliru: `praktik` (bukan `praktek`), `subjek` (bukan `su
 - `mengenai tentang` → pilih salah satu.
 - `di mana`/`yang mana` sebagai perangkai → lihat [konjungsi.md](konjungsi.md).
 
-## 5. Jargon dan istilah asing
+## 5. Jargon, istilah asing, dan terjemahan kaku
 
 - Pertahankan istilah yang sehari-hari dipakai pembaca, misalnya login, email, file, link, download, upload, update, error, meeting, deadline, feedback, review, draft, template, dashboard, online, software.
 - Pakai padanan Indonesia hanya jika memang sudah umum (contoh: pengguna, peranti lunak di dokumen resmi). Jika ragu, pakai istilah yang dipakai pembaca.
 - Tulis istilah asing dengan huruf miring bila perlu, dan jelaskan sekali saat pertama muncul jika pembaca mungkin belum tahu.
 - Jangan menumpuk jargon supaya tulisan terdengar ilmiah.
 - Kata mengawang seperti `sinergi`, `holistik`, dan `optimalisasi` diganti dengan hal konkret: siapa, melakukan apa, hasilnya apa.
+
+### Terjemahan kaku (kalke) dan *false friends*
+
+Pada naskah teknis dan ilmiah, menerjemahkan istilah bahasa Inggris kata per kata sering menghasilkan frasa yang asing bagi pembaca Indonesia atau bahkan mengubah makna (*false friend*). Uji cepatnya: apakah frasa itu lazim diucapkan dosen, peneliti, atau praktisi Indonesia di bidangnya? Jika tidak, pertahankan istilah asalnya dengan huruf miring (jelaskan sekali saat pertama muncul) atau uraikan maknanya secara alami.
+
+| Terjemahan kaku / *false friend* | Istilah asal | Lebih alami |
+| --- | --- | --- |
+| `klastering daring` / `secara daring` | *online clustering* | `klastering bertahap (*online*)` (`daring` bermakna lewat internet, bukan bertahap) |
+| `menyandikan dokumen` | *encode documents* | `memetakan dokumen menjadi vektor` (`menyandikan` terdengar seperti enkripsi) |
+| `kelompok bersaudara` | *sibling clusters* | `kelompok seinduk` atau `kelompok pada tingkat yang sama` |
+| `tingkat kemenangan` | *win rate* | `*win rate*` (beri penjelasan singkat pada kemunculan pertama) |
+| `tumpang tindih token` | *token overlap* | `kecocokan token` atau `irisan token` |
+| `jendela seragam 8.000 karakter` | *uniform window* | `batas seragam 8.000 karakter` |
+| `sekali jalan` / `multigiliran` | *single-shot* / *multi-turn* | `satu tahap (*single-shot*)` / `*multi-turn*` |
+| `vektor rapat`, `penyetelan terarah` | *dense vector*, *supervised fine-tuning* | `vektor padat (*dense vector*)`, `*supervised fine-tuning*` |
+| `kelompok berkemiripan kosinus tertinggi` | *highest cosine-similarity cluster* | `kelompok dengan kemiripan kosinus tertinggi` |
+| `klasifikasi multilabel ekstrem inkremental` | *incremental extreme multi-label classification* | `klasifikasi inkremental dengan jumlah label sangat besar` |
+
+Hindari menumpuk empat atau lebih kata benda dan kata sifat berderet mengikuti urutan frasa bahasa Inggris. Pecah dengan kata depan seperti `dengan`, `pada`, atau `untuk`.
 
 ## 6. Daftar periksa
 
@@ -178,6 +197,7 @@ Bentuk lain yang sering keliru: `praktik` (bukan `praktek`), `subjek` (bukan `su
 - Apakah ada bentuk tidak baku yang perlu diperbaiki?
 - Apakah preposisi sesuai: `dari`/`daripada`, `kepada`/`terhadap`?
 - Apakah istilah asing perlu dijelaskan?
+- Apakah ada terjemahan harfiah dari bahasa Inggris yang terdengar asing atau mengubah makna (*false friend*)?
 - Apakah ada klaim yang berubah karena penggantian kata?
 
 ## Sumber

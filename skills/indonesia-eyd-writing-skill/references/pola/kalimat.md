@@ -144,7 +144,20 @@ Pecah kalimat jika:
 - pembaca harus menahan terlalu banyak keterangan sebelum sampai ke predikat;
 - satu kalimat memuat tiga `yang` atau dua `sehingga`.
 
-## 12. Daftar periksa
+## 12. Pola kalimat berulang dan jeda subjek–predikat
+
+Kalimat yang secara tata bahasa benar tetap terasa kaku jika pola yang sama diulang berturut-turut atau jika subjek dan predikatnya dipisahkan sisipan terlalu panjang.
+
+- **Kalimat kembar berurutan:** hindari mengulang cetakan kalimat yang identik dua atau tiga kali berturut-turut.
+  - Kaku: `Skor Context Recall yang tinggi menunjukkan bahwa informasi acuan tercakup dalam konteks. Skor Context Precision yang tinggi menunjukkan bahwa sebagian besar konteks relevan.`
+  - Lebih alami: `Context Recall bernilai tinggi apabila informasi acuan tercakup dalam konteks, sedangkan Context Precision bernilai tinggi apabila sebagian besar konteks relevan.`
+- **Definisi berpola sama:** hindari menutup dua penjelasan berdekatan dengan cetakan identik (`Pendekatan ini disebut pointwise. ... Pendekatan ini disebut listwise.`). Gabungkan istilahnya langsung ke dalam kalimat yang menjelaskan cara kerjanya.
+- **Pengulangan kata bantu beruntun:** tiga kalimat berturut-turut dengan pola `... perlu ...` atau `... dapat ...` terasa seperti daftar mekanis; gabungkan bagian yang berkaitan atau variasikan strukturnya.
+- **Sisipan panjang sebelum predikat:** jangan memisahkan subjek dari predikat dengan daftar panjang.
+  - Berat: `Setelah itu, enam metode, yaitu Vector, Rerank, Select, Split, kompilasi ulang standar, dan kompilasi ulang dengan kartu tersimpan, dijalankan sesuai rancangan.`
+  - Lebih jelas: `Pengujian menjalankan enam metode, yaitu Vector, Rerank, Select, Split, kompilasi ulang standar, dan kompilasi ulang dengan kartu tersimpan, mengikuti rancangan tersebut.`
+
+## 13. Daftar periksa
 
 - Apakah kalimat punya subjek dan predikat?
 - Apakah ada dua kalimat utuh yang disambung koma saja?
@@ -154,6 +167,7 @@ Pecah kalimat jika:
 - Apakah ada kalimat yang bisa dibaca dua cara karena urutan katanya?
 - Apakah rantai `yang`/`sehingga` sudah dipecah?
 - Apakah rujukan `hal ini`/`tersebut` jelas?
+- Apakah ada pola kalimat identik yang diulang berturut-turut atau sisipan panjang yang menjauhkan subjek dari predikat?
 
 ## Sumber
 

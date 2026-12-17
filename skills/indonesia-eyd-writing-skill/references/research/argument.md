@@ -4,7 +4,7 @@ Gunakan bagian yang sesuai dengan naskah dan cakupan revisi. Ikuti struktur yang
 
 ## Pendahuluan dan latar belakang
 
-1. **Mulai dari pertanyaan riset.** Sebelum menulis, identifikasi kondisi yang diuji, kemampuan metode terdahulu, batas yang terdokumentasi, dan konsekuensinya. Tentukan bukti yang diperlukan untuk menjawab pertanyaan.
+1. **Mulai dari pertanyaan riset.** Sebelum menulis, identifikasi kondisi yang diuji, kemampuan metode terdahulu, batas yang terdokumentasi, dan konsekuensinya. Tentukan bukti yang diperlukan untuk menjawab pertanyaan. Jika pedoman institusi mensyaratkan definisi istilah kunci dari judul di awal latar belakang, perkenalkan istilah tersebut dulu sebelum masuk ke batas metode terdahulu. Pastikan setiap istilah teknis yang nanti muncul di rumusan masalah dan tujuan sudah pernah diperkenalkan di latar belakang.
 2. **Tunjukkan celah sejak pembaca punya konteks.** Jika objeknya sudah jelas, sebutkan batasnya pada paragraf pembuka. Jika pembaca perlu mengenal mekanismenya, jelaskan cara kerja yang relevan terlebih dahulu. Pakai “Namun,” ketika kalimat berikut membatasi klaim sebelumnya. Sebutkan kondisi dan mekanisme yang membuat batas itu muncul.
 3. **Hubungkan studi terdahulu dengan celah.** Jelaskan apa yang dapat dipakai dari pendekatan terdekat dan persoalan apa yang masih terbuka pada objek penelitian. Letakkan sitasi dekat dengan klaim yang didukung.
 4. **Nyatakan kontribusi secara konkret.** Sebutkan mekanisme yang diusulkan, bagian persoalan yang ditangani, dan cara mengujinya. Batasi klaim kebaruan pada perbedaan yang dapat ditunjukkan dari sumber.
@@ -19,7 +19,7 @@ Contoh bersifat ilustratif. Dalam naskah nyata, dukung klaim tentang perilaku si
 
 ## Pertanyaan, tujuan, dan jenis naskah
 
-- **Proposal.** Rumuskan pertanyaan yang tetap bermakna untuk berbagai arah hasil. Untuk studi perbandingan deskriptif, hindari kata kerja yang mengandaikan hasil seperti “meningkatkan” atau “mempertahankan”. Ukuran keberhasilan dapat berupa implementasi yang dapat dijalankan dan perbandingan yang dapat dilaporkan. Jika penelitian memang menguji hipotesis terarah, nyatakan sebagai hipotesis dan jelaskan bagaimana hipotesis itu diuji.
+- **Proposal.** Rumuskan pertanyaan yang tetap bermakna untuk berbagai arah hasil. Untuk studi perbandingan deskriptif, hindari kata kerja yang mengandaikan hasil seperti “meningkatkan” atau “mempertahankan”, serta hindari pertanyaan yang hanya menanyakan cara membuat (“Bagaimana cara mengimplementasikan X?”) bila tidak mengandung pertanyaan evaluasi atau analisis. Ukuran keberhasilan dapat berupa implementasi yang dapat dijalankan dan perbandingan yang dapat dilaporkan. Jika penelitian memang menguji hipotesis terarah, nyatakan sebagai hipotesis dan jelaskan bagaimana hipotesis itu diuji. Pastikan benang merahnya terjaga: setiap rumusan masalah diturunkan menjadi sub-masalah konkret pada analisis masalah, lalu setiap sub-masalah dijawab secara jelas pada rancangan solusi.
 - **Laporan tugas akhir.** Gunakan pendahuluan untuk mengantar pertanyaan penelitian. Jelaskan pelaksanaan, hasil, dan keterbatasan pada bagian yang ditetapkan pedoman kampus.
 - **Artikel konferensi.** Kaitkan kontribusi utama dengan evaluasi yang benar-benar dilaporkan. Abstrak dapat merangkum tugas, celah, mekanisme inti, temuan utama, dan kondisi pengujiannya. Pada proposal, gunakan rencana evaluasi sebagai pengganti temuan.
 

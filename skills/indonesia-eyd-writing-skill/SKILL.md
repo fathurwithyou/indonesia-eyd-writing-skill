@@ -31,7 +31,7 @@ Menulis dan meninjau adalah dua peran yang berbeda. Jangan menilai draf dengan r
 
 - Baca draf dari awal tanpa melihat daftar ide pokok yang Anda susun. Bayangkan Anda pembaca yang dituju dan baru pertama kali membacanya.
 - Dari teksnya saja, tulis ide pokok tiap paragraf dalam satu kalimat. Lalu cocokkan dengan rencana. Paragraf yang ide pokoknya tidak bisa ditulis, berbeda dari rencana, atau membawa dua hal adalah temuan.
-- Tandai kalimat yang tidak melayani ide pokok paragrafnya, lompatan logika antarkalimat, kata mengawang, dan kalimat yang perlu dibaca dua kali.
+- Tandai kalimat yang tidak melayani ide pokok paragrafnya, lompatan logika antarkalimat, kata mengawang, kalimat yang mendramatisasi, terjemahan kaku, dan kalimat yang perlu dibaca dua kali.
 - Periksa setiap penanda `[...]`. Penanda hanya untuk hal yang memang tidak diketahui. Jika isinya bisa ditulis dari bahan pengguna (misalnya tujuan yang sudah tersirat di topik) atau dari pengetahuan umum yang bisa dicek, tulis isinya dan minta pengguna memeriksanya di catatan.
 - Untuk naskah yang tidak sepele, jika host mendukung subagen, minta [reviewer](agents/reviewer.md) membaca draf dengan konteks baru. Temuannya tetap Anda yang memutuskan dan memperbaiki.
 
@@ -124,8 +124,10 @@ Untuk naskah utuh, satu bab, atau revisi besar, ikuti [alur kerja naskah](refere
 Tulisan Anda dan penjelasan Anda harus langsung dimengerti pembaca.
 
 - Pakai kata sehari-hari dan kalimat pendek. Sebut hal yang konkret: siapa, melakukan apa, hasilnya apa.
+- Tulis fakta, mekanisme, dan dampaknya secara datar tanpa mendramatisasi. Biarkan angka dan akibat konkret yang berbicara: tulis "ketepatan jawaban dapat menurun" daripada "ketepatan jawaban ikut dipertaruhkan", dan "dengan akurasi tetap terjaga" daripada "tanpa mengorbankan akurasi". Untuk pola dramatisasi dan klise lain, lihat [gaya bahasa](references/pola/ragam.md).
 - Ganti kata mengawang dengan fakta atau contoh. Contoh: "meningkatkan sinergi" diganti "tim A dan tim B rapat tiap Senin".
 - Pakai istilah Inggris yang sudah umum, jangan dipadankan paksa. Contoh: login, email, file, link, download, upload, update, error, meeting, deadline, feedback, review, draft, template, dashboard, online, software. Jangan menulis "masuk log", "surel", "berkas unggahan" jika pembaca tidak biasa dengan kata itu.
+- Jangan menerjemahkan istilah teknis atau riset secara harfiah jika padanannya terasa asing atau mengubah makna (*false friend*), misalnya `online clustering` menjadi "klastering daring" (maknanya bertahap, bukan lewat internet), `encode` menjadi "menyandikan", atau `win rate` menjadi "tingkat kemenangan". Pertahankan istilah asalnya dengan huruf miring dan jelaskan sekali bila perlu, atau uraikan maknanya secara wajar (lihat [kata dan frasa](references/pola/kata.md)).
 - Ikuti istilah yang dipakai pengguna. Jika pengguna tidak memakai istilah tertentu, pilih yang paling umum di bidangnya. Di pekerjaan kantor, "deadline" lebih umum daripada "tenggat". Aturan ini untuk pilihan istilah. Kata cakapan dan ejaan tidak baku dari pengguna mengikuti ragam tulisannya: dibakukan di tulisan resmi, boleh dipertahankan di tulisan santai.
 - Pakai padanan Indonesia hanya jika memang sudah umum dipakai, misalnya "unduh" di aplikasi resmi atau "pengguna" untuk user. Jika ragu, pakai istilah yang dipakai pembaca sehari-hari.
 - Tulis istilah asing dengan huruf miring jika perlu (EYD V), dan jelaskan sekali saat pertama muncul bila pembaca mungkin belum tahu.
@@ -192,7 +194,7 @@ Dipakai di langkah 4 Alur, setiap putaran. Naskah baru boleh diserahkan jika sem
 2. **Tumpang tindih:** tidak ada dua paragraf yang membahas isi yang sama. Merujuk singkat untuk membangun poin baru boleh; menjelaskan ulang tidak.
 3. **Makna:** angka, nama, kutipan, istilah kunci, topik, kata cakupan, dan tingkat kepastian sama dengan bahan.
 4. **Asal isi:** setiap isi berasal dari pengguna atau dari pengetahuan umum yang bisa dicek. Tidak ada detail tentang pengguna, angka, atau sumber yang dikarang.
-5. **Bahasa:** tidak ada kata mengawang, istilah umum yang dipadankan paksa, pembuka kosong, atau penutup yang hanya mengulang.
+5. **Bahasa:** nada netral dan tidak mendramatisasi (kecuali jenis tulisan memang menuntut gaya ekspresif); tidak ada kata mengawang, terjemahan kaku atau istilah yang dipadankan paksa, pembuka kosong, pengulangan pola kalimat yang monoton, atau penutup yang hanya mengulang.
 6. **Ejaan dan pola:** hasil `naskah.py check` sudah dibaca, dan setiap temuan diperbaiki atau punya alasan jelas untuk dibiarkan. Jika skrip tidak bisa dijalankan, pakai daftar periksa di [pola/README.md](references/pola/README.md).
 7. **Permintaan:** panjang, format, dan cakupan suntingan sesuai permintaan. Tidak ada catatan proses di dalam naskah.
 8. **Pembaca:** naskah sudah dibaca ulang seperti pembaca yang dituju. Tidak ada kalimat yang perlu dibaca dua kali, dan tulisannya cukup hidup dan siap dipakai untuk pembaca itu.

@@ -134,6 +134,32 @@ def check_patterns():
     )
     tricky = paragraph_map([(1, 'Uji pada dr. Ani dan Prof. Budi selesai. Budi berkata, "Saya datang." Nilai naik 3.5 poin.')])
     require(tricky[0]["kalimat"] == 3 and tricky[0]["kalimat_pertama"].endswith("selesai."), "Sentence splitter broke on abbreviations or quotes")
+    multiline = check_lines([
+        (1, "Sistem menyimpan indeks,"),
+        (2, "yang baru dibuat."),
+        (3, ""),
+        (4, "Model memproses data"),
+        (5, "sehingga hasil cepat."),
+        (6, ""),
+        (7, r"Proses selesai \parencite{manning2008ir}.Corpus2Skill mulai berjalan."),
+        (8, ""),
+        (9, "Ketepatan jawaban ikut dipertaruhkan tanpa mengorbankan akurasi."),
+    ])
+    multiline_pola = {item["pola"] for item in multiline}
+    require(
+        {"tanda-baca/koma-yang", "tanda-baca/tanpa-spasi", "ragam/dramatisasi"} <= multiline_pola,
+        f"Multiline/dramatic checker missed patterns: {sorted(multiline_pola)}",
+    )
+    require("konjungsi/sehingga-awal" not in multiline_pola, "False positive sehingga-awal on wrapped line")
+    tex_peta = paragraph_map([
+        (1, r"\section{Latar Belakang}"),
+        (2, "Kalimat pertama"),
+        (3, "bersambung di baris kedua."),
+    ])
+    require(
+        len(tex_peta) == 1 and tex_peta[0]["bagian"] == "Latar Belakang" and tex_peta[0]["kalimat"] == 1,
+        "LaTeX paragraph map is wrong",
+    )
 
 
 def main():

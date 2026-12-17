@@ -25,12 +25,12 @@ Mekanik diperiksa terakhir karena suntingan kalimat mengubah tanda baca.
 
 | Berkas | Fokus | ID alat yang terkait |
 | --- | --- | --- |
-| [tanda-baca.md](tanda-baca.md) | Koma; titik koma; titik dua; pisah/hubung; petik | `tanda-baca/koma-anak-kalimat`, `tanda-baca/koma-sehingga`, `tanda-baca/koma-yang`, `tanda-baca/koma-namun`, `tanda-baca/koma-sementara` |
+| [tanda-baca.md](tanda-baca.md) | Koma; titik koma; titik dua; pisah/hubung; petik | `tanda-baca/koma-anak-kalimat`, `tanda-baca/koma-sehingga`, `tanda-baca/koma-yang`, `tanda-baca/koma-namun`, `tanda-baca/koma-sementara`, `tanda-baca/tanpa-spasi` |
 | [konjungsi.md](konjungsi.md) | Jenis konjungsi, pasangan ganda, penghubung antarkalimat, `di mana`/`yang mana` | `konjungsi/pasangan`, `konjungsi/di-mana`, `konjungsi/sehingga-awal`, `konjungsi/sehingga-beruntun` |
 | [kalimat.md](kalimat.md) | Fragmen, comma splice, kesejajaran, kata benda bentukan, makna ganda, `yang` beruntun | `kalimat/yang-beruntun` |
 | [kata.md](kata.md) | Ketepatan, kebakuan, pleonasme, preposisi, pasangan kata | `kata/pleonasme`, `kata/preposisi-berlebih`, `kata/bentuk-tidak-baku` |
 | [paragraf.md](paragraf.md) | Ide pokok, tumpang tindih antarparagraf, keterkaitan antarkalimat, transisi, rujukan | `paragraf/ide-pokok-kabur`, `paragraf/tumpang-tindih` (dicek manual atau reviewer) |
-| [ragam.md](ragam.md) | Tingkat keformalan, klaim, kata pelunak, pola klise | `ragam/frasa-generik` |
+| [ragam.md](ragam.md) | Tingkat keformalan, nada netral, klaim, kata pelunak, pola klise dan dramatisasi | `ragam/frasa-generik`, `ragam/dramatisasi` |
 
 ## Kriteria berhenti
 

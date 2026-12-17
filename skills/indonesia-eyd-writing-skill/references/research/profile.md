@@ -16,13 +16,13 @@ Jelaskan masalah, bukti, dan alasan dengan paragraf yang saling terhubung. Hinda
 
 Mulailah dari masalah atau temuan khusus yang sudah didukung sumber. Hindari pembuka umum seperti “Dalam beberapa tahun terakhir...” jika tidak menyampaikan fakta. Hubungkan gagasan dengan kata seperti “Namun”, “Selain itu”, dan “Karena itu” saat hubungan tersebut memang ada. Pecah kalimat yang mulai menumpuk gagasan.
 
-Bedakan temuan dari sumber, penjelasan penulis, dan usulan penelitian. Nyatakan fakta yang sudah mapan dengan lugas. Untuk rencana atau hasil yang belum diketahui, gunakan kata seperti “bertujuan”, “diperkirakan”, atau “dapat”; jangan menjanjikan penelitian akan membuktikan atau mengubah sesuatu.
+Bedakan temuan dari sumber, penjelasan penulis, dan usulan penelitian. Nyatakan fakta yang sudah mapan dengan lugas dan nada datar, tanpa mendramatisasi dampak atau memakai ungkapan klise seperti "dipertaruhkan", "tanpa mengorbankan", atau "untuk menjawab celah itu" (lihat [gaya bahasa](../pola/ragam.md)). Untuk rencana atau hasil yang belum diketahui, gunakan kata seperti “bertujuan”, “diperkirakan”, atau “dapat”; jangan menjanjikan penelitian akan membuktikan atau mengubah sesuatu.
 
 ## Jaga sumber dan klaim
 
 - Jangan mengarang judul, penulis, tahun, DOI, data, atau temuan.
 - Sebelum memasukkan sumber ke daftar pustaka, periksa bahwa sumber itu ada dan nama penulis serta tahunnya cocok. Gunakan sumber utama untuk mendukung hasil penelitian.
-- Gunakan temuan khusus hanya jika abstrak atau naskah lengkapnya sudah dibaca. Jika sumber tidak dapat diperiksa, beri tahu pengguna dan jangan sajikan rujukan itu sebagai fakta terverifikasi.
+- Gunakan temuan khusus hanya jika abstrak atau naskah lengkapnya sudah dibaca. Jika sumber tidak dapat diperiksa, beri tahu pengguna dan jangan sajikan rujukan itu sebagai fakta terverifikasi. Bila rujukan juga merilis kode resmi yang dipakai sebagai acuan, bedakan perilaku yang ditulis di makalah dari perilaku aktual di kode apabila keduanya berbeda.
 - Pastikan sitasi di dalam naskah cocok dengan daftar pustaka. Jumlah rujukan mengikuti kebutuhan argumen; jangan menambahkannya demi memenuhi kuota.
 - Jangan mengubah hubungan menjadi sebab-akibat, hasil dari sampel menjadi klaim umum, atau kemungkinan menjadi kepastian.
 - Jika diminta membuat tulisan “lebih ilmiah”, perjelas istilah dan hubungan gagasan. Jangan menambah jargon atau membuat kalimat lebih kaku.

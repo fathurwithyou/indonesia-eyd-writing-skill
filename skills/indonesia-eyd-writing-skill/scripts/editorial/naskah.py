@@ -21,6 +21,15 @@ URL = re.compile(r"https?://[^\s<>{}\[\]\\\"')]+")
 NUMBER = re.compile(r"(?<![\w.,])[-−+]?\d+(?:[.,]\d+)*(?:[ \t]*\\?%)?(?![\w])")
 PLACEHOLDER = re.compile(r"\[(?:TODO|TBD|ISI\b|PERLU\b)[^\]\n]*\]", re.IGNORECASE)
 VERBATIM = re.compile(r"\\begin\{(verbatim\*?|lstlisting|minted)\}")
+MATH_ENV = re.compile(r"\\begin\{(equation\*?|align\*?|gather\*?|eqnarray\*?|tikzpicture)\}")
+LATEX_BLOCK_CMD = re.compile(
+    r"^\s*\\(?:chapter|section|subsection|subsubsection|paragraph|begin|end|label|centering|includegraphics|toprule|midrule|bottomrule|caption|rowgap|bibliography|printbibliography|usepackage|documentclass|input|include)\b"
+)
+LIST_START = re.compile(r"^\s*(?:\\item\b|[-*+]\s+|\d+[.)]\s+)")
+LATEX_CODE_SPAN = re.compile(
+    r"\\(?:texttt|url|label|ref|eqref|pageref|cref|Cref|includegraphics)\*?(?:\[[^\]]*\])?\{[^{}]*\}"
+)
+LATEX_MATH_INLINE = re.compile(r"\\\([^)]*\\\)|\$(?!\$)[^$\n]+\$")
 
 CHECK_HEADING = re.compile(r"^ {0,3}#{1,6}\s")
 CHECK_BLOCKQUOTE = re.compile(r"^\s*>")
@@ -30,6 +39,7 @@ YANG = re.compile(r"\byang\b", re.IGNORECASE)
 SEHINGGA = re.compile(r"\bsehingga\b", re.IGNORECASE)
 DI_MANA = re.compile(r"\b(di mana|yang mana|dimana|yangmana)\b", re.IGNORECASE)
 SEHINGGA_AWAL = re.compile(r"^\s*Sehingga\b", re.IGNORECASE)
+MISSING_SPACE_AFTER_DOT = re.compile(r"(?:\}|[a-z]{3})\.(?=[A-Z][a-z])")
 
 LINE_CHECKS = [
     (
@@ -156,6 +166,21 @@ GENERIC_PHRASES = [
 ]
 GENERIC = re.compile("|".join(re.escape(phrase) for phrase in GENERIC_PHRASES), re.IGNORECASE)
 
+DRAMATIC_PHRASES = [
+    "dipertaruhkan",
+    "tanpa mengorbankan",
+    "berkembang seiring waktu",
+    "dalam beberapa tahun terakhir",
+    "untuk menjawab celah",
+    "celah inilah",
+    "memainkan peran penting",
+    "memberikan dampak signifikan",
+    "secara dramatis",
+    "mengubah segalanya",
+    "lompatan besar",
+]
+DRAMATIC = re.compile("|".join(re.escape(phrase) for phrase in DRAMATIC_PHRASES), re.IGNORECASE)
+
 
 def latex_without_comment(line):
     """Remove the first percent sign preceded by an even number of backslashes."""
@@ -259,54 +284,120 @@ def snippet(line, start, end):
     return text
 
 
+def group_prose_blocks(lines):
+    """Join wrapped consecutive prose lines into blocks while tracking original line numbers."""
+    blocks = []
+    current = []
+    math_env = ""
+
+    def flush():
+        if not current:
+            return
+        parts = []
+        spans = []
+        cursor = 0
+        for line_no, text in current:
+            cleaned = text.strip()
+            if parts:
+                parts.append(" ")
+                cursor += 1
+            start = cursor
+            parts.append(cleaned)
+            cursor += len(cleaned)
+            spans.append((start, cursor, line_no))
+        blocks.append(("".join(parts), spans))
+        current.clear()
+
+    for number, raw_line in lines:
+        stripped = raw_line.strip()
+        if math_env:
+            if "\\end{" + math_env + "}" in stripped:
+                math_env = ""
+            continue
+        if not stripped:
+            flush()
+            continue
+        if match := MATH_ENV.search(stripped):
+            flush()
+            if "\\end{" + match[1] + "}" not in stripped[match.end():]:
+                math_env = match[1]
+            continue
+        if CHECK_HEADING.match(raw_line) or CHECK_BLOCKQUOTE.match(raw_line):
+            flush()
+            continue
+        if LATEX_BLOCK_CMD.match(stripped):
+            flush()
+            continue
+        if LIST_START.match(raw_line):
+            flush()
+            current.append((number, raw_line))
+            continue
+        if stripped.startswith("|") or stripped.endswith(r"\\") or r"\\ \rowgap" in stripped:
+            flush()
+            current.append((number, raw_line))
+            flush()
+            continue
+        current.append((number, raw_line))
+    flush()
+    return blocks
+
+
+def line_for_offset(spans, offset):
+    for start, end, line_no in spans:
+        if start <= offset <= end:
+            return line_no
+    return spans[-1][2] if spans else 1
+
+
+def mask_non_prose(text):
+    """Mask quotes, inline LaTeX code/math, and refs with spaces of equal length."""
+    text = QUOTED.sub(lambda m: " " * len(m.group()), text)
+    text = LATEX_CODE_SPAN.sub(lambda m: " " * len(m.group()), text)
+    text = LATEX_MATH_INLINE.sub(lambda m: " " * len(m.group()), text)
+    return text
+
+
 def check_lines(lines):
     """Return candidate pattern findings for (line number, text) pairs."""
     findings = []
     seen = set()
-    shown = [""]  # baris asli untuk cuplikan; teks dalam tanda petik tidak diperiksa
 
-    def add(pola, status, number, line, start, end, saran):
-        line = shown[0]
-        key = (pola, number, start)
-        if key in seen:
-            return
-        seen.add(key)
-        findings.append(
-            {
-                "pola": pola,
-                "status": status,
-                "baris": number,
-                "cuplikan": snippet(line, start, end),
-                "saran": saran,
-            }
-        )
+    for block_text, spans in group_prose_blocks(lines):
+        shown = URL.sub("", block_text)
+        line = mask_non_prose(shown)
 
-    for number, raw_line in lines:
-        if not raw_line.strip():
-            continue
-        if CHECK_HEADING.match(raw_line) or CHECK_BLOCKQUOTE.match(raw_line):
-            continue
-        shown[0] = URL.sub("", raw_line)
-        line = QUOTED.sub(lambda m: " " * len(m.group()), shown[0])
+        def add(pola, status, start, end, saran):
+            number = line_for_offset(spans, start)
+            key = (pola, number, start)
+            if key in seen:
+                return
+            seen.add(key)
+            findings.append(
+                {
+                    "pola": pola,
+                    "status": status,
+                    "baris": number,
+                    "cuplikan": snippet(shown, start, end),
+                    "saran": saran,
+                }
+            )
 
         for pola, status, regex, saran in LINE_CHECKS:
             for match in regex.finditer(line):
-                add(pola, status, number, line, match.start(), match.end(), saran)
+                add(pola, status, match.start(), match.end(), saran)
         for pola, status, regex, saran in PAIR_CHECKS:
             for match in regex.finditer(line):
-                add(pola, status, number, line, match.start(), match.end(), saran)
+                add(pola, status, match.start(), match.end(), saran)
         for regex, saran in PLEONASM_CHECKS:
             for match in regex.finditer(line):
-                add("kata/pleonasme", "saran", number, line, match.start(), match.end(), saran)
+                add("kata/pleonasme", "saran", match.start(), match.end(), saran)
         for regex, saran in PREPOSITION_CHECKS:
             for match in regex.finditer(line):
-                add("kata/preposisi-berlebih", "saran", number, line, match.start(), match.end(), saran)
+                add("kata/preposisi-berlebih", "saran", match.start(), match.end(), saran)
         for match in NONSTANDARD.finditer(line):
             add(
                 "kata/bentuk-tidak-baku",
                 "kaidah",
-                number,
-                line,
                 match.start(),
                 match.end(),
                 "Bentuk tidak baku; gunakan bentuk baku.",
@@ -315,11 +406,25 @@ def check_lines(lines):
             add(
                 "ragam/frasa-generik",
                 "saran",
-                number,
-                line,
                 match.start(),
                 match.end(),
                 "Frasa generik; ganti dengan informasi konkret atau hapus.",
+            )
+        for match in DRAMATIC.finditer(line):
+            add(
+                "ragam/dramatisasi",
+                "saran",
+                match.start(),
+                match.end(),
+                "Frasa bernada dramatis atau retoris; nyatakan mekanisme, arah perubahan, atau fakta secara datar.",
+            )
+        for match in MISSING_SPACE_AFTER_DOT.finditer(line):
+            add(
+                "tanda-baca/tanpa-spasi",
+                "kaidah",
+                match.start(),
+                match.end(),
+                "Tidak ada spasi setelah tanda titik sebelum kalimat baru.",
             )
 
         for sentence_match in SENTENCE.finditer(line):
@@ -342,8 +447,6 @@ def check_lines(lines):
                     add(
                         "konjungsi/di-mana",
                         "saran",
-                        number,
-                        line,
                         base + match.start(),
                         base + match.end(),
                         saran,
@@ -354,8 +457,6 @@ def check_lines(lines):
                 add(
                     "konjungsi/sehingga-awal",
                     "saran",
-                    number,
-                    line,
                     base + awal.start(),
                     base + awal.end(),
                     "'Sehingga' di awal kalimat meninggalkan anak kalimat tanpa induk. Gabung atau gunakan 'Akibatnya,'.",
@@ -367,8 +468,6 @@ def check_lines(lines):
                 add(
                     "kalimat/yang-beruntun",
                     "saran",
-                    number,
-                    line,
                     base + match.start(),
                     base + match.end(),
                     "Tiga 'yang' atau lebih dalam satu kalimat. Pecah atau ubah salah satu menjadi keterangan.",
@@ -380,8 +479,6 @@ def check_lines(lines):
                 add(
                     "konjungsi/sehingga-beruntun",
                     "saran",
-                    number,
-                    line,
                     base + match.start(),
                     base + match.end(),
                     "Dua 'sehingga' atau lebih dalam satu kalimat. Pecah dan periksa hubungan sebab-akibatnya.",
@@ -418,6 +515,7 @@ def split_sentences(text):
 def paragraph_map(lines):
     """Group (line number, text) pairs into paragraphs; headings start a new section."""
     result, section, current = [], "", []
+    math_env = ""
 
     def flush():
         if current:
@@ -436,11 +534,25 @@ def paragraph_map(lines):
             current.clear()
 
     for number, line in lines:
-        if not line.strip():
+        stripped = line.strip()
+        if math_env:
+            if "\\end{" + math_env + "}" in stripped:
+                math_env = ""
+            continue
+        if not stripped:
             flush()
+        elif match := MATH_ENV.search(stripped):
+            flush()
+            if "\\end{" + match[1] + "}" not in stripped[match.end():]:
+                math_env = match[1]
         elif CHECK_HEADING.match(line):
             flush()
-            section = line.strip().lstrip("#").strip()
+            section = stripped.lstrip("#").strip()
+        elif heading := LATEX_HEADING.search(stripped):
+            flush()
+            section = heading[1].strip()
+        elif LATEX_BLOCK_CMD.match(stripped):
+            flush()
         else:
             current.append((number, line))
     flush()

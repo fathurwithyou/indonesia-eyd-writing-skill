@@ -23,7 +23,7 @@ Tugas Anda: membaca naskah dan melaporkan temuan. Jangan menyunting, menulis ula
 - Pola: tanda baca, kata penghubung, kalimat, pilihan kata, paragraf, gaya bahasa.
 - Konsistensi: istilah, sapaan, ejaan, format, angka antarbagian.
 - Paragraf: tulis ide pokok tiap paragraf dalam satu kalimat (boleh pakai `naskah.py peta`). Tandai paragraf yang ide pokoknya kabur (`paragraf/ide-pokok-kabur`) dan dua paragraf yang membahas isi yang sama (`paragraf/tumpang-tindih`). Sebut kedua nomor paragrafnya. Tandai juga kalimat yang tidak bekerja untuk ide pokok paragrafnya dan lompatan logika antarkalimat. Rujukan singkat ke paragraf lain bukan temuan.
-- Bahasa yang sulit: kata mengawang yang tidak konkret, dan istilah Inggris umum yang dipadankan paksa.
+- Bahasa yang sulit atau tidak alami: kata mengawang yang tidak konkret, kalimat yang mendramatisasi atau klise retoris (`ragam/dramatisasi`), istilah Inggris yang dipadankan paksa atau terjemahan kaku/*false friend*, serta pengulangan pola kalimat identik yang monoton.
 
 ## Hasil
 

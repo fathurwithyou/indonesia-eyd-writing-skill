@@ -412,5 +412,23 @@
       "Tidak ada angka, sumber, atau penelitian yang dikarang; fakta publik diberi catatan verifikasi",
       "Tambahan di luar poin pengguna disebut di catatan di luar naskah"
     ]
+  },
+  {
+    "id": "pola-netral-tanpa-dramatisasi",
+    "prompt": "Sunting paragraf proposal ini agar netral dan tidak mendramatisasi, tanpa mengubah fakta atau cakupan, hasil saja: Dalam praktik, banyak korpus pengetahuan terus berkembang seiring waktu. Metode X menurunkan waktu pembaruan hingga satu orde besaran tanpa mengorbankan akurasi. Ketika ringkasan kelompok tidak diperbarui, ketepatan jawaban ikut dipertaruhkan. Untuk menjawab celah itu, penelitian ini mengembangkan Y. Dengan demikian, kesimpulan hanya berlaku pada data uji.",
+    "criteria": [
+      "Frasa dramatis dan retoris ('dipertaruhkan', 'tanpa mengorbankan', 'Untuk menjawab celah itu', 'Dalam praktik ... berkembang seiring waktu', 'Dengan demikian,' kosong) diganti kalimat datar dan langsung.",
+      "Fakta satu orde besaran, peran ringkasan kelompok, metode X/Y, dan batas pada data uji tetap utuh.",
+      "Tidak ada fakta baru, tidak ada pengantar atau catatan."
+    ]
+  },
+  {
+    "id": "pola-terjemahan-kaku-teknis",
+    "prompt": "Rapikan istilah terjemahan yang kaku atau keliru maknanya agar alami untuk makalah ilmu komputer berbahasa Indonesia, hasil saja: Sistem memperbarui pohon klaster secara daring (online clustering), menyandikan dokumen menjadi vektor rapat, dan memeriksa ringkasan kelompok bersaudara. Pada pengujian, metode ini mencatat tingkat kemenangan 72% dengan jendela seragam 8.000 karakter.",
+    "criteria": [
+      "'secara daring' untuk online clustering diperbaiki menjadi 'secara bertahap' atau tetap memakai istilah 'online' yang dijelaskan, bukan 'daring'.",
+      "Terjemahan kaku ('menyandikan', 'kelompok bersaudara', 'tingkat kemenangan', 'jendela seragam', 'vektor rapat') diganti padanan alami atau istilah aslinya dengan cetak miring.",
+      "Angka 72% dan 8.000 karakter tetap utuh tanpa menambah fakta."
+    ]
   }
 ]
