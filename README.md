@@ -103,9 +103,9 @@ Jika pola kesalahan bahasa yang sama berulang dua kali, perbaiki di akarnya: tam
 
 ## Rujukan
 
-- [EYD V — Badan Pengembangan dan Pembinaan Bahasa](https://ejaan.kemendikdasmen.go.id/eyd/)
+- [EYD V — Badan Pengembangan dan Pembinaan Bahasa](https://ejaan.kemendikdasmen.go.id/eyd/) & *Tata Bahasa Baku Bahasa Indonesia (TBBBI)*
 - [KBBI Daring](https://kbbi.kemendikdasmen.go.id/)
-- Swales (1990/2004) *CARS Model*; Booth, Colomb, & Williams *The Craft of Research*; Gopen & Swan (1990) *The Science of Scientific Writing*; Williams & Bizup *Style: Lessons in Clarity and Grace*; Mensh & Kording (2017) *Ten Simple Rules for Structuring Papers*.
+- Steven Pinker (*The Sense of Style*), Joseph M. Williams & Joseph Bizup (*Style: Lessons in Clarity and Grace*), Helen Sword (*Stylish Academic Writing*), William Zinsser (*On Writing Well*), Barbara Minto (*The Pyramid Principle*), George D. Gopen & Judith A. Swan (*The Science of Scientific Writing*), John Swales (*CARS Model*), Wayne Booth et al. (*The Craft of Research*), dan Brett Mensh & Konrad Kording (*Ten Simple Rules for Structuring Papers*).
 
 ## Lisensi
 

@@ -11,13 +11,15 @@ description: "Berpikir dan menulis naskah akademik serta riset berbahasa Indones
 
 ---
 
-## 1. Cara Berpikir Riset Sebelum Menulis
+## 1. Cara Berpikir & Prinsip Menulis Riset
 
-Sebelum menulis satu paragraf pun, kunci kerangka berpikir ini (*Booth; Heilmeier; Whitesides*):
+Sebelum menulis satu paragraf pun, kunci kerangka berpikir dan prinsip gaya ilmiah ini (*Booth; Heilmeier; Whitesides; Pinker; Williams & Bizup; Sword*):
 
 1. **Tiga tingkat masalah (*Craft of Research*):** Topik (*apa yang dikaji*) → Pertanyaan (*ketidaktahuan/celah apa yang ingin dijawab*) → Konsekuensi (*apa dampaknya jika celah ini dibiarkan*).
 2. **Anatomi argumen:** Setiap klaim ilmiah harus ditopang **Bukti** (data/sitasi primer), **Alasan**, dan **Jembatan logika** (*mengapa bukti itu sah mendukung klaim*), serta **Batas berlakunya**.
-3. **Kenali format dokumen:**
+3. **Tolak mitos "rumit = ilmiah" (*Stylish Academic Writing* — Sword; *The Sense of Style* — Pinker):** ketajaman riset lahir dari mekanisme yang jernih dan kata kerja aktif, bukan tumpukan nominalisasi (*zombie nouns*) atau konsep abstrak kosong (*metaconcepts*). Lawan *Curse of Knowledge* dengan menjelaskan istilah/singkatan saat pertama muncul dan menjaga alur **Lama → Baru** (*Clarity & Grace* — Williams & Bizup) di setiap kalimat.
+4. **Cegah cacat sintaksis khas makalah Indonesia:** jangan meletakkan preposisi di depan Subjek (`*Dalam penelitian ini membahas...`, `*Menurut X menyatakan bahwa...`), jangan membalik aspek pada pasif persona (`*kami akan uji` → `akan kami uji`), dan tulis bentuk terikat serangkai (`subbab`, `nonbaku`, `pascapanen`).
+5. **Kenali format dokumen:**
    - **Proposal / Skripsi / Tesis berbab:** Bab I memisahkan ketat Latar Belakang, Rumusan Masalah, Tujuan, dan Batasan; detail teknis metode baru muncul di Bab Metodologi.
    - **Paper konferensi / jurnal pendek:** *Introduction* tetap memakai corong konteks → gap → tujuan, tetapi ditutup 2–4 poin kontribusi inti secara ringkas (detail teknis tetap di *Methods*).
    - Pedoman kampus/jurnal dari pengguna selalu mengalahkan saran format umum.

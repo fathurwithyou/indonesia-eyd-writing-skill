@@ -166,6 +166,21 @@ COLON_AFTER_CONNECTOR = re.compile(
     re.IGNORECASE,
 )
 
+MORPHOLOGY_KTSP = re.compile(
+    r"\b(?:mempengaruhi|menterjemahkan|mentaati|mengkaitkan|menterapkan|mengetrapkan|mengkonsumsi|mempesona|pengrajin|pengrusakan|penglepasan|menyabut|menyontoh|menyubit|berternak|memrotes|mengritik)\b",
+    re.IGNORECASE,
+)
+
+BOUND_FORM_SPACED = re.compile(
+    r"\b(?:pasca|pra|non|sub|antar|semi|multi|purna)\s+(?:sarjana|panen|perang|bayar|syarat|sejarah|formal|baku|dinas|migas|bab|bagian|sektor|sistem|kalimat|paragraf|kota|daerah|negara|final|permanen|profesional|bahasa|label|jual|tugas)\b",
+    re.IGNORECASE,
+)
+
+SUBJECT_PREPOSITION = re.compile(
+    r"(?:^\s*(?:Di\s+dalam|Dalam)\s+(?:penelitian|tulisan|makalah|kajian|pertemuan|debat|bab|bagian)\s+(?:ini|itu|tersebut)\s+(?:membahas|menjelaskan|menguraikan|meneliti|mengkaji|menunjukkan|menyajikan|memutuskan)\b|^\s*Menurut\s+[^,.!?]{2,60}\s+(?:menyatakan|mengatakan|menjelaskan|menyebutkan|mengungkapkan)\s+bahwa\b)",
+    re.IGNORECASE,
+)
+
 GENERIC_PHRASES = [
     "dalam era digital",
     "di era digital",
@@ -451,6 +466,22 @@ def check_lines(lines):
                 match.end(),
                 "Jangan memakai titik dua setelah 'yaitu', 'yakni', 'adalah', atau 'merupakan'; cukup koma atau tanpa tanda baca.",
             )
+        for match in MORPHOLOGY_KTSP.finditer(line):
+            add(
+                "Ejaan — Peluluhan K/P/S/T atau imbuhan tidak baku",
+                "kaidah",
+                match.start(),
+                match.end(),
+                "Bentuk imbuhan menyimpang dari kaidah peluluhan Badan Bahasa (mis. 'memengaruhi', 'menerjemahkan', 'perajin', 'mengkritik', 'beternak').",
+            )
+        for match in BOUND_FORM_SPACED.finditer(line):
+            add(
+                "Ejaan — Bentuk terikat dipisah spasi",
+                "kaidah",
+                match.start(),
+                match.end(),
+                "Bentuk terikat (pasca-, pra-, non-, sub-, antar-, semi-, multi-, purna-) ditulis serangkai dengan kata berikutnya (kecuali sebelum huruf kapital/singkatan).",
+            )
         for match in GENERIC.finditer(line):
             add(
                 "Ragam — Frasa generik",
@@ -509,6 +540,15 @@ def check_lines(lines):
                     base + awal.start(),
                     base + awal.end(),
                     "'Sehingga' di awal kalimat meninggalkan anak kalimat tanpa induk. Gabung atau gunakan 'Akibatnya,'.",
+                )
+
+            if subj_prep := SUBJECT_PREPOSITION.match(sentence):
+                add(
+                    "Kalimat — Subjek didahului preposisi",
+                    "kaidah",
+                    base + subj_prep.start(),
+                    base + subj_prep.end(),
+                    "Kata depan di awal mengubah Subjek menjadi Keterangan sehingga kalimat tak bersubjek. Hapus kata depan ('Penelitian ini membahas...', 'Santoso menyatakan bahwa...') atau pasifkan predikatnya.",
                 )
 
             yang_matches = list(YANG.finditer(sentence))

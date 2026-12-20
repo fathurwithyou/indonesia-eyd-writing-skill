@@ -9,6 +9,13 @@ Fondasi tunggal untuk menghasilkan bahasa Indonesia yang **lugas, alami, bebas r
 
 Seluruh standar di bawah berlaku untuk **naskah hasil kerja sekaligus seluruh penjelasan, ringkasan, atau catatan** yang Anda tulis sendiri. Aturan dibedakan tegas antara **Kaidah** (aturan resmi EYD V atau struktur baku) dan **Saran** (praktik editorial yang dinilai sesuai konteks dan suara penulis). Jangan pernah menyebut saran gaya sebagai aturan resmi EYD.
 
+## Prinsip Cara Menulis (Sebelum & Saat Menyusun Teks)
+
+- **Lawan Kutukan Pengetahuan (*The Sense of Style* — Pinker):** jangan menganggap pembaca sudah memegang konteks, singkatan, atau asumsi di kepala Anda. Tunjuk objek dan kejadian nyata secara konkret (*Classic Style*), bukan menumpuk konsep abstrak tentang konsep (*metaconcepts* seperti *pendekatan kerangka strategis untuk optimalisasi aspek faktor...*).
+- **Pelaku = Subjek, Tindakan = Kata Kerja (*Clarity & Grace* — Williams & Bizup; *Stylish Academic Writing* — Sword):** hidupkan kata kerja aktif alih-alih kata benda bentukan (*zombie nouns*), dekatkan Subjek dengan Predikat, dan jaga alur **Lama → Baru** (konteks lama di awal kalimat, poin terpenting di akhir kalimat — *Gopen & Swan*).
+- **Kesatuan (*On Writing Well* — Zinsser) & Struktur *Top-Down* (*Pyramid Principle* — Minto):** kunci satu sudut pandang (`saya`/`kami`/`kamu`/orang ketiga), satu nada, dan satu skala waktu sejak awal; pada komunikasi kerja dan ringkasan, taruh simpulan/inti dulu baru alasan penyangganya.
+- **Tolak Mitos Tata Bahasa (*Zombie Rules* — Pinker):** kalimat pasif tetap tepat saat objek/hasil adalah fokus atau menjaga alur Lama→Baru; kalimat panjang tetap sah bila membawa satu gagasan utuh dengan struktur jernih.
+
 ---
 
 ## 1. Anti-Redundansi & Arsitektur Paragraf
@@ -53,7 +60,10 @@ Tulisan Indonesia yang baik mengandalkan **fakta, mekanisme, dan angka konkret**
 
 Kalimat terasa berat saat melanggar cara pembaca memproses informasi (*Gopen & Swan; Williams*).
 
-- **Kelengkapan (Kaidah):** setiap kalimat formal wajib punya subjek dan predikat utuh. Jangan tinggalkan keterangan panjang tanpa induk (`Berdasarkan penelitian yang dilakukan pada PT X yang berdiri...` → `Berdasarkan penelitian, PT X didirikan...`).
+- **Kelengkapan & larangan preposisi di depan Subjek/Objek (Kaidah — Badan Bahasa):** setiap kalimat formal wajib punya Subjek dan Predikat utuh. Jangan meletakkan kata depan (`dalam`, `menurut`, `dengan`, `bagi`, `berdasarkan`) di depan Subjek, maupun preposisi di depan Objek verba transitif:
+  - Salah: `*Dalam penelitian ini membahas...` / `*Menurut Santoso (2021) menyatakan bahwa...` / `*mengharap atas kehadiran...`
+  - Benar: `Penelitian ini membahas...` / `Santoso (2021) menyatakan bahwa...` (atau `Menurut Santoso (2021), ...`) / `mengharap kehadiran...`
+- **Pasif persona I/II & anti-duplikasi akar S–P (Kaidah):** bila pelaku adalah orang pertama/kedua (`saya`, `kami`, `kita`, `Anda`, `kamu`), gunakan pola **Aspek + Pelaku + Verba tanpa `di-`** (`Usulan itu akan kami pertimbangkan`, bukan `*kami akan pertimbangkan` atau `*dipertimbangkan oleh kami`). Hindari akar kata sama pada Subjek dan Predikat (`*Pemberian penghargaan diberikan...` → `Penghargaan diberikan...`).
 - **Anti-*comma splice* (Kaidah):** jangan menyambung dua kalimat utuh hanya dengan koma (`Analisis selesai, hasilnya belum dilaporkan.` → pakai titik atau `, tetapi`).
 - **Dekatkan Subjek dan Predikat:** jangan pisahkan subjek dari kata kerjanya dengan sisipan daftar atau anak kalimat panjang (`Enam metode, yaitu A, B, C, D, E, dan F, dijalankan sesuai rancangan.` → `Pengujian menjalankan enam metode (A, B, C, D, E, dan F) sesuai rancangan.`).
 - **Taruh tindakan di kata kerja, bukan kata benda bentukan:**
@@ -61,7 +71,7 @@ Kalimat terasa berat saat melanggar cara pembaca memproses informasi (*Gopen & S
   - `terdapat peningkatan jumlah pengguna` → `jumlah pengguna meningkat`
   - `melakukan kunjungan` → `berkunjung`; `mengajukan saran` → `menyarankan`
 - **Posisi Topik → Posisi Tekan:** mulai kalimat dengan informasi lama/konteks yang sudah dikenal pembaca; letakkan informasi baru atau poin terpenting di akhir kalimat (jangan buang keterangan waktu/tempat sepele di ujung kalimat).
-- **Kesejajaran:** unsur dalam daftar, perbandingan, dan penghubung berpasangan (`tidak hanya...tetapi juga`, `bukan...melainkan`, `baik...maupun`) harus setara kelas katanya (`untuk meningkatkan..., mendorong..., serta menjamin...`, bukan `peningkatan..., mendorong...`).
+- **Kesejajaran & konjungsi korelatif:** unsur dalam daftar, perbandingan, dan pasangan korelatif harus setara kelas katanya (`untuk meningkatkan..., mendorong..., serta menjamin...`, bukan `peningkatan..., mendorong...`). Jaga pasangan baku: `tidak hanya ... tetapi juga ...`, `bukan hanya ... melainkan juga ...` (jangan ditukar silang), `baik ... maupun ...`, dan `antara ... dan ...` (bukan `antara ... dengan/sampai ...`).
 - **Anti-sintaksis Inggris:** hindari pembuka partisipial (`Berbicara kepada media, ia mengatakan...` → `Dalam wawancara dengan media, ia mengatakan...`).
 - **Pecah tumpukan & hindari monotoni:**
   - Pecah kalimat yang memuat **3 `yang` atau lebih**, **2 `sehingga` atau lebih**, atau terlalu banyak sisipan koma.
@@ -90,8 +100,10 @@ Kalimat terasa berat saat melanggar cara pembaca memproses informasi (*Gopen & S
   - Pilih satu: `adalah merupakan`, `agar supaya`, `demi untuk`, `seperti misalnya`, `contohnya seperti`, `lalu kemudian`, `kalau seandainya`, `sangat ... sekali`, `hanya ... saja`, `mengenai tentang`.
   - Penanda jamak ganda: `para guru-guru` → `para guru`/`guru-guru`; `para hadirin` → `hadirin`; `saling bantu-membantu` → `saling membantu`/`bantu-membantu`.
   - Preposisi berlebih: `membahas/mendiskusikan/membicarakan tentang` → hapus `tentang`; `maksud/tujuan daripada` → hapus `daripada`; `terbuat daripada` → `terbuat dari`.
-- **Bentuk baku yang paling sering salah (Kaidah — ragam resmi):**
-  `akta` (bukan akte), `aktivitas`, `analisis`, `biaya`, `diagnosis`, `efektif`, `efisien`, `Februari`, `foto`, `fotokopi`, `hipotesis`, `izin`, `jadwal`, `Jumat`, `karier`, `kualitas`, `kuantitas`, `kuesioner`, `kuitansi`, `metode`, `November`, `objek`, `persen`, `persentase`, `praktik`, `produktivitas`, `Rabu`, `risiko`, `sekadar`, `silakan`, `sistem`, `standardisasi`, `subjek`, `teknik`, `zaman`, `mengubah`/`diubah`/`perubahan` (bukan merubah/dirubah).
+- **Bentuk baku, peluluhan K/P/S/T, & bentuk terikat (Kaidah — ragam resmi):**
+  - *Ejaan baku:* `akta` (bukan akte), `aktivitas`, `analisis`, `biaya`, `diagnosis`, `efektif`, `efisien`, `Februari`, `foto`, `fotokopi`, `hipotesis`, `izin`, `jadwal`, `Jumat`, `karier`, `kualitas`, `kuantitas`, `kuesioner`, `kuitansi`, `metode`, `November`, `objek`, `persen`, `persentase`, `praktik`, `produktivitas`, `Rabu`, `risiko`, `sekadar`, `silakan`, `sistem`, `standardisasi`, `subjek`, `teknik`, `zaman`, `mengubah`/`diubah`/`perubahan`.
+  - *Peluluhan K/P/S/T & imbuhan (Badan Bahasa):* huruf `k, p, s, t` diikuti vokal **wajib luluh** pada `meN-`/`peN-` (`memengaruhi`, `menerjemahkan`, `menaati`, `mengaitkan`, `menerapkan`, `mengonsumsi`, `memesona`); `peN-` + `l`/`r` → `pe-` (`pelepasan`, `perusakan`, `perajin`); `/c/` tidak luluh (`mencabut`, `mencontoh`); gugus konsonan tidak luluh pada `meN-` (`mengkritik`, `memprotes`, `memproses`, `memproduksi`), kecuali `/pr/` pada `peN-` (`pemroses`, `pemroduksi`); `ber-` → `be-` (`bekerja`, `beternak`).
+  - *Bentuk terikat serangkai & ungkapan idiomatis:* tulis serangkai `pascasarjana`, `prasyarat`, `nonformal`, `nonbaku`, `subbab`, `subsistem`, `antarkalimat` (tanda hubung `-` hanya sebelum kapital/singkatan: `non-Indonesia`, `antar-RT`). Pada ragam resmi, jaga pasangan idiomatis utuh: `sesuai dengan`, `berkaitan dengan`, `bergantung pada`, `terdiri atas`.
 - **Pasangan kata tertukar:** `dari` (asal/bahan) vs `daripada` (perbandingan); `kepada` (penerima) vs `terhadap` (sasaran); `pukul` (waktu) vs `jam` (durasi); `kebijakan` (policy) vs `kebijaksanaan` (wisdom); `saya` (tunggal) vs `kami` (kelompok tanpa pembaca) vs `kita` (melibatkan pembaca).
 - **Istilah umum & anti-kalke (*false friend*):**
   - Pertahankan istilah Inggris yang sudah umum dipakai pembaca (`login`, `email`, `file`, `link`, `download`, `upload`, `update`, `error`, `meeting`, `deadline`, `feedback`, `review`, `draft`, `template`, `dashboard`, `online`, `software`). Jangan padankan paksa menjadi `masuk log`, `surel`, atau `tenggat` bila pembaca sehari-hari tidak memakainya.

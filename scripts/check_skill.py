@@ -108,6 +108,7 @@ def check_patterns():
         (6, "Sistem yang dikembangkan tim yang berfokus pada retrieval yang efisien menyimpan indeks."),
         (7, "Ada dua masalah didalam praktek, yaitu: data terlambat."),
         (8, "Sistem pertama, yang lama, lambat, berat, mahal, dan rumit, tetap dipakai."),
+        (9, "Dalam penelitian ini membahas sub bab yang mempengaruhi pengrajin pasca sarjana."),
     ]
     found = {item["pola"] for item in check_lines(sample)}
     expected = {
@@ -121,6 +122,9 @@ def check_patterns():
         "Ejaan — Bentuk tidak baku",
         "Tanda Baca — Titik dua setelah perangkai",
         "Kalimat — Terlalu banyak koma",
+        "Kalimat — Subjek didahului preposisi",
+        "Ejaan — Peluluhan K/P/S/T atau imbuhan tidak baku",
+        "Ejaan — Bentuk terikat dipisah spasi",
     }
     missing = expected - found
     require(not missing, f"Pattern checker missed: {sorted(missing)}")

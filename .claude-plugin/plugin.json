@@ -1,7 +1,7 @@
 {
   "name": "indonesia-eyd-writing-skill",
   "description": "Plugin multi-skill bahasa Indonesia: satu fondasi 7 lapisan kebahasaan (anti-AI, anti-redundansi, EYD V) dan enam skill spesialis untuk menulis harian, riset/paper, kreatif, sunting, audit independen, dan kaidah.",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "author": {
     "name": "Fathur"
   },
