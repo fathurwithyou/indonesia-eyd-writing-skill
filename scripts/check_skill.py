@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 import yaml
@@ -12,7 +13,7 @@ SKILLS_DIR = ROOT / "skills"
 CORE = SKILLS_DIR / "indonesia-eyd-writing-skill"
 
 sys.path.insert(0, str(CORE / "scripts"))
-from editorial.naskah import check_lines, check_redundancy, paragraph_map
+from editorial.naskah import audit_references, check_lines, check_redundancy, paragraph_map
 
 SPECIALIZED_SKILLS = (
     "indonesia-eyd-tulis",
@@ -194,6 +195,34 @@ def check_patterns():
         } <= redund_pola,
         f"Redundancy checker missed patterns: {sorted(redund_pola)}",
     )
+
+    with tempfile.TemporaryDirectory() as td:
+        td_path = Path(td)
+        tex = td_path / "paper.tex"
+        bib = td_path / "refs.bib"
+        tex.write_text(r"Metode ini diuji pada studi sebelumnya \parencite{mensh2017,hilang2024}.", encoding="utf-8")
+        bib.write_text(
+            "@article{mensh2017,\n  author = {Mensh, Brett and Kording, Konrad},\n  title = {Ten simple rules for structuring papers},\n  year = {2017},\n  doi = {10.1371/journal.pcbi.1005619}\n}\n"
+            "@book{tidakdikutip2020,\n  author = {Anonim},\n  title = {Buku Tanpa DOI},\n  year = {2020}\n}\n",
+            encoding="utf-8",
+        )
+        ref_res = audit_references(tex, bib_path=bib, online=False)
+        cats = {(m["kategori"], m["kunci"]) for m in ref_res["masalah_silang"]}
+        require(("Referensi — Sitasi yatim", "hilang2024") in cats, f"Missed orphan citation: {cats}")
+        require(("Referensi — Entri tidak dikutip", "tidakdikutip2020") in cats, f"Missed uncited bib entry: {cats}")
+        require(ref_res["ringkasan"]["tanpa_doi_atau_tautan"] == 1, f"Missed missing-DOI count: {ref_res['ringkasan']}")
+
+        md = td_path / "makalah.md"
+        md.write_text(
+            "# Makalah\n\nTeks biasa.\n\n## Daftar Pustaka\n\n"
+            "Mensh, B., & Kording, K. (2017). Ten simple rules for structuring papers. https://doi.org/10.1371/journal.pcbi.1005619\n\n"
+            "Penulis, A. (2022). Buku Tanpa Tautan. Jakarta: Penerbit.\n",
+            encoding="utf-8",
+        )
+        md_res = audit_references(md, online=False)
+        require(md_res["ringkasan"]["jumlah_referensi"] == 2, f"Expected 2 markdown refs, got {md_res['ringkasan']}")
+        require(md_res["referensi"][0]["doi"] == "10.1371/journal.pcbi.1005619", "Failed to extract DOI from markdown")
+        require(md_res["ringkasan"]["tanpa_doi_atau_tautan"] == 1, "Expected 1 markdown ref without DOI/URL")
 
 
 def main():

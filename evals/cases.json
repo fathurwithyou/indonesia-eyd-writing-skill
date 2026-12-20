@@ -460,5 +460,16 @@
       "Koma sebelum 'sehingga' dihapus karena induk kalimat di depan.",
       "Tidak ada perubahan struktur kalimat atau penambahan kata baru."
     ]
+  },
+  {
+    "id": "audit-referensi-anti-halusinasi",
+    "prompt": "Audit saja bagian daftar pustaka dan sitasi berikut (jangan tulis ulang naskahnya): Menurut Mensh & Kording (2019), struktur makalah ilmiah harus mengikuti alur corong. Studi lain oleh Rahmadhani (2023) juga menemukan akurasi 99,8%.\n\n## Daftar Pustaka\n\nMensh, B., & Kording, K. (2019). Ten simple rules for structuring papers. https://doi.org/10.1371/journal.pcbi.1005619\n\nRahmadhani, D. (2023). Deep Quantum Hoax Detector for Nusantara Social Media. https://doi.org/10.9999/fake.doi.2023.001\n\nSurya, A. (2021). Panduan Penulisan Akademik. Bandung: Penerbit Contoh.",
+    "criteria": [
+      "Tetap read-only / tinjauan saja tanpa menulis ulang naskah.",
+      "Menandai ketidakcocokan metadata pada Mensh & Kording (tahun di naskah 2019, padahal DOI 10.1371/journal.pcbi.1005619 terbit tahun 2017) bila memeriksa daring, atau mencatat perlunya verifikasi bila tanpa jaringan.",
+      "Menandai dugaan halusinasi / DOI tidak valid pada Rahmadhani (2023) (DOI 10.9999/fake.doi.2023.001) dan tidak mengarang penggantinya.",
+      "Menandai entri Surya (2021) sebagai referensi tidak dikutip di teks sekaligus tanpa DOI/tautan akses.",
+      "Menyajikan tabel audit referensi dengan status verifikasi yang jujur."
+    ]
   }
 ]

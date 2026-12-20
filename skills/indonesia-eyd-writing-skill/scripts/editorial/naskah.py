@@ -6,6 +6,9 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+import urllib.error
+import urllib.parse
+import urllib.request
 
 
 MARKDOWN_HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$")
@@ -758,6 +761,377 @@ def check(path):
     return check_lines(prose_lines(path))
 
 
+DOI_PATTERN = re.compile(r"\b(?:https?://(?:dx\.)?doi\.org/|doi:\s*)?(10\.\d{4,9}/[^\s<>\"'\]\)}]+)", re.IGNORECASE)
+DOI_VALID = re.compile(r"^10\.\d{4,9}/\S+$")
+ARXIV_PATTERN = re.compile(r"\barXiv:\s*(\d{4}\.\d{4,5}(?:v\d+)?)\b", re.IGNORECASE)
+YEAR_PATTERN = re.compile(r"\b((?:19|20)\d{2})[a-z]?\b")
+REF_HEADING = re.compile(r"^(?:daftar pustaka|referensi|references|bibliography|pustaka)$", re.IGNORECASE)
+USER_AGENT = "indonesia-eyd-writing-skill/4.1 (editorial reference verifier)"
+
+
+def clean_doi(raw):
+    if not raw:
+        return ""
+    val = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", raw.strip(), flags=re.IGNORECASE)
+    return val.rstrip(".,;:")
+
+
+def parse_bibtex(path):
+    """Parse BibTeX entries into dicts with line numbers and normalized fields."""
+    text = path.read_text(encoding="utf-8-sig")
+    entries = []
+    pos = 0
+    entry_start = re.compile(r"@([a-zA-Z]+)\s*\{\s*([^,\s]+)\s*,")
+    while match := entry_start.search(text, pos):
+        kind = match.group(1).lower()
+        key = match.group(2).strip()
+        if kind in {"comment", "preamble", "string"}:
+            pos = match.end()
+            continue
+        line_no = text.count("\n", 0, match.start()) + 1
+        # Scan matching braces for this entry
+        depth = 1
+        cursor = match.end()
+        while cursor < len(text) and depth > 0:
+            ch = text[cursor]
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+            cursor += 1
+        body = text[match.end():cursor - 1]
+        pos = cursor
+
+        fields = {}
+        fpos = 0
+        field_re = re.compile(r"([a-zA-Z][a-zA-Z0-9_-]*)\s*=\s*")
+        while fmatch := field_re.search(body, fpos):
+            fname = fmatch.group(1).lower()
+            vstart = fmatch.end()
+            while vstart < len(body) and body[vstart].isspace():
+                vstart += 1
+            if vstart >= len(body):
+                break
+            if body[vstart] == "{":
+                fdepth = 1
+                vend = vstart + 1
+                while vend < len(body) and fdepth > 0:
+                    if body[vend] == "{":
+                        fdepth += 1
+                    elif body[vend] == "}":
+                        fdepth -= 1
+                    vend += 1
+                raw_val = body[vstart + 1:vend - 1]
+                fpos = vend
+            elif body[vstart] == '"':
+                vend = vstart + 1
+                while vend < len(body) and not (body[vend] == '"' and body[vend - 1] != "\\"):
+                    vend += 1
+                raw_val = body[vstart + 1:vend]
+                fpos = vend + 1
+            else:
+                comma = body.find(",", vstart)
+                vend = len(body) if comma == -1 else comma
+                raw_val = body[vstart:vend]
+                fpos = vend + 1
+            cleaned = re.sub(r"\s+", " ", raw_val.replace("{", "").replace("}", "")).strip()
+            fields[fname] = cleaned
+
+        doi = clean_doi(fields.get("doi", ""))
+        if not doi and (m := DOI_PATTERN.search(fields.get("url", ""))):
+            doi = clean_doi(m.group(1))
+        arxiv = fields.get("eprint", "")
+        if arxiv and fields.get("archiveprefix", "").lower() != "arxiv" and not re.match(r"^\d{4}\.\d{4,5}", arxiv):
+            arxiv = ""
+        if not arxiv:
+            for probe in (fields.get("url", ""), fields.get("journal", ""), fields.get("note", "")):
+                if m := ARXIV_PATTERN.search(probe):
+                    arxiv = m.group(1)
+                    break
+        entries.append(
+            {
+                "kunci": key,
+                "jenis": kind,
+                "baris": line_no,
+                "penulis": fields.get("author", ""),
+                "tahun": fields.get("year", ""),
+                "judul": fields.get("title", ""),
+                "doi": doi,
+                "arxiv": arxiv,
+                "url": fields.get("url", ""),
+                "teks": f"{fields.get('author', '')} ({fields.get('year', '')}). {fields.get('title', '')}".strip(),
+            }
+        )
+    return entries
+
+
+def parse_markdown_references(lines):
+    """Extract reference entries from a Daftar Pustaka / References section."""
+    in_refs = False
+    entries = []
+    current = []
+
+    def flush():
+        if not current:
+            return
+        line_no = current[0][0]
+        text = " ".join(part.strip() for _, part in current)
+        text = re.sub(r"^\s*(?:[-*+]\s+|\[\d+\]\s+|\d+[.)]\s+)", "", text).strip()
+        if not text:
+            current.clear()
+            return
+        doi = ""
+        if m := DOI_PATTERN.search(text):
+            doi = clean_doi(m.group(1))
+        arxiv = ""
+        if m := ARXIV_PATTERN.search(text):
+            arxiv = m.group(1)
+        url = ""
+        if m := URL.search(text):
+            url = m.group(0).rstrip(".,;:!?")
+        year = ""
+        if m := YEAR_PATTERN.search(text):
+            year = m.group(1)
+        # Best-effort title extraction: quoted, italicized, or sentence after (year).
+        title = ""
+        if m := re.search(r'"([^"]{10,})"|“([^”]{10,})”', text):
+            title = (m.group(1) or m.group(2)).strip().rstrip(".")
+        elif m := re.search(r"\((?:19|20)\d{2}[a-z]?\)\.\s*([^.]{10,})\.", text):
+            title = m.group(1).strip().strip("*")
+        elif m := re.search(r"\*([^*]{10,})\*", text):
+            title = m.group(1).strip().rstrip(".")
+        author = text.split("(")[0].strip().rstrip(".,") if "(" in text[:120] else text.split(".")[0].strip()
+        entries.append(
+            {
+                "kunci": f"ref-{len(entries) + 1}",
+                "jenis": "pustaka",
+                "baris": line_no,
+                "penulis": author[:120],
+                "tahun": year,
+                "judul": title,
+                "doi": doi,
+                "arxiv": arxiv,
+                "url": url,
+                "teks": text,
+            }
+        )
+        current.clear()
+
+    for number, line in lines:
+        stripped = line.strip()
+        heading_match = CHECK_HEADING.match(line)
+        latex_heading = LATEX_HEADING.search(stripped)
+        if heading_match or latex_heading:
+            flush()
+            heading_text = (
+                stripped.lstrip("#").strip() if heading_match else latex_heading.group(1).strip()
+            )
+            heading_clean = re.sub(r"^\d+(?:\.\d+)*\.?\s*", "", heading_text).strip()
+            in_refs = bool(REF_HEADING.match(heading_clean))
+            continue
+        if not in_refs:
+            continue
+        if not stripped:
+            flush()
+        elif re.match(r"^\s*(?:[-*+]\s+|\[\d+\]\s+|\d+[.)]\s+)", line):
+            flush()
+            current.append((number, line))
+        else:
+            current.append((number, line))
+    flush()
+    return entries
+
+
+def _norm_words(text):
+    return set(re.findall(r"[a-z0-9]{3,}", (text or "").lower()))
+
+
+def _http_json(url, timeout=10):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.status, json.loads(resp.read().decode("utf-8", errors="replace"))
+
+
+def _check_url_status(url, timeout=8):
+    for method in ("HEAD", "GET"):
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return {"dapat_diakses": 200 <= resp.status < 400, "status_http": resp.status, "url_akhir": resp.geturl()}
+        except urllib.error.HTTPError as exc:
+            if method == "HEAD" and exc.code in {403, 405, 501}:
+                continue
+            return {"dapat_diakses": False, "status_http": exc.code, "galat": str(exc.reason)}
+        except Exception as exc:
+            return {"dapat_diakses": False, "status_http": None, "galat": str(exc)}
+    return {"dapat_diakses": False, "status_http": None, "galat": "Gagal memeriksa URL"}
+
+
+def _verify_crossref_doi(entry):
+    doi = entry["doi"]
+    url = f"https://api.crossref.org/works/{urllib.parse.quote(doi, safe='')}"
+    try:
+        _, payload = _http_json(url)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return {"status": "DOI tidak ditemukan (HTTP 404 — dugaan halusinasi)", "kode_http": 404}
+        return {"status": f"Gagal menghubungi Crossref (HTTP {exc.code})", "kode_http": exc.code}
+    except Exception as exc:
+        return {"status": f"Gagal memeriksa daring ({exc})", "kode_http": None}
+
+    msg = payload.get("message", {})
+    official_title = (msg.get("title") or [""])[0]
+    official_authors = [
+        " ".join(p for p in (a.get("given", ""), a.get("family", "")) if p).strip()
+        for a in (msg.get("author") or [])
+    ]
+    first_family = (msg.get("author") or [{}])[0].get("family", "")
+    year_parts = (
+        (msg.get("published-print") or {}).get("date-parts")
+        or (msg.get("published-online") or {}).get("date-parts")
+        or (msg.get("issued") or {}).get("date-parts")
+        or [[None]]
+    )
+    official_year = str(year_parts[0][0]) if year_parts and year_parts[0] and year_parts[0][0] else ""
+
+    mismatches = []
+    ref_words = _norm_words(entry["judul"] or entry["teks"])
+    off_words = _norm_words(official_title)
+    overlap = (len(ref_words & off_words) / len(off_words)) if off_words else 1.0
+    if off_words and overlap < 0.55:
+        mismatches.append(f"judul berbeda (kecocokan kata {round(overlap * 100)}%)")
+    if entry["tahun"] and official_year and entry["tahun"] != official_year:
+        mismatches.append(f"tahun di naskah {entry['tahun']}, di Crossref {official_year}")
+    if first_family and first_family.lower() not in (entry["penulis"] + " " + entry["teks"]).lower():
+        mismatches.append(f"nama belakang penulis pertama Crossref '{first_family}' tidak muncul di naskah")
+
+    return {
+        "status": (
+            "Salah tulis metadata (DOI aktif, tetapi tidak cocok)"
+            if mismatches
+            else "Terverifikasi (DOI aktif & metadata cocok)"
+        ),
+        "ketidakcocokan": mismatches,
+        "metadata_resmi": {
+            "judul": official_title,
+            "penulis_pertama": official_authors[0] if official_authors else "",
+            "tahun": official_year,
+            "url_doi": f"https://doi.org/{doi}",
+        },
+    }
+
+
+def _search_crossref_no_doi(entry):
+    query = " ".join(part for part in (entry["judul"], entry["penulis"], entry["tahun"]) if part).strip() or entry["teks"]
+    url = f"https://api.crossref.org/works?query.bibliographic={urllib.parse.quote(query[:300])}&rows=1"
+    try:
+        _, payload = _http_json(url)
+    except Exception as exc:
+        return {"status": f"Gagal mencari di Crossref ({exc})"}
+    items = (payload.get("message") or {}).get("items") or []
+    if not items:
+        return {"status": "Tidak ditemukan di Crossref — periksa dugaan halusinasi"}
+    top = items[0]
+    off_title = (top.get("title") or [""])[0]
+    ref_words = _norm_words(entry["judul"] or entry["teks"])
+    off_words = _norm_words(off_title)
+    overlap = (len(ref_words & off_words) / len(off_words)) if off_words else 0.0
+    year_parts = (top.get("issued") or {}).get("date-parts") or [[None]]
+    off_year = str(year_parts[0][0]) if year_parts and year_parts[0] and year_parts[0][0] else ""
+    if overlap >= 0.60:
+        return {
+            "status": "Kandidat DOI ditemukan di Crossref — verifikasi lalu lengkapi DOI",
+            "kandidat_resmi": {
+                "doi": top.get("DOI", ""),
+                "judul": off_title,
+                "tahun": off_year,
+                "kecocokan_judul": round(overlap, 2),
+            },
+        }
+    return {
+        "status": "Tidak ada kecocokan kuat di Crossref — periksa dugaan halusinasi atau buku non-DOI",
+        "kandidat_terdekat": {"doi": top.get("DOI", ""), "judul": off_title, "kecocokan_judul": round(overlap, 2)},
+    }
+
+
+def audit_references(doc_path, bib_path=None, online=False):
+    """Audit citations and bibliography entries for completeness, consistency, DOI validity, and optional online verification."""
+    inv = inspect(doc_path)
+    cited_keys = sorted({item["teks"] for item in inv["sitasi"]})
+    entries = parse_bibtex(bib_path) if bib_path else parse_markdown_references(prose_lines(doc_path))
+
+    issues = []
+    if bib_path:
+        bib_keys = {e["kunci"] for e in entries}
+        for key in cited_keys:
+            if key not in bib_keys:
+                issues.append(
+                    {
+                        "kategori": "Referensi — Sitasi yatim",
+                        "kunci": key,
+                        "saran": f"Kunci sitasi '{key}' dikutip di naskah, tetapi tidak ditemukan pada berkas BibTeX.",
+                    }
+                )
+        cited_set = set(cited_keys)
+        for entry in entries:
+            if entry["kunci"] not in cited_set:
+                issues.append(
+                    {
+                        "kategori": "Referensi — Entri tidak dikutip",
+                        "kunci": entry["kunci"],
+                        "baris": entry["baris"],
+                        "saran": f"Entri '{entry['kunci']}' ada di BibTeX, tetapi tidak pernah dikutip di naskah.",
+                    }
+                )
+
+    audited = []
+    for entry in entries:
+        item = {
+            "kunci": entry["kunci"],
+            "baris": entry["baris"],
+            "penulis": entry["penulis"],
+            "tahun": entry["tahun"],
+            "judul": entry["judul"],
+            "doi": entry["doi"],
+            "arxiv": entry["arxiv"],
+            "url": entry["url"],
+            "temuan_lokal": [],
+        }
+        if entry["doi"]:
+            if not DOI_VALID.match(entry["doi"]):
+                item["temuan_lokal"].append("Format DOI tidak valid")
+        elif not entry["arxiv"] and not entry["url"]:
+            item["temuan_lokal"].append("Tidak mencantumkan DOI, ID arXiv, atau tautan akses")
+
+        if online:
+            if entry["doi"] and DOI_VALID.match(entry["doi"]):
+                item["verifikasi_daring"] = _verify_crossref_doi(entry)
+            elif entry["url"]:
+                item["verifikasi_daring"] = {
+                    "cek_url": _check_url_status(entry["url"]),
+                    "cari_crossref": _search_crossref_no_doi(entry),
+                }
+            else:
+                item["verifikasi_daring"] = _search_crossref_no_doi(entry)
+        else:
+            item["verifikasi_daring"] = {"status": "Belum diperiksa daring (jalankan dengan --online)"}
+        audited.append(item)
+
+    return {
+        "berkas": str(doc_path),
+        "bib": str(bib_path) if bib_path else None,
+        "mode_daring": online,
+        "ringkasan": {
+            "jumlah_sitasi_unik": len(cited_keys),
+            "jumlah_referensi": len(entries),
+            "tanpa_doi_atau_tautan": sum(1 for a in audited if "Tidak mencantumkan DOI, ID arXiv, atau tautan akses" in a["temuan_lokal"]),
+            "masalah_silang": len(issues),
+        },
+        "masalah_silang": issues,
+        "referensi": audited,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -772,6 +1146,10 @@ def main():
     mapper.add_argument("file", type=Path)
     redund = commands.add_parser("redundansi", help="Deteksi kandidat tumpang tindih antarparagraf, pembuka berulang, dan pola kalimat berulang.")
     redund.add_argument("file", type=Path)
+    refs = commands.add_parser("referensi", help="Audit daftar pustaka/BibTeX: sitasi yatim, keberadaan DOI/tautan, serta verifikasi daring Crossref & akses URL.")
+    refs.add_argument("file", type=Path)
+    refs.add_argument("--bib", type=Path, default=None, help="Berkas BibTeX (.bib) pendamping untuk naskah LaTeX.")
+    refs.add_argument("--online", action="store_true", help="Verifikasi DOI, kecocokan metadata (judul/penulis/tahun), dan keteraksesan URL secara daring.")
     args = parser.parse_args()
     try:
         if args.command == "inspect":
@@ -787,6 +1165,8 @@ def main():
         elif args.command == "redundansi":
             items = check_redundancy(prose_lines(args.file))
             result = {"berkas": str(args.file), "ringkasan": {"temuan": len(items)}, "temuan": items}
+        elif args.command == "referensi":
+            result = audit_references(args.file, bib_path=args.bib, online=args.online)
         else:
             findings = check(args.file)
             counts = Counter(item["pola"] for item in findings)

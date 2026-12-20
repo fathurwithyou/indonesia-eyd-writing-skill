@@ -76,12 +76,14 @@ python3 scripts/editorial/naskah.py peta bab-1.tex
 python3 scripts/editorial/naskah.py redundansi bab-1.tex
 python3 scripts/editorial/naskah.py check bab-1.tex
 python3 scripts/editorial/naskah.py inspect bab-1.tex
+python3 scripts/editorial/naskah.py referensi bab-1.tex --bib pustaka.bib --online
 python3 scripts/editorial/naskah.py compare draf-lama.md draf-baru.md
 ```
 
 - **`peta`** — menampilkan kalimat pertama, jumlah kalimat, dan jumlah kata tiap paragraf untuk uji kerangka balik.
 - **`redundansi`** — mendeteksi kandidat tumpang tindih antarparagraf, transisi pembuka berulang berturut-turut, dan pola awal kalimat kembar.
-- **`check`** — mendeteksi kandidat pola lintas baris (Markdown & LaTeX): koma `, sehingga`/`, karena`/`, yang`/`, namun`, titik dua setelah `yaitu:`, kata depan tergabung (`diatas`/`didalam`), penghubung ganda, `di mana`/`yang mana`, rantai `yang`/`sehingga`, kalimat koma padat, pleonasme, bentuk tidak baku, frasa generik, dan dramatisasi.
+- **`check`** — mendeteksi kandidat pola lintas baris (Markdown & LaTeX) dengan label editorial alami: koma `, sehingga`/`, karena`/`, yang`/`, namun`, titik dua setelah `yaitu:`, kata depan tergabung (`diatas`/`didalam`), penghubung ganda, `di mana`/`yang mana`, rantai `yang`/`sehingga`, kalimat koma padat, pleonasme, bentuk tidak baku, frasa generik, dan dramatisasi.
+- **`referensi`** — mengaudit sitasi dan daftar pustaka/BibTeX anti-halusinasi: menemukan sitasi yatim, entri tak dikutip, referensi tanpa DOI/tautan, serta (dengan `--online`) memverifikasi eksistensi DOI di Crossref, mencocokkan judul–penulis–tahun resmi, dan mengecek keteraksesan URL.
 - **`inspect` & `compare`** — menginventarisasi dan membandingkan judul, angka, sitasi, tautan, serta penanda antara draf lama dan baru.
 
 Semua temuan `check` dan `redundansi` adalah **kandidat**, bukan perbaikan otomatis; selalu tinjau dalam konteks.
@@ -90,7 +92,7 @@ Semua temuan `check` dan `redundansi` adalah **kandidat**, bukan perbaikan otoma
 
 ## Evaluasi & Pemeliharaan
 
-- Kasus uji perilaku ada di [evals/cases.json](evals/cases.json) (48 kasus), panduan penggunaan cepat di [docs/guide.md](docs/guide.md), dan protokol uji A/B di [evals/README.md](evals/README.md).
+- Kasus uji perilaku ada di [evals/cases.json](evals/cases.json) (49 kasus), panduan penggunaan cepat di [docs/guide.md](docs/guide.md), dan protokol uji A/B di [evals/README.md](evals/README.md).
 - Validasi struktur plugin, batas ukuran skill, tautan Markdown, serta detektor `naskah.py`:
 
 ```bash

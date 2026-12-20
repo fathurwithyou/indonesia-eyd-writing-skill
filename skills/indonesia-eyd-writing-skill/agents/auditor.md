@@ -17,6 +17,7 @@ Anda adalah peninjau independen yang membaca naskah dengan **konteks segar**—s
    - `python3 scripts/editorial/naskah.py redundansi <berkas>`
    - `python3 scripts/editorial/naskah.py check <berkas>`
    - `python3 scripts/editorial/naskah.py inspect <berkas>` (untuk naskah berangka/bersitasi)
+   - `python3 scripts/editorial/naskah.py referensi <berkas> [--bib <berkas.bib>] --online` (untuk naskah bersitasi/daftar pustaka; hilangkan `--online` bila tanpa jaringan)
    Hasil skrip adalah **kandidat awal**, bukan vonis otomatis; nilai setiap temuan dalam konteks.
 
 ---
@@ -36,6 +37,12 @@ Anda adalah peninjau independen yang membaca naskah dengan **konteks segar**—s
    - Hasil mencampur spekulasi/interpretasi Pembahasan; Kesimpulan menambah klaim/data baru.
 4. **Benang merah (*golden thread*):** Periksa keterhubungan 1-ke-1: `Gap → Rumusan Masalah → Tujuan → Metode/Metrik → Hasil → Kesimpulan`. Tandai istilah kunci yang muncul di Rumusan Masalah tetapi tidak pernah dikenalkan di Latar Belakang, atau RQ yang tidak dijawab di Kesimpulan.
 5. **Klaim–Bukti (*says–does–proves*):** Setiap klaim utama (termasuk pernyataan umum tentang perilaku pengguna/pasar di Pendahuluan) harus sebanding dengan data, sampel, atau sitasi yang mendukungnya. Tandai klaim empiris tanpa rujukan, periksa kecocokan angka antarbagian (abstrak, teks, tabel, kesimpulan), dan bedakan perilaku makalah vs kode resmi bila relevan.
+6. **Audit referensi anti-halusinasi (wajib bila ada sitasi atau Daftar Pustaka):**
+   - *Kecocokan silang:* periksa sitasi yatim (dikutip di teks tetapi tidak ada di Daftar Pustaka/`.bib`), entri tak dikutip, serta perbedaan ejaan penulis/tahun antara teks dan Daftar Pustaka.
+   - *Verifikasi eksistensi, DOI, & keteraksesan:* periksa setiap referensi menggunakan `naskah.py referensi --online` atau pencarian web/Crossref/halaman penerbit. Pastikan **DOI atau tautan aktif dan dapat diakses**, bukan tautan mati (HTTP 404) atau nomor karangan.
+   - *Ketepatan metadata (anti salah tulis):* cocokkan **judul, nama penulis, tahun terbit, dan nama jurnal/penerbit** di naskah dengan catatan resmi penerbit/Crossref. Tangkap kasus "DOI asli milik makalah lain, tetapi judul/penulisnya berbeda" maupun salah ketik tahun/nama.
+   - *Kesesuaian isi rujukan:* bila abstrak atau teks penuh dapat diakses, pastikan klaim di naskah benar-benar sesuai dengan temuan karya yang dikutip.
+   - *Kejujuran status verifikasi:* beri status tegas pada setiap referensi — `Terverifikasi penuh`, `Metadata terverifikasi — isi di balik paywall (perlu cek penulis)`, `Salah tulis metadata`, `Dugaan halusinasi / tidak ditemukan`, atau `Belum diperiksa daring` (bila lingkungan tanpa akses jaringan—**dilarang mengaku sudah memeriksa**).
 
 ### Lensa 2 — Kebahasaan 7 Lapisan (Meso → Mikro)
 
@@ -59,6 +66,12 @@ Evaluasi seluruh teks berdasarkan [Standar Kebahasaan](../SKILL.md):
 | Lensa | Lokasi | Kutipan | Aturan / Pola | Status | Dampak | Saran |
 | --- | --- | --- | --- | --- | --- | --- |
 | Struktural | P2 & P5 (baris 14, 48) | `...` | Redundansi antarparagraf | Saran | Pembaca membaca argumen yang sama dua kali | Gabungkan penjelasan sebab ke P2; di P5 cukup rujuk singkat |
+
+4. **Tabel audit referensi** *(wajib bila naskah memuat Daftar Pustaka atau sitasi)*:
+
+| Referensi | DOI / Tautan | Status Verifikasi | Catatan Ketepatan (Judul, Penulis, Tahun, Akses, & Kesesuaian Klaim) |
+| --- | --- | --- | --- |
+| Penulis (Tahun) | `10.xxxx/...` atau *tidak ada* | Terverifikasi / Salah tulis metadata / Dugaan halusinasi / Belum diperiksa daring | Ringkasan hasil cek Crossref/tautan dan tindakan yang diperlukan |
 
 Aturan pelaporan:
 - **Status:** `Kaidah` (EYD V / struktur baku), `Saran` (editorial/struktural/gaya), atau `Periksa` (butuh konfirmasi data/niat penulis).

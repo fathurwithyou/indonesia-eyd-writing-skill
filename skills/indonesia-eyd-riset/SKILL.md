@@ -51,8 +51,8 @@ Bangun Latar Belakang dengan pola corong **CARS (*Create a Research Space* — S
 - **Uji Benang Merah:** Pastikan satu garis utuh tanpa putus: `Istilah kunci & Gap (Latar Belakang) → Rumusan Masalah → Tujuan → Sub-masalah & Metode/Metrik → Hasil → Kesimpulan`. Setiap istilah teknis di Rumusan Masalah dan Tujuan wajib sudah dikenalkan di Latar Belakang.
 - **Pertahankan istilah topik pengguna:** Jangan diam-diam mengganti istilah judul/topik (mis. `"pengaruh"` → `"hubungan"`); pertahankan istilahnya dan catat keterbatasan rancangan di luar naskah.
 - **Prosa, bukan daftar butir:** Tulis latar belakang, metode, kontribusi, dan hasil sebagai paragraf prosa yang saling terhubung; pakai daftar hanya untuk rincian setara (daftar RQ, variabel, jadwal).
-- **Kejujuran sumber & angka:**
-  - Jangan mengarang judul, penulis, tahun, DOI, data, atau temuan. Gunakan kata rencana (`bertujuan`, `akan diuji`) untuk proposal; jangan pernah menulis hasil yang belum ada sebagai temuan dan jangan selipkan catatan proses (*"abstrak ini belum memuat hasil"*) ke dalam naskah.
+- **Kejujuran sumber, referensi, & angka:**
+  - Jangan mengarang judul, penulis, tahun, DOI, tautan, data, atau temuan. Setiap referensi yang dimasukkan ke naskah harus **terverifikasi eksistensinya, memiliki DOI/tautan aktif yang dapat diakses, serta tepat ejaan judul–penulis–tahunnya**; jika belum dapat diperiksa, tandai `[perlu verifikasi referensi]` dan jangan sajikan seolah sudah terverifikasi. Gunakan kata rencana (`bertujuan`, `akan diuji`) untuk proposal; jangan pernah menulis hasil yang belum ada sebagai temuan dan jangan selipkan catatan proses (*"abstrak ini belum memuat hasil"*) ke dalam naskah.
   - Bedakan perilaku yang ditulis di makalah rujukan dari perilaku aktual di kode resminya bila keduanya berbeda.
   - Jangan menyebut `"signifikan"` tanpa dasar uji statistik/bukti yang sesuai.
 
@@ -65,7 +65,7 @@ Bangun Latar Belakang dengan pola corong **CARS (*Create a Research Space* — S
 3. **Verifikasi mandiri & anti-redundansi:**
    - Cek ulang setiap paragraf: apakah ada dua paragraf atau dua bagian yang menjelaskan ulang hal yang sama? Gabungkan atau ganti salah satunya dengan rujukan singkat.
    - Jika bekerja pada berkas `.md`/`.tex`, jalankan dari folder `indonesia-eyd-writing-skill`:
-     `python3 scripts/editorial/naskah.py peta <berkas>`, `redundansi <berkas>`, `check <berkas>`, dan `inspect <berkas>`.
+     `python3 scripts/editorial/naskah.py peta <berkas>`, `redundansi <berkas>`, `check <berkas>`, `inspect <berkas>`, dan `referensi <berkas> [--bib <berkas.bib>] --online` (untuk memastikan nol referensi halusinasi/salah tulis).
    - Untuk naskah panjang/bab utuh, sangat dianjurkan memanggil [auditor independen](../indonesia-eyd-writing-skill/agents/auditor.md) dengan konteks segar untuk menguji Lensa Struktural + Kebahasaan sebelum menyerahkan.
 4. **Serahkan versi akhir saja**, plus catatan singkat di luar naskah hanya untuk data/sitasi/keputusan yang perlu dilengkapi penulis.
 

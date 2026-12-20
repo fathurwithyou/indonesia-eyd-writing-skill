@@ -146,4 +146,4 @@ Setiap tugas cukup membaca **tepat 1 skill spesialis** di bawah + file fondasi i
 | `indonesia-eyd-audit` | Menilai tanpa menyunting (*tinjauan saja*) **atau** mengaudit lalu memperbaiki paper/makalah/artikel lewat 2 lensa | Audit & tinjauan mendalam (+ [auditor.md](agents/auditor.md)) |
 | `indonesia-eyd-kaidah` | Menjawab pertanyaan aturan EYD V atau mengecek *"apakah kalimat/naskah ini sudah benar?"* tanpa menyunting | Tanya jawab kaidah (tidak perlu buka `sunting`) |
 
-Untuk naskah panjang berbasis berkas (`.md`/`.tex`), jalankan `python3 scripts/editorial/naskah.py <inspect|peta|check|redundansi|compare> <berkas>` dari folder skill ini.
+Untuk naskah panjang berbasis berkas (`.md`/`.tex`), jalankan `python3 scripts/editorial/naskah.py <inspect|peta|check|redundansi|referensi|compare> <berkas>` dari folder skill ini.

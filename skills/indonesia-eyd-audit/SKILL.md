@@ -1,6 +1,6 @@
 ---
 name: indonesia-eyd-audit
-description: "Mengaudit atau meninjau (review) paper, makalah, skripsi, laporan, atau artikel berbahasa Indonesia lewat dua lensa: (1) Struktural, Argumen, & Anti-Redundansi, dan (2) 7 Lapisan Kebahasaan. Mendukung mode Tinjauan Saja (menilai tanpa menyunting) maupun Audit & Perbaiki (menemukan cacat lalu langsung memperbaiki), menggunakan auditor independen berkonteks segar."
+description: "Mengaudit atau meninjau (review) paper, makalah, skripsi, laporan, atau artikel berbahasa Indonesia lewat dua lensa: (1) Struktural, Argumen, Anti-Redundansi, & Audit Referensi Anti-Halusinasi (DOI, keteraksesan, ketepatan metadata), dan (2) 7 Lapisan Kebahasaan. Mendukung mode Tinjauan Saja maupun Audit & Perbaiki menggunakan auditor independen berkonteks segar."
 ---
 
 # Audit & Review Naskah (Dua Lensa)
@@ -31,14 +31,16 @@ Untuk menghindari *author blindness*, gunakan [auditor independen](../indonesia-
   python3 scripts/editorial/naskah.py redundansi <berkas>
   python3 scripts/editorial/naskah.py check <berkas>
   python3 scripts/editorial/naskah.py inspect <berkas>
+  python3 scripts/editorial/naskah.py referensi <berkas> [--bib <berkas.bib>] --online
   ```
 
 ### Ringkasan Dua Lensa Audit
-1. **Lensa 1 — Struktural, Argumen, & Anti-Redundansi:**
+1. **Lensa 1 — Struktural, Argumen, Anti-Redundansi, & Referensi:**
    - *Kerangka balik:* 1 kalimat ide pokok per paragraf dari teksnya saja.
    - *Deteksi redundansi agresif:* kalimat redundan intraparagraf, redundansi antarparagraf (bedakan rujukan singkat vs pengulangan ide), serta bab yang saling mengulang (Tinjauan Pustaka mengulang Latar Belakang; Pembahasan mengulang mentah Hasil).
    - *Batas bab (khusus riset):* Latar Belakang bocor detail metodologi, Rumusan Masalah berbentuk *how-to*, Hasil bercampur spekulasi Pembahasan.
    - *Benang merah & klaim–bukti:* `Gap → RQ → Tujuan → Metode/Metrik → Hasil → Kesimpulan`, konsistensi istilah kunci, kesetaraan klaim dengan data/sitasi, konsistensi angka antarbagian.
+   - *Audit referensi anti-halusinasi:* cek sitasi yatim/tak dikutip, pastikan setiap referensi punya **DOI/tautan aktif yang dapat diakses**, cocokkan **judul, penulis, tahun, dan penerbit** dengan catatan resmi (Crossref/web) agar bebas halusinasi maupun salah tulis, serta periksa kesesuaian klaim dengan abstrak/isi bila terbuka. Nyatakan jujur status tiap referensi (jangan pernah mengaku sudah memeriksa daring bila tidak mengaksesnya).
 2. **Lensa 2 — Kebahasaan 7 Lapisan:**
    - Anti-AI-slop & dramatisasi; arsitektur kalimat (jeda S–P, nominalisasi, kalimat kembar, rantai `yang`/`sehingga`, pembuka partisipial); kohesi Lama→Baru & rujukan ambigu; diksi/kalke/pleonasme/kebakuan; tanda baca berbasis klausa (`, sehingga`, `, karena`, `, yang` pembatas, `, namun`, titik dua setelah `yaitu:`); ketepatan modalitas & cakupan.
 
@@ -52,8 +54,8 @@ Untuk menghindari *author blindness*, gunakan [auditor independen](../indonesia-
 
 ### Jika Mode Audit & Perbaiki
 1. **Pilah setiap temuan** dengan ukuran tegas—*bisakah dibetulkan hanya memakai bahan yang sudah ada di naskah?*
-   - **Perbaiki langsung:** susunan, paragraf/kalimat redundan, batas bab yang bocor (pindahkan ke tempatnya), kalimat & ejaan, serta klaim di abstrak/judul/simpulan yang bertentangan dengan data di naskah itu sendiri (selaraskan dengan data naskah, lalu catat di ringkasan). Naskah akhir tidak boleh lagi bertentangan dengan dirinya sendiri.
-   - **Catat sebagai keputusan penulis:** data atau sitasi yang kurang, bagian wajib yang kosong, atau posisi penulis yang belum didukung temuan (batasi klaim ke yang didukung temuan tanpa mengarang isi; tandai `[...]` bila perlu dan jelaskan lokasinya di catatan).
+   - **Perbaiki langsung:** susunan, paragraf/kalimat redundan, batas bab yang bocor (pindahkan ke tempatnya), kalimat & ejaan, klaim di abstrak/judul/simpulan yang bertentangan dengan data di naskah itu sendiri, serta **salah ketik metadata referensi (tahun/ejaan judul/penulis) atau kelengkapan DOI yang terkonfirmasi 100% dari sumber resmi/Crossref** (sebut eksplisit di ringkasan perubahan).
+   - **Catat sebagai keputusan penulis:** data atau sitasi yang kurang, **referensi yang tidak ditemukan / diduga halusinasi / tautannya mati** (jangan pernah mengarang referensi pengganti—tandai sebagai temuan merah wajib diganti penulis), serta posisi penulis yang belum didukung temuan.
 2. **Perbaiki berurutan:** susunan & redundansi dulu → argumen & konsistensi klaim → kalimat & diksi → ejaan & tanda baca. Pertahankan suara penulis, istilah kunci, sitasi, angka, dan format sumber (Markdown/LaTeX). Jika berupa berkas yang bisa disunting, sunting langsung berkasnya.
 3. **Verifikasi akhir:** jalankan `naskah.py compare <lama> <baru>` (untuk berkas) guna memastikan angka dan sitasi tidak hilang/berubah tanpa sengaja, lalu baca ulang sekali sebagai pembaca sasaran.
 4. **Serahkan:**
