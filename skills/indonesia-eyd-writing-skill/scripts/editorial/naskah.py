@@ -43,7 +43,7 @@ MISSING_SPACE_AFTER_DOT = re.compile(r"(?:\}|[a-z]{3})\.(?=[A-Z][a-z])")
 
 LINE_CHECKS = [
     (
-        "tanda-baca/koma-anak-kalimat",
+        "Tanda Baca — Koma sebelum anak kalimat",
         "kaidah",
         re.compile(
             r",\s+(?:karena|jika|kalau|apabila|bila|agar|supaya|walaupun|meskipun|sekalipun|ketika|saat|setelah|sebelum|bahwa)\b",
@@ -52,25 +52,25 @@ LINE_CHECKS = [
         "Koma sebelum anak kalimat yang mengiringi induk. EYD tidak memakai koma; hapus koma atau pecah kalimat.",
     ),
     (
-        "tanda-baca/koma-sehingga",
+        "Tanda Baca — Koma sebelum 'sehingga'",
         "kaidah",
         re.compile(r",\s+sehingga\b", re.IGNORECASE),
         "Koma sebelum 'sehingga' tidak dipakai jika induk kalimat mendahului anak kalimat. Hapus koma atau pecah kalimat.",
     ),
     (
-        "tanda-baca/koma-yang",
+        "Tanda Baca — Koma sebelum 'yang'",
         "periksa",
         re.compile(r",\s+yang\b", re.IGNORECASE),
         "Koma sebelum 'yang' hanya untuk keterangan tambahan. Jika klausanya membatasi rujukan, hapus koma.",
     ),
     (
-        "tanda-baca/koma-namun",
+        "Tanda Baca — Koma sebelum 'namun'",
         "saran",
         re.compile(r",\s+namun\b", re.IGNORECASE),
         "'namun' adalah penghubung antarkalimat. Ganti dengan 'tetapi' atau pecah kalimat.",
     ),
     (
-        "tanda-baca/koma-sementara",
+        "Tanda Baca — Koma sebelum 'sementara'",
         "periksa",
         re.compile(r",\s+sementara\b", re.IGNORECASE),
         "Periksa makna 'sementara': jika 'sedangkan', koma boleh; jika 'ketika', hapus koma.",
@@ -79,7 +79,7 @@ LINE_CHECKS = [
 
 PAIR_CHECKS = [
     (
-        "konjungsi/pasangan",
+        "Konjungsi — Penghubung ganda",
         "kaidah",
         re.compile(
             r"\b(?:walaupun|meskipun|sekalipun|biarpun)\b[^.!?]{0,200}\b(?:tetapi|tapi|namun)\b",
@@ -88,7 +88,7 @@ PAIR_CHECKS = [
         "Pasangan walaupun/meskipun + tetapi/namun. Pilih satu konjungsi.",
     ),
     (
-        "konjungsi/pasangan",
+        "Konjungsi — Penghubung ganda",
         "saran",
         re.compile(
             r"\b(?:jika|kalau|apabila|bila|manakala)\b[^.!?]{0,200}\bmaka\b",
@@ -97,19 +97,19 @@ PAIR_CHECKS = [
         "Hapus 'maka' pada pola jika ... maka; dalam tulis formal 'maka' umumnya mubazir.",
     ),
     (
-        "konjungsi/pasangan",
+        "Konjungsi — Penghubung ganda",
         "saran",
         re.compile(r"\b(?:karena|sebab)\b[^.!?]{0,200}\bmaka\b", re.IGNORECASE),
         "Hapus 'maka' pada pola karena ... maka.",
     ),
     (
-        "konjungsi/pasangan",
+        "Konjungsi — Penghubung ganda",
         "kaidah",
         re.compile(r"\bsehingga\b[^.!?]{0,200}\bmaka\b", re.IGNORECASE),
         "Hapus 'maka' pada pola sehingga ... maka.",
     ),
     (
-        "konjungsi/pasangan",
+        "Konjungsi — Penghubung ganda",
         "saran",
         re.compile(r"\b(?:agar|supaya)\b[^.!?]{0,200}\b(?:agar|supaya)\b", re.IGNORECASE),
         "Pilih 'agar' atau 'supaya'.",
@@ -149,7 +149,17 @@ PREPOSITION_CHECKS = [
 ]
 
 NONSTANDARD = re.compile(
-    r"\b(?:akte|aktifitas|analisa|beaya|diagnosa|effektif|efektip|effisien|Pebruari|photo|hipotesa|ijin|jadual|Jum'at|kwalitas|kwantitas|questioner|kwitansi|methode|metoda|Nopember|obyek|prosen|prosentase|produktifitas|Rabo|Rebo|resiko|sistim|tehnik|technik|jaman|merubah|merobah|dirubah|dirobah|perobahan)\b",
+    r"\b(?:akte|aktifitas|analisa|atlit|beaya|diagnosa|effektif|efektip|effisien|Pebruari|photo|hipotesa|ijin|jadual|Jum'at|karir|kwalitas|kwantitas|questioner|kwitansi|methode|metoda|Nopember|obyek|praktek|prosen|prosentase|produktifitas|Rabo|Rebo|resiko|sekedar|silahkan|sistim|standarisasi|subyek|tehnik|technik|terimakasih|jaman|merubah|merobah|dirubah|dirobah|perobahan)\b",
+    re.IGNORECASE,
+)
+
+ATTACHED_PREPOSITION = re.compile(
+    r"\b(?:diatas|dibawah|didalam|diluar|disini|disana|disitu|dimanapun|apapun|siapapun)\b",
+    re.IGNORECASE,
+)
+
+COLON_AFTER_CONNECTOR = re.compile(
+    r"\b(?:yaitu|yakni|adalah|merupakan)\s*:",
     re.IGNORECASE,
 )
 
@@ -174,12 +184,32 @@ DRAMATIC_PHRASES = [
     "untuk menjawab celah",
     "celah inilah",
     "memainkan peran penting",
+    "berperan penting",
     "memberikan dampak signifikan",
+    "sangat krusial",
     "secara dramatis",
     "mengubah segalanya",
     "lompatan besar",
 ]
 DRAMATIC = re.compile("|".join(re.escape(phrase) for phrase in DRAMATIC_PHRASES), re.IGNORECASE)
+
+TRANSITION_OPENER = re.compile(
+    r"^(Selain itu|Oleh karena itu|Oleh sebab itu|Dengan demikian|Di sisi lain|Selanjutnya|Lebih lanjut|Di samping itu|Namun|Akan tetapi|Sebaliknya|Akibatnya),",
+    re.IGNORECASE,
+)
+
+STOPWORDS_ID = {
+    "yang", "dan", "dari", "pada", "untuk", "dengan", "dalam", "atau", "akan", "oleh",
+    "juga", "tidak", "bukan", "dapat", "bisa", "telah", "sudah", "lebih", "sangat", "karena",
+    "sehingga", "bahwa", "sebagai", "seperti", "antara", "ketika", "saat", "setelah", "sebelum",
+    "adalah", "merupakan", "menjadi", "memiliki", "dilakukan", "digunakan", "tersebut", "yaitu",
+    "yakni", "namun", "tetapi", "sedangkan", "melainkan", "walaupun", "meskipun", "jika", "kalau",
+    "apabila", "agar", "supaya", "maka", "hanya", "masih", "belum", "harus", "perlu", "tentang",
+    "terhadap", "kepada", "melalui", "berdasarkan", "secara", "selain", "lain", "semua", "setiap",
+    "beberapa", "banyak", "satu", "dua", "tiga", "pertama", "kedua", "ketiga", "hasil", "penelitian",
+}
+
+SUMMARY_SECTIONS = {"abstrak", "abstract", "ringkasan", "kesimpulan", "simpulan", "conclusion"}
 
 
 def latex_without_comment(line):
@@ -390,21 +420,37 @@ def check_lines(lines):
                 add(pola, status, match.start(), match.end(), saran)
         for regex, saran in PLEONASM_CHECKS:
             for match in regex.finditer(line):
-                add("kata/pleonasme", "saran", match.start(), match.end(), saran)
+                add("Diksi — Pleonasme", "saran", match.start(), match.end(), saran)
         for regex, saran in PREPOSITION_CHECKS:
             for match in regex.finditer(line):
-                add("kata/preposisi-berlebih", "saran", match.start(), match.end(), saran)
+                add("Diksi — Preposisi berlebih", "saran", match.start(), match.end(), saran)
         for match in NONSTANDARD.finditer(line):
             add(
-                "kata/bentuk-tidak-baku",
+                "Ejaan — Bentuk tidak baku",
                 "kaidah",
                 match.start(),
                 match.end(),
                 "Bentuk tidak baku; gunakan bentuk baku.",
             )
+        for match in ATTACHED_PREPOSITION.finditer(line):
+            add(
+                "Ejaan — Kata depan atau partikel tergabung",
+                "kaidah",
+                match.start(),
+                match.end(),
+                "Kata depan tempat atau partikel 'pun' harus ditulis terpisah (mis. 'di atas', 'di dalam', 'apa pun').",
+            )
+        for match in COLON_AFTER_CONNECTOR.finditer(line):
+            add(
+                "Tanda Baca — Titik dua setelah perangkai",
+                "kaidah",
+                match.start(),
+                match.end(),
+                "Jangan memakai titik dua setelah 'yaitu', 'yakni', 'adalah', atau 'merupakan'; cukup koma atau tanpa tanda baca.",
+            )
         for match in GENERIC.finditer(line):
             add(
-                "ragam/frasa-generik",
+                "Ragam — Frasa generik",
                 "saran",
                 match.start(),
                 match.end(),
@@ -412,7 +458,7 @@ def check_lines(lines):
             )
         for match in DRAMATIC.finditer(line):
             add(
-                "ragam/dramatisasi",
+                "Ragam — Frasa dramatis atau retoris",
                 "saran",
                 match.start(),
                 match.end(),
@@ -420,7 +466,7 @@ def check_lines(lines):
             )
         for match in MISSING_SPACE_AFTER_DOT.finditer(line):
             add(
-                "tanda-baca/tanpa-spasi",
+                "Tanda Baca — Tanpa spasi setelah titik",
                 "kaidah",
                 match.start(),
                 match.end(),
@@ -445,7 +491,7 @@ def check_lines(lines):
                             "'yang', 'dan', atau susun ulang."
                         )
                     add(
-                        "konjungsi/di-mana",
+                        "Konjungsi — 'di mana'/'yang mana' dalam kalimat berita",
                         "saran",
                         base + match.start(),
                         base + match.end(),
@@ -455,7 +501,7 @@ def check_lines(lines):
             awal = SEHINGGA_AWAL.match(sentence)
             if awal:
                 add(
-                    "konjungsi/sehingga-awal",
+                    "Konjungsi — 'Sehingga' di awal kalimat",
                     "saran",
                     base + awal.start(),
                     base + awal.end(),
@@ -466,7 +512,7 @@ def check_lines(lines):
             if len(yang_matches) >= 3:
                 match = yang_matches[2]
                 add(
-                    "kalimat/yang-beruntun",
+                    "Kalimat — Rantai 'yang' beruntun",
                     "saran",
                     base + match.start(),
                     base + match.end(),
@@ -477,14 +523,163 @@ def check_lines(lines):
             if len(sehingga_matches) >= 2:
                 match = sehingga_matches[1]
                 add(
-                    "konjungsi/sehingga-beruntun",
+                    "Konjungsi — 'sehingga' beruntun",
                     "saran",
                     base + match.start(),
                     base + match.end(),
                     "Dua 'sehingga' atau lebih dalam satu kalimat. Pecah dan periksa hubungan sebab-akibatnya.",
                 )
 
+            comma_matches = list(re.finditer(r",", sentence))
+            if len(comma_matches) >= 5:
+                match = comma_matches[4]
+                add(
+                    "Kalimat — Terlalu banyak koma",
+                    "periksa",
+                    base + match.start(),
+                    base + match.end(),
+                    f"Satu kalimat memuat {len(comma_matches)} koma; periksa apakah kalimat terlalu bertumpuk dan perlu dipecah.",
+                )
+
     findings.sort(key=lambda item: (item["baris"], item["pola"], item["cuplikan"]))
+    return findings
+
+
+def content_tokens(text):
+    cleaned = mask_non_prose(URL.sub("", text))
+    cleaned = re.sub(r"\\[a-zA-Z]+\*?(?:\[[^\]]*\])?(?:\{[^{}]*\})?", " ", cleaned)
+    words = re.findall(r"[a-zA-ZÀ-ÿ]{4,}", cleaned.lower())
+    return {w for w in words if w not in STOPWORDS_ID}
+
+
+def check_redundancy(lines):
+    """Detect candidate paragraph overlap, repeated transition openers, and repeated sentence patterns."""
+    paragraphs = []
+    section = ""
+    current = []
+    math_env = ""
+
+    def flush():
+        if current:
+            text = " ".join(part.strip() for _, part in current)
+            paragraphs.append(
+                {
+                    "paragraf": len(paragraphs) + 1,
+                    "baris": current[0][0],
+                    "bagian": section,
+                    "teks": text,
+                    "kalimat": split_sentences(text),
+                    "kata": len(text.split()),
+                    "token": content_tokens(text),
+                }
+            )
+            current.clear()
+
+    for number, line in lines:
+        stripped = line.strip()
+        if math_env:
+            if "\\end{" + math_env + "}" in stripped:
+                math_env = ""
+            continue
+        if not stripped:
+            flush()
+        elif match := MATH_ENV.search(stripped):
+            flush()
+            if "\\end{" + match[1] + "}" not in stripped[match.end():]:
+                math_env = match[1]
+        elif CHECK_HEADING.match(line):
+            flush()
+            section = stripped.lstrip("#").strip()
+        elif heading := LATEX_HEADING.search(stripped):
+            flush()
+            section = heading[1].strip()
+        elif LATEX_BLOCK_CMD.match(stripped):
+            flush()
+        else:
+            current.append((number, line))
+    flush()
+
+    findings = []
+
+    # 1. Consecutive paragraphs starting with the exact same transition marker
+    prev_opener = None
+    prev_para = None
+    for para in paragraphs:
+        match = TRANSITION_OPENER.match(para["teks"])
+        opener = match.group(1).lower() if match else None
+        if opener and opener == prev_opener and prev_para is not None:
+            findings.append(
+                {
+                    "pola": "Paragraf — Transisi pembuka berulang",
+                    "status": "saran",
+                    "paragraf": [prev_para["paragraf"], para["paragraf"]],
+                    "baris": [prev_para["baris"], para["baris"]],
+                    "cuplikan": f"P{prev_para['paragraf']} & P{para['paragraf']} sama-sama dibuka '{match.group(1)},'",
+                    "saran": "Dua paragraf berturut-turut dibuka transisi yang sama; pastikan hubungannya memang setara atau variasikan/hapus.",
+                }
+            )
+        prev_opener = opener
+        prev_para = para
+
+    # 2. Repeated sentence openers (3+ consecutive sentences sharing first 2 words)
+    for para in paragraphs:
+        sents = para["kalimat"]
+        if len(sents) < 3:
+            continue
+        streak = 1
+        prev_prefix = None
+        for idx, sent in enumerate(sents):
+            words = re.findall(r"[a-zA-ZÀ-ÿ]+", sent.lower())
+            prefix = tuple(words[:2]) if len(words) >= 2 else None
+            if prefix and prefix == prev_prefix:
+                streak += 1
+                if streak == 3:
+                    findings.append(
+                        {
+                            "pola": "Kalimat — Pola pembuka berulang",
+                            "status": "saran",
+                            "paragraf": [para["paragraf"]],
+                            "baris": [para["baris"]],
+                            "cuplikan": f"P{para['paragraf']}: 3+ kalimat berurutan dimulai '{' '.join(prefix)}...'",
+                            "saran": "Pola awal kalimat berulang berturut-turut terasa mekanis; gabungkan atau variasikan strukturnya.",
+                        }
+                    )
+            else:
+                streak = 1
+                prev_prefix = prefix
+
+    # 3. High content-word overlap between paragraphs (candidate redundancy)
+    for i in range(len(paragraphs)):
+        p1 = paragraphs[i]
+        if p1["kata"] < 15 or len(p1["token"]) < 6:
+            continue
+        if p1["bagian"].lower() in SUMMARY_SECTIONS:
+            continue
+        for j in range(i + 1, len(paragraphs)):
+            p2 = paragraphs[j]
+            if p2["kata"] < 15 or len(p2["token"]) < 6:
+                continue
+            if p2["bagian"].lower() in SUMMARY_SECTIONS:
+                continue
+            shared = p1["token"] & p2["token"]
+            if len(shared) < 5:
+                continue
+            union = p1["token"] | p2["token"]
+            jaccard = len(shared) / len(union)
+            overlap = len(shared) / min(len(p1["token"]), len(p2["token"]))
+            if jaccard >= 0.30 or (overlap >= 0.45 and len(shared) >= 6):
+                findings.append(
+                    {
+                        "pola": "Paragraf — Indikasi tumpang tindih",
+                        "status": "periksa",
+                        "paragraf": [p1["paragraf"], p2["paragraf"]],
+                        "baris": [p1["baris"], p2["baris"]],
+                        "kemiripan": {"jaccard": round(jaccard, 2), "irisan": round(overlap, 2)},
+                        "kata_bersama": sorted(shared)[:10],
+                        "saran": "Dua paragraf berbagi banyak kata kunci; periksa apakah isinya menjelaskan ulang gagasan yang sama (bukan sekadar merujuk singkat).",
+                    }
+                )
+
     return findings
 
 
@@ -575,6 +770,8 @@ def main():
     checker.add_argument("file", type=Path)
     mapper = commands.add_parser("peta", help="Tampilkan kalimat pertama tiap paragraf untuk mengecek ide pokok dan tumpang tindih.")
     mapper.add_argument("file", type=Path)
+    redund = commands.add_parser("redundansi", help="Deteksi kandidat tumpang tindih antarparagraf, pembuka berulang, dan pola kalimat berulang.")
+    redund.add_argument("file", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "inspect":
@@ -587,6 +784,9 @@ def main():
             }
         elif args.command == "peta":
             result = {"berkas": str(args.file), "paragraf": paragraph_map(prose_lines(args.file))}
+        elif args.command == "redundansi":
+            items = check_redundancy(prose_lines(args.file))
+            result = {"berkas": str(args.file), "ringkasan": {"temuan": len(items)}, "temuan": items}
         else:
             findings = check(args.file)
             counts = Counter(item["pola"] for item in findings)

@@ -5,14 +5,14 @@
     "email": ""
   },
   "metadata": {
-    "description": "Plugin untuk menulis dan menyunting teks bahasa Indonesia sesuai konteks, dengan EYD V sebagai dasar ejaan."
+    "description": "Plugin multi-skill untuk menulis, menyunting, dan mengaudit teks bahasa Indonesia secara lugas, bebas gaya AI, bebas redundansi, dan sesuai EYD V."
   },
   "plugins": [
     {
       "name": "indonesia-eyd-writing-skill",
       "source": "./",
-      "description": "Menulis dan menyunting teks bahasa Indonesia sesuai konteks, dengan EYD V sebagai dasar ejaan.",
-      "version": "3.8.0",
+      "description": "Plugin multi-skill bahasa Indonesia: satu fondasi 7 lapisan kebahasaan (anti-AI, anti-redundansi, EYD V) dan enam skill spesialis untuk menulis harian, riset/paper, kreatif, sunting, audit independen, dan kaidah.",
+      "version": "4.0.0",
       "author": {
         "name": "Fathur"
       },
@@ -24,8 +24,10 @@
         "eyd",
         "penulisan",
         "akademik",
+        "riset",
         "kreatif",
-        "penyuntingan"
+        "penyuntingan",
+        "audit"
       ],
       "category": "writing"
     }

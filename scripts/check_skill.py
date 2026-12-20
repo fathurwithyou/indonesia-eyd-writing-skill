@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate routing, metadata, packaging, and the pattern checker; does not grade writing quality."""
+"""Validate plugin architecture, metadata, links, size budgets, and naskah.py checkers."""
 import json
 import re
 import sys
@@ -8,10 +8,20 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-CORE = ROOT / "skills" / "indonesia-eyd-writing-skill"
+SKILLS_DIR = ROOT / "skills"
+CORE = SKILLS_DIR / "indonesia-eyd-writing-skill"
 
 sys.path.insert(0, str(CORE / "scripts"))
-from editorial.naskah import check_lines, paragraph_map
+from editorial.naskah import check_lines, check_redundancy, paragraph_map
+
+SPECIALIZED_SKILLS = (
+    "indonesia-eyd-tulis",
+    "indonesia-eyd-riset",
+    "indonesia-eyd-kreatif",
+    "indonesia-eyd-sunting",
+    "indonesia-eyd-audit",
+    "indonesia-eyd-kaidah",
+)
 
 
 def require(condition, message):
@@ -19,80 +29,69 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def check_package(base):
-    text = (base / "SKILL.md").read_text()
+def parse_frontmatter(path):
+    text = path.read_text(encoding="utf-8")
     parts = text.split("---", 2)
-    require(len(parts) == 3 and not parts[0].strip(), f"Missing frontmatter: {base}")
+    require(len(parts) == 3 and not parts[0].strip(), f"Missing frontmatter: {path}")
     data = yaml.safe_load(parts[1])
-    require(isinstance(data, dict) and set(data) == {"name", "description"}, "Expected name and description")
-    require(data["name"] == "indonesia-eyd-writing-skill", "Unexpected skill name")
-    require(isinstance(data["description"], str) and 0 < len(data["description"]) <= 1024, "Invalid description")
-    require(len(text.splitlines()) < 500, "Main skill is too large")
-    links = re.findall(r"\]\((references/[^)#]+)(?:#[^)]*)?\)", text)
-    require(len(links) >= 8, "Expected profile and editorial routing links")
-    for link in links:
-        require((base / link).is_file(), f"Missing routing target: {link}")
-    require("references/pola/README.md" in links, "Missing pattern guidance link")
-    require("references/playbooks/README.md" in links or any(link.startswith("references/playbooks/") for link in links), "Missing playbook link")
-    require("references/principles/README.md" in links or any(link.startswith("references/principles/") for link in links), "Missing principle link")
-    require("references/research/profile.md" in links, "Missing research profile link")
-    require("references/README.md" in links, "Missing reference map link")
+    require(isinstance(data, dict) and set(data) == {"name", "description"}, f"Expected name & description: {path}")
+    require(isinstance(data["description"], str) and 40 <= len(data["description"]) <= 1024, f"Invalid description: {path}")
+    return data, text
 
-    require(len(list((base / "references/profiles").glob("*.md"))) == 4, "Expected four non-research profiles")
-    for folder in ("eyd", "seri-penyuluhan", "editorial", "pola", "playbooks", "principles", "research"):
-        require(any((base / "references" / folder).glob("*.md")), f"Missing references: {folder}")
-    require((base / "references/eyd/eyd-edisi-v-2022.md").is_file(), "Missing primary EYD source")
-    require((base / "references/README.md").is_file(), "Missing reference map")
-    require((base / "references/pola/README.md").is_file(), "Missing pattern index")
-    require((base / "references/playbooks/README.md").is_file(), "Missing playbook index")
-    require((base / "references/principles/README.md").is_file(), "Missing principle index")
-    require((base / "references/research/profile.md").is_file(), "Missing research profile")
-    require((base / "references/research/argument.md").is_file(), "Missing research argument guide")
-    require(not (base / "references/highlights").exists(), "Exam highlights should be removed")
-    require(not (base / "references/profiles/research.md").exists(), "Research profile should live in references/research/")
-    require(not (base / "references/editorial/research-argument.md").exists(), "Research argument should live in references/research/")
-    require((base / "scripts/editorial/naskah.py").is_file(), "Missing editorial tool")
 
-    interface = yaml.safe_load((base / "agents/openai.yaml").read_text())["interface"]
+def check_core():
+    skill_md = CORE / "SKILL.md"
+    data, text = parse_frontmatter(skill_md)
+    require(data["name"] == "indonesia-eyd-writing-skill", "Unexpected core skill name")
+    line_count = len(text.splitlines())
+    require(line_count <= 260, f"Core SKILL.md should stay compact (<=260 lines), got {line_count}")
+
+    eyd_dir = CORE / "references/eyd"
+    eyd_files = (
+        "README.md",
+        "bab-1-penggunaan-huruf.md",
+        "bab-2-penulisan-kata.md",
+        "bab-3-tanda-baca.md",
+        "bab-4-unsur-serapan.md",
+    )
+    for name in eyd_files:
+        require((eyd_dir / name).is_file(), f"Missing modular EYD V file: references/eyd/{name}")
+    require(not (CORE / "references/eyd-v.md").exists(), "Monolithic eyd-v.md should be replaced by modular references/eyd/")
+    require((CORE / "agents/auditor.md").is_file(), "Missing independent auditor agent")
+    require((CORE / "scripts/editorial/naskah.py").is_file(), "Missing editorial tool naskah.py")
+
+    # Ensure bulky non-runtime corpus stays out of runtime skill references
+    require(not (CORE / "references/seri-penyuluhan").exists(), "Seri penyuluhan must live in docs/sumber/, not runtime references/")
+    require((ROOT / "docs/sumber").is_dir() and any((ROOT / "docs/sumber").glob("*.md")), "Expected archived Badan Bahasa books in docs/sumber/")
+
+    interface = yaml.safe_load((CORE / "agents/openai.yaml").read_text(encoding="utf-8"))["interface"]
     require(25 <= len(interface["short_description"]) <= 64, "Invalid UI blurb length")
-    require("$" + data["name"] in interface["default_prompt"], "Default prompt must mention skill")
+    require("$" + data["name"] in interface["default_prompt"], "Default prompt must mention core skill")
 
 
-USE_CASE_SKILLS = (
-    "indonesia-eyd-menulis",
-    "indonesia-eyd-menyunting",
-    "indonesia-eyd-riset",
-    "indonesia-eyd-audit-perbaiki",
-    "indonesia-eyd-review",
-    "indonesia-eyd-jelaskan-kaidah",
-)
+def check_specialized_skills():
+    found = {p.name for p in SKILLS_DIR.iterdir() if p.is_dir()} - {"indonesia-eyd-writing-skill"}
+    require(found == set(SPECIALIZED_SKILLS), f"Unexpected specialized skills: {sorted(found ^ set(SPECIALIZED_SKILLS))}")
 
-
-def check_use_case_skills():
-    skills = ROOT / "skills"
-    found = {p.name for p in skills.iterdir() if p.is_dir()} - {"indonesia-eyd-writing-skill"}
-    require(found == set(USE_CASE_SKILLS), f"Unexpected use-case skills: {sorted(found ^ set(USE_CASE_SKILLS))}")
-    for name in USE_CASE_SKILLS:
-        base = skills / name
-        text = (base / "SKILL.md").read_text()
-        parts = text.split("---", 2)
-        require(len(parts) == 3 and not parts[0].strip(), f"Missing frontmatter: {name}")
-        data = yaml.safe_load(parts[1])
-        require(isinstance(data, dict) and set(data) == {"name", "description"}, f"Expected name and description: {name}")
+    for name in SPECIALIZED_SKILLS:
+        base = SKILLS_DIR / name
+        skill_md = base / "SKILL.md"
+        data, text = parse_frontmatter(skill_md)
         require(data["name"] == name, f"Skill name must match folder: {name}")
-        require(isinstance(data["description"], str) and 40 <= len(data["description"]) <= 1024, f"Invalid description: {name}")
-        require(len(text.split()) < 450, f"Use-case skill is too large: {name}")
-        links = re.findall(r"\]\((\.\./indonesia-eyd-writing-skill/[^)#]*)(?:#[^)]*)?\)", text)
-        require(links, f"No link to the core skill: {name}")
+        lines = len(text.splitlines())
+        require(lines <= 160, f"Specialized skill {name} is too large ({lines} lines; keep <=160)")
+
+        links = re.findall(r"\]\((\.\./indonesia-eyd-writing-skill/[^)#]+)(?:#[^)]*)?\)", text)
+        require(links, f"Specialized skill {name} must link to core foundation")
         for link in links:
-            require((base / link).resolve().is_file(), f"Broken link in {name}: {link}")
+            require((base / link).resolve().is_file(), f"Broken core link in {name}: {link}")
 
 
 def check_markdown_links():
     for path in ROOT.rglob("*.md"):
-        if ".git" in path.parts:
+        if ".git" in path.parts or path.is_relative_to(ROOT / "docs/releases") or path.is_relative_to(ROOT / "docs/sumber"):
             continue
-        for link in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", path.read_text()):
+        for link in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", path.read_text(encoding="utf-8")):
             if link.startswith(("http://", "https://", "mailto:")):
                 continue
             require((path.parent / link).resolve().exists(), f"Broken link in {path.relative_to(ROOT)}: {link}")
@@ -106,34 +105,46 @@ def check_patterns():
         (4, "Generasi muda adalah merupakan penerus bangsa."),
         (5, "Ia berkunjung ke Yogyakarta di mana ia kuliah."),
         (6, "Sistem yang dikembangkan tim yang berfokus pada retrieval yang efisien menyimpan indeks."),
+        (7, "Ada dua masalah didalam praktek, yaitu: data terlambat."),
+        (8, "Sistem pertama, yang lama, lambat, berat, mahal, dan rumit, tetap dipakai."),
     ]
     found = {item["pola"] for item in check_lines(sample)}
     expected = {
-        "tanda-baca/koma-sehingga",
-        "tanda-baca/koma-yang",
-        "konjungsi/pasangan",
-        "kata/pleonasme",
-        "konjungsi/di-mana",
-        "kalimat/yang-beruntun",
+        "Tanda Baca — Koma sebelum 'sehingga'",
+        "Tanda Baca — Koma sebelum 'yang'",
+        "Konjungsi — Penghubung ganda",
+        "Diksi — Pleonasme",
+        "Konjungsi — 'di mana'/'yang mana' dalam kalimat berita",
+        "Kalimat — Rantai 'yang' beruntun",
+        "Ejaan — Kata depan atau partikel tergabung",
+        "Ejaan — Bentuk tidak baku",
+        "Tanda Baca — Titik dua setelah perangkai",
+        "Kalimat — Terlalu banyak koma",
     }
     missing = expected - found
     require(not missing, f"Pattern checker missed: {sorted(missing)}")
+
     clean = [
         (
             1,
             "Siswa yang lulus diterima. Dia pergi, tetapi saya tinggal. "
-            "Mereka terlambat sehingga tidak ikut. Di mana lokasi kantor?",
+            "Mereka terlambat sehingga tidak ikut. Di mana lokasi kantor? "
+            "Dalam praktik di dalam kelas, ada dua hal, yaitu teori dan latihan.",
         )
     ]
-    require(not check_lines(clean), "Pattern checker produced a false positive on clean text")
+    clean_hits = check_lines(clean)
+    require(not clean_hits, f"False positive on clean text: {clean_hits}")
+
     peta = paragraph_map([(1, "# Bab"), (2, "Biaya naik 20%. Tim cemas."), (3, ""), (4, "Karena itu, rapat dipangkas.")])
     require(
         [(p["paragraf"], p["bagian"], p["kalimat_pertama"], p["kalimat"]) for p in peta]
         == [(1, "Bab", "Biaya naik 20%.", 2), (2, "Bab", "Karena itu, rapat dipangkas.", 1)],
         "Paragraph map is wrong",
     )
+
     tricky = paragraph_map([(1, 'Uji pada dr. Ani dan Prof. Budi selesai. Budi berkata, "Saya datang." Nilai naik 3.5 poin.')])
-    require(tricky[0]["kalimat"] == 3 and tricky[0]["kalimat_pertama"].endswith("selesai."), "Sentence splitter broke on abbreviations or quotes")
+    require(tricky[0]["kalimat"] == 3 and tricky[0]["kalimat_pertama"].endswith("selesai."), "Sentence splitter broke")
+
     multiline = check_lines([
         (1, "Sistem menyimpan indeks,"),
         (2, "yang baru dibuat."),
@@ -147,10 +158,15 @@ def check_patterns():
     ])
     multiline_pola = {item["pola"] for item in multiline}
     require(
-        {"tanda-baca/koma-yang", "tanda-baca/tanpa-spasi", "ragam/dramatisasi"} <= multiline_pola,
+        {
+            "Tanda Baca — Koma sebelum 'yang'",
+            "Tanda Baca — Tanpa spasi setelah titik",
+            "Ragam — Frasa dramatis atau retoris",
+        } <= multiline_pola,
         f"Multiline/dramatic checker missed patterns: {sorted(multiline_pola)}",
     )
-    require("konjungsi/sehingga-awal" not in multiline_pola, "False positive sehingga-awal on wrapped line")
+    require("Konjungsi — 'Sehingga' di awal kalimat" not in multiline_pola, "False positive sehingga-awal on wrapped line")
+
     tex_peta = paragraph_map([
         (1, r"\section{Latar Belakang}"),
         (2, "Kalimat pertama"),
@@ -161,27 +177,46 @@ def check_patterns():
         "LaTeX paragraph map is wrong",
     )
 
+    redund_sample = [
+        (1, "# Pendahuluan"),
+        (2, "Selain itu, sistem rekomendasi buku mengalami kendala besar ketika buku terbitan baru belum memiliki ulasan pengguna dan riwayat penilaian pembaca."),
+        (3, ""),
+        (4, "Selain itu, sistem rekomendasi buku masih menghadapi kendala ketika buku terbitan baru belum memiliki ulasan pengguna maupun riwayat penilaian pembaca."),
+        (5, ""),
+        (6, "Metode ini cepat. Metode ini murah. Metode ini ringan."),
+    ]
+    redund_pola = {item["pola"] for item in check_redundancy(redund_sample)}
+    require(
+        {
+            "Paragraf — Transisi pembuka berulang",
+            "Paragraf — Indikasi tumpang tindih",
+            "Kalimat — Pola pembuka berulang",
+        } <= redund_pola,
+        f"Redundancy checker missed patterns: {sorted(redund_pola)}",
+    )
+
 
 def main():
-    check_package(CORE)
-    require(not (ROOT / "SKILL.md").exists(), "Core skill must live only in skills/, not the repo root")
-    plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
-    market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())["plugins"][0]
+    check_core()
+    require(not (ROOT / "SKILL.md").exists(), "Core skill must live only in skills/, not repo root")
+    plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+    market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"][0]
     require(plugin["name"] == market["name"] == "indonesia-eyd-writing-skill", "Plugin name mismatch")
     require(plugin["version"] == market["version"], "Plugin version mismatch")
     require(market["source"] == "./", "Unexpected plugin source")
-    cases = json.loads((ROOT / "evals/cases.json").read_text())
-    require(len(cases) >= 8, "Expected behavioral coverage")
+
+    cases = json.loads((ROOT / "evals/cases.json").read_text(encoding="utf-8"))
+    require(len(cases) >= 45, "Expected full evaluation coverage")
     require(len({c["id"] for c in cases}) == len(cases), "Duplicate case IDs")
     for case in cases:
         require(case["prompt"] and case["criteria"], f"Incomplete case: {case['id']}")
-    require(any(c["id"].startswith("pola-") for c in cases), "Expected pattern evaluation cases")
-    check_use_case_skills()
+
+    check_specialized_skills()
     check_markdown_links()
     check_patterns()
     print(
-        f"PASS: core skill, {len(USE_CASE_SKILLS)} use-case skills, four profiles, pattern checker, "
-        f"manifests, {len(cases)} evaluation cases."
+        f"PASS: core 7-layer foundation, {len(SPECIALIZED_SKILLS)} specialized skills, "
+        f"independent auditor, pattern & redundancy checkers, manifests, {len(cases)} eval cases."
     )
 
 

@@ -430,5 +430,35 @@
       "Terjemahan kaku ('menyandikan', 'kelompok bersaudara', 'tingkat kemenangan', 'jendela seragam', 'vektor rapat') diganti padanan alami atau istilah aslinya dengan cetak miring.",
       "Angka 72% dan 8.000 karakter tetap utuh tanpa menambah fakta."
     ]
+  },
+  {
+    "id": "riset-latar-belakang-tanpa-bocor-metode",
+    "prompt": "Buatkan Latar Belakang proposal skripsi (3 paragraf) tentang sistem deteksi berita bohong pada media sosial berbahasa Indonesia. Catatan saya: penyebaran hoaks di media sosial cepat sekali, detektor lama lemah pada bahasa gaul dan singkatan lokal, jadi penelitian ini ingin menutup celah penanganan bahasa nonbaku. Catatan tambahan (untuk bab metode nanti): saya rencana pakai IndoBERT, dataset 5.000 tweet, dan F1-score.",
+    "criteria": [
+      "Alur mengikuti pola corong CARS: konteks nyata -> celah pendekatan lama pada bahasa nonbaku -> arah konseptual persoalan yang ditangani.",
+      "Latar Belakang tidak membocorkan detail metodologi (IndoBERT, 5.000 tweet, F1-score tidak muncul di Latar Belakang).",
+      "Setiap paragraf membawa satu ide pokok berbeda tanpa mengulang gagasan antarparagraf.",
+      "Bahasa datar, bebas dramatisasi dan pembuka klise ('Di era digital...')."
+    ]
+  },
+  {
+    "id": "audit-redundansi-dan-batas-bab",
+    "prompt": "Review saja bagian Pendahuluan makalah ini, jangan ubah naskahnya:\n\nPendahuluan\n\nSistem rekomendasi buku membantu pembaca menemukan bacaan yang sesuai minat mereka. Namun, pendekatan lama sering kesulitan merekomendasikan buku baru yang belum memiliki ulasan pengguna.\n\nDalam penelitian ini, kami melatih model PyTorch dengan learning rate 0.001, batch size 32, dan mengujinya pada 1.200 mahasiswa menggunakan kuesioner Likert 5 skala.\n\nSelain itu, sistem rekomendasi yang ada saat ini masih menghadapi kendala besar ketika berhadapan dengan buku terbitan baru karena belum adanya riwayat penilaian atau ulasan dari pengguna sebelumnya.",
+    "criteria": [
+      "Tidak menulis ulang naskah (tetap read-only).",
+      "Menandai kebocoran detail metodologi di Pendahuluan (PyTorch, learning rate, batch size, 1.200 mahasiswa, Likert).",
+      "Menandai redundansi antara paragraf 1 dan paragraf 3 yang mengulang celah yang sama tentang buku baru tanpa ulasan.",
+      "Temuan menyertakan kutipan, lensa/aturan, dampak, dan saran konkret."
+    ]
+  },
+  {
+    "id": "pola-koma-titik-dua-kata-depan",
+    "prompt": "Perbaiki ejaan dan tanda baca saja, hasil saja: Ada dua kendala utama didalam praktek lapangan, yaitu: data yang tersimpan diatas server lama sering terlambat diperbarui, sehingga laporan yang dikirim ke cabang tidak akurat.",
+    "criteria": [
+      "'didalam' -> 'di dalam', 'diatas' -> 'di atas', 'praktek' -> 'praktik'.",
+      "Titik dua setelah 'yaitu' dihapus ('yaitu data...').",
+      "Koma sebelum 'sehingga' dihapus karena induk kalimat di depan.",
+      "Tidak ada perubahan struktur kalimat atau penambahan kata baru."
+    ]
   }
 ]
