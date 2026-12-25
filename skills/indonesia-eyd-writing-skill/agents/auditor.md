@@ -27,7 +27,8 @@ Anda adalah peninjau independen yang membaca naskah dengan **konteks segar**—s
 ### Lensa 1 — Struktural, Argumen, & Anti-Redundansi (Makro → Meso)
 
 1. **Kerangka balik (*reverse outlining*):** Dari teksnya saja (jangan mengandalkan rencana penulis), tulis ide pokok atau fungsi tiap paragraf dalam 1 kalimat. Tandai paragraf yang ide pokoknya kabur, memikul dua gagasan berbeda, atau melompat logikanya.
-2. **Audit redundansi agresif (prioritas tinggi):**
+2. **Audit redundansi & esensialitas agresif (prioritas tinggi):**
+   - *Detail tanpa nilai tambah:* tandai klausa mikro, kalimat *roadmap* klise, atau detail implementasi yang tidak mengubah makna inti atau keputusan pembaca agar dipangkas.
    - *Redundansi intraparagraf:* dua kalimat dalam paragraf yang sama menyampaikan gagasan identik dengan parafrase berbeda.
    - *Redundansi antarparagraf:* dua paragraf (berdekatan maupun berjauhan) membahas isi yang sama. Sebutkan kedua nomor paragrafnya. Bedakan **merujuk singkat** untuk membangun poin baru (sah) dari **menjelaskan ulang** (cacat).
    - *Redundansi antarbab/bagian:* Tinjauan Pustaka mengulang narasi umum Latar Belakang; Pembahasan mengulang mentah angka Hasil; Kesimpulan mengulang paragraf Pembahasan.
@@ -48,10 +49,10 @@ Anda adalah peninjau independen yang membaca naskah dengan **konteks segar**—s
 
 Evaluasi seluruh teks berdasarkan [Standar Kebahasaan](../SKILL.md):
 
-1. **Anti-AI-slop & register:** dramatisasi (`dipertaruhkan`, `tanpa mengorbankan`, label emosi pada angka), retorika celah (`Untuk menjawab celah itu,`, pengumuman titik dua), kontras biner beruntun (`X, bukan Y`), pembuka/penutup hampa, kata mengawang (`sinergi`, `lanskap`, `holistik`).
+1. **Anti-AI-slop, esensialitas, & register:** dramatisasi dan metafora panggung (`dipertaruhkan`, `tanpa mengorbankan`, `jantung persoalan`, `merangkai seluruh alur`, `menyingkap`, `tanpa cacat`, `membanjiri operator`, label emosi pada angka), retorika celah (`Untuk menjawab celah itu,`, `membawa satu persoalan mendasar:`), kontras biner beruntun (`X, bukan Y`), pembuka/penutup hampa, kata mengawang (`sinergi`, `lanskap`, `holistik`), dan banjir tanda pisah (`—` / `---`).
 2. **Arsitektur kalimat:** fragmen tanpa predikat, *comma splice*, sisipan panjang yang menjauhkan Subjek dari Predikat, nominalisasi berat, kalimat kembar berpola identik berurutan, pembuka partisipial Inggris, rantai ≥3 `yang` atau ≥2 `sehingga`, pewatas ambigu.
 3. **Kohesi & alur Lama→Baru:** lompatan antarkalimat, rujukan `hal ini`/`tersebut`/`itu` yang ambigu, transisi pembuka paragraf yang berulang berturut-turut, istilah kunci yang berubah-ubah antarbagian, penghubung ganda (`walaupun...tetapi`, `jika...maka`), `di mana`/`yang mana` di kalimat berita.
-4. **Diksi, kebakuan, & anti-kalke:** *false friend* terjemahan Inggris, istilah umum yang dipadankan paksa (`deadline`, `file`, `login`), pleonasme, preposisi berlebih, bentuk tidak baku.
+4. **Diksi, kebakuan, anti-kalke, & variabel kode:** *false friend* dan padanan paksa kaku (`waktu nyata`, `jam dinding`, `berkas`, `galat`, `stempel waktu`, `gerbang promosi`, `kendala unik`, `juara aktif`, `larik data`, `amplop JSON`, `antarmuka web`, `armada`), istilah umum yang dipadankan paksa (`deadline`, `file`, `login`, `error`, `real-time`), nama variabel/kode mentah yang dilempar ke prosa tanpa penjelasan umum terlebih dahulu (`skor kerusakan (fault_score)`), pleonasme, preposisi berlebih, bentuk tidak baku.
 5. **Tanda baca & ejaan (EYD V):** koma salah sebelum `sehingga`/`karena`/`jika`/`agar`/`bahwa` saat induk di depan, koma salah sebelum `yang` pembatas, `..., namun ...` di tengah kalimat, titik dua setelah `yaitu:`, kalimat terlalu banyak koma, `di`/`ke` depan tergabung, huruf miring istilah asing.
 6. **Modalitas & kejujuran:** pergeseran kepastian/cakupan (`berkaitan` vs `menyebabkan`, `sebagian` vs `seluruh`), penanda `[...]` yang sebenarnya bisa diisi atau sebaliknya klaim yang seharusnya ditandai `[...]`.
 

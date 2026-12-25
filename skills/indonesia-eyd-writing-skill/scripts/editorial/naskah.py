@@ -208,8 +208,62 @@ DRAMATIC_PHRASES = [
     "secara dramatis",
     "mengubah segalanya",
     "lompatan besar",
+    "persoalan mendasar",
+    "pertanyaan mendasar",
+    "jantung persoalan",
+    "tanpa cacat",
+    "berhasil tertangkap",
+    "membanjiri operator",
+    "merangkai seluruh",
+    "menyingkap",
+    "mengubah lanskap",
 ]
 DRAMATIC = re.compile("|".join(re.escape(phrase) for phrase in DRAMATIC_PHRASES), re.IGNORECASE)
+
+CALQUE_CHECKS = [
+    (
+        re.compile(r"\b(?:waktu\s+nyata|jam\s+dinding)\b", re.IGNORECASE),
+        "Padanan paksa untuk 'real-time'/'wall-clock'; gunakan '*real-time*' atau 'waktu aktual'.",
+    ),
+    (
+        re.compile(r"\bstempel\s+waktu\b", re.IGNORECASE),
+        "Kalke harfiah untuk 'timestamp'; gunakan '*timestamp*' atau 'waktu pencatatan'.",
+    ),
+    (
+        re.compile(r"\bgerbang\s+promosi\b", re.IGNORECASE),
+        "Kalke harfiah untuk 'promotion gate'; gunakan '*gate* promosi' atau 'syarat promosi'.",
+    ),
+    (
+        re.compile(r"\bkendala\s+(?:unik|duplikasi)\b", re.IGNORECASE),
+        "'kendala' berarti hambatan (salah serap dari 'constraint'); gunakan 'aturan unik' atau 'risiko duplikasi'.",
+    ),
+    (
+        re.compile(r"\bjuara\s+aktif\b", re.IGNORECASE),
+        "Kalke harfiah untuk 'active champion'; gunakan 'model produksi aktif'.",
+    ),
+    (
+        re.compile(r"\blarik\s+data\b", re.IGNORECASE),
+        "Kalke kaku; gunakan '*array*' atau 'data kolumnar'.",
+    ),
+    (
+        re.compile(r"\bamplop\s+JSON\b", re.IGNORECASE),
+        "Kalke harfiah untuk 'JSON envelope'; gunakan 'format JSON' atau 'pesan JSON'.",
+    ),
+    (
+        re.compile(r"\bantarmuka\s+web\b", re.IGNORECASE),
+        "Padanan kaku di teks teknis; pertimbangkan '*web UI*' atau 'tampilan web'.",
+    ),
+    (
+        re.compile(r"\b(?:masuk\s+log|klastering\s+daring|tingkat\s+kemenangan|tumpang\s+tindih\s+token)\b", re.IGNORECASE),
+        "Padanan paksa/kalke istilah teknis; gunakan istilah lazimnya ('*login*', 'klastering bertahap (*online*)', '*win rate*', 'irisan token').",
+    ),
+    (
+        re.compile(r"\banggaran\s+(?:maksimum\s+)?alert\b", re.IGNORECASE),
+        "'anggaran' bermakna dana; gunakan 'batas/kuota maksimum *alert*'.",
+    ),
+]
+
+EM_DASH = re.compile(r"—|(?<!-)---(?!-)")
 
 TRANSITION_OPENER = re.compile(
     r"^(Selain itu|Oleh karena itu|Oleh sebab itu|Dengan demikian|Di sisi lain|Selanjutnya|Lebih lanjut|Di samping itu|Namun|Akan tetapi|Sebaliknya|Akibatnya),",
@@ -497,6 +551,25 @@ def check_lines(lines):
                 match.start(),
                 match.end(),
                 "Frasa bernada dramatis atau retoris; nyatakan mekanisme, arah perubahan, atau fakta secara datar.",
+            )
+        for regex, saran in CALQUE_CHECKS:
+            for match in regex.finditer(line):
+                add(
+                    "Diksi — Kalke atau padanan paksa",
+                    "saran",
+                    match.start(),
+                    match.end(),
+                    saran,
+                )
+        em_dashes = list(EM_DASH.finditer(line))
+        if len(em_dashes) >= 3:
+            match = em_dashes[2]
+            add(
+                "Tanda Baca — Tanda pisah berlebih",
+                "saran",
+                match.start(),
+                match.end(),
+                f"Satu paragraf memuat {len(em_dashes)} tanda pisah ('—'/'---'); kurangi pemakaian sisipan atau pecah menjadi kalimat baru.",
             )
         for match in MISSING_SPACE_AFTER_DOT.finditer(line):
             add(

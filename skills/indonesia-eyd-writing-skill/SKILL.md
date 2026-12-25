@@ -32,19 +32,23 @@ Penyakit paling sering pada tulisan AI adalah **berputar-putar**: paragraf baru 
 
 ---
 
-## 2. Nada Alami, Register, & Anti-AI-Slop
+## 2. Nada Alami, Esensialitas, & Anti-AI-Slop
 
-Tulisan Indonesia yang baik mengandalkan **fakta, mekanisme, dan angka konkret**, bukan kata panggung atau basa-basi.
+Tulisan Indonesia yang baik mengandalkan **fakta, mekanisme, dan angka konkret**, bukan kata panggung, basa-basi, atau detail mikro yang tidak menambah makna.
+
+- **Tulis hanya yang esensial:** jika sebuah rincian, klausa pembuka, atau kalimat *roadmap* dihapus dan maknanya tidak berubah bagi pembaca (mis. `"lewat satu perintah"` sesudah menyebut Terraform, atau kalimat yang sekadar membacakan ulang daftar subbab), pangkas.
+- **Batasi tanda pisah (`—` / `---`):** menebar tanda pisah di hampir setiap paragraf adalah ciri mekanis tulisan AI; ganti dengan koma, tanda kurung, atau pecah menjadi kalimat baru.
 
 | Pola AI / Dramatis (Hindari di teks formal/kerja) | Versi Lugas & Alami |
 | --- | --- |
 | `Dalam era digital yang serba cepat...` / `Seiring perkembangan zaman...` | Mulai langsung dari fakta, masalah, atau pertanyaan konkret |
-| `Dalam praktik, korpus terus berkembang seiring waktu.` | `Koleksi dokumen nyata terus bertambah, misalnya arsip berita.` |
-| `ketepatan jawaban ikut dipertaruhkan` | `ketepatan jawaban dapat menurun` |
+| `membawa satu persoalan mendasar:` / `jantung persoalan` | Nyatakan masalahnya langsung tanpa panggung pembuka |
+| `merangkai seluruh alur` / `memetakan perjalanan data` / `menyingkap` | `menghubungkan tahap`, `menunjukkan alur data`, `menunjukkan` |
+| `membanjiri operator dengan alert palsu` / `terpenuhi tanpa cacat` | `memicu banyak *alert* palsu`, `seluruh kriteria terpenuhi` |
+| `berhasil tertangkap` / `ketepatan jawaban ikut dipertaruhkan` | `terdeteksi`, `ketepatan jawaban dapat menurun` |
 | `hemat waktu tanpa mengorbankan akurasi` | `lebih hemat waktu dengan akurasi tetap terjaga` |
 | `Penghematannya besar: waktu turun dari 65 jam menjadi 5 detik.` | `Waktu pencarian turun dari sekitar 65 jam menjadi 5 detik.` |
 | `Untuk menjawab celah itu, penelitian ini...` / `Celah inilah yang...` | `Penelitian ini mengembangkan X untuk menangani pembaruan tersebut.` |
-| `Terdapat satu tuntutan tambahan: setiap dokumen punya satu posisi.` | `Setiap dokumen menempati tepat satu posisi dalam hierarki.` |
 | `Perlu diketahui bahwa...` / `Pada dasarnya...` / `Secara umum...` | Hapus pembuka kosong; langsung masuk ke isi |
 | `Dengan demikian, dapat disimpulkan bahwa...` (tanpa deduksi baru) | Akhiri langsung dengan konsekuensi, batas, atau langkah berikut |
 | `sinergi`, `lanskap`, `ekosistem`, `paradigma`, `optimalisasi` (mengawang) | Sebut pelaku, tindakan, dan hasil konkret (`tim A dan B rapat tiap Senin`) |
@@ -105,9 +109,10 @@ Kalimat terasa berat saat melanggar cara pembaca memproses informasi (*Gopen & S
   - *Peluluhan K/P/S/T & imbuhan (Badan Bahasa):* huruf `k, p, s, t` diikuti vokal **wajib luluh** pada `meN-`/`peN-` (`memengaruhi`, `menerjemahkan`, `menaati`, `mengaitkan`, `menerapkan`, `mengonsumsi`, `memesona`); `peN-` + `l`/`r` → `pe-` (`pelepasan`, `perusakan`, `perajin`); `/c/` tidak luluh (`mencabut`, `mencontoh`); gugus konsonan tidak luluh pada `meN-` (`mengkritik`, `memprotes`, `memproses`, `memproduksi`), kecuali `/pr/` pada `peN-` (`pemroses`, `pemroduksi`); `ber-` → `be-` (`bekerja`, `beternak`).
   - *Bentuk terikat serangkai & ungkapan idiomatis:* tulis serangkai `pascasarjana`, `prasyarat`, `nonformal`, `nonbaku`, `subbab`, `subsistem`, `antarkalimat` (tanda hubung `-` hanya sebelum kapital/singkatan: `non-Indonesia`, `antar-RT`). Pada ragam resmi, jaga pasangan idiomatis utuh: `sesuai dengan`, `berkaitan dengan`, `bergantung pada`, `terdiri atas`.
 - **Pasangan kata tertukar:** `dari` (asal/bahan) vs `daripada` (perbandingan); `kepada` (penerima) vs `terhadap` (sasaran); `pukul` (waktu) vs `jam` (durasi); `kebijakan` (policy) vs `kebijaksanaan` (wisdom); `saya` (tunggal) vs `kami` (kelompok tanpa pembaca) vs `kita` (melibatkan pembaca).
-- **Istilah umum & anti-kalke (*false friend*):**
-  - Pertahankan istilah Inggris yang sudah umum dipakai pembaca (`login`, `email`, `file`, `link`, `download`, `upload`, `update`, `error`, `meeting`, `deadline`, `feedback`, `review`, `draft`, `template`, `dashboard`, `online`, `software`). Jangan padankan paksa menjadi `masuk log`, `surel`, atau `tenggat` bila pembaca sehari-hari tidak memakainya.
-  - **Jangan terjemahkan istilah teknis secara harfiah bila asing atau menggeser makna:** `online clustering` → `klastering bertahap (*online*)` (bukan *klastering daring*); `encode` → `memetakan ke vektor` (bukan *menyandikan*); `win rate` → `*win rate*` (bukan *tingkat kemenangan*); `token overlap` → `irisan/kecocokan token` (bukan *tumpang tindih token*).
+- **Istilah umum, anti-kalke (*false friend*), & penulisan variabel kode:**
+  - Pertahankan istilah Inggris yang sudah umum dipakai pembaca teknis (`login`, `email`, `file`, `link`, `download`, `upload`, `update`, `error`, `timestamp`, `real-time`, `request`, `web UI`, `meeting`, `deadline`, `feedback`, `review`, `draft`, `template`, `dashboard`, `online`, `software`). Jangan padankan paksa menjadi `masuk log`, `surel`, `berkas`, `galat`, `stempel waktu`, `waktu nyata`, `jam dinding`, atau `antarmuka web` bila terasa kaku atau mengawang.
+  - **Jangan terjemahkan istilah teknis secara harfiah bila asing atau menggeser makna:** `online clustering` → `klastering bertahap (*online*)` (bukan *klastering daring*); `encode` → `memetakan ke vektor` (bukan *menyandikan*); `win rate` → `*win rate*` (bukan *tingkat kemenangan*); `token overlap` → `irisan/kecocokan token` (bukan *tumpang tindih token*); `promotion gate` → `*gate* promosi`/`syarat promosi` (bukan *gerbang promosi*); `unique constraint` → `aturan unik` (bukan *kendala unik*); `active champion` → `model produksi aktif` (bukan *juara aktif*); `JSON envelope` → `format JSON` (bukan *amplop JSON*); `fleet` (untuk sensor/perangkat) → `seluruh sensor` (bukan *armada*).
+  - **Konsep umum dulu, nama variabel di dalam kurung:** saat menyebut nama variabel, kolom, status, atau simbol kode di prosa, jelaskan dulu maknanya dalam bahasa manusia baru letakkan kodenya di kurung bila perlu (`skor peluang kerusakan (\`fault_score\`)`, `ID sensor (\`moteid\`)`, `layak pakai (\`pass\`)`). Buang sintaks internal (`UPDATE`, `ON CONFLICT`, hash mentah) dari prosa jika tidak menambah pemahaman pembaca.
   - Pecah tumpukan 4+ kata benda/sifat ala frasa Inggris menggunakan `dengan`, `pada`, atau `untuk`.
   - Tulis istilah asing yang belum diserap dengan *huruf miring* (EYD V) dan jelaskan sekali saat pertama muncul bila pembaca mungkin belum mengenalnya.
 

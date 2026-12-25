@@ -160,6 +160,8 @@ def check_patterns():
         (7, r"Proses selesai \parencite{manning2008ir}.Corpus2Skill mulai berjalan."),
         (8, ""),
         (9, "Ketepatan jawaban ikut dipertaruhkan tanpa mengorbankan akurasi."),
+        (10, ""),
+        (11, "Data diputar 60 kali lebih cepat dari waktu nyata dengan stempel waktu dan gerbang promosi—tanpa jeda—serta kendala unik—di basis data."),
     ])
     multiline_pola = {item["pola"] for item in multiline}
     require(
@@ -167,8 +169,10 @@ def check_patterns():
             "Tanda Baca — Koma sebelum 'yang'",
             "Tanda Baca — Tanpa spasi setelah titik",
             "Ragam — Frasa dramatis atau retoris",
+            "Diksi — Kalke atau padanan paksa",
+            "Tanda Baca — Tanda pisah berlebih",
         } <= multiline_pola,
-        f"Multiline/dramatic checker missed patterns: {sorted(multiline_pola)}",
+        f"Multiline/dramatic/calque checker missed patterns: {sorted(multiline_pola)}",
     )
     require("Konjungsi — 'Sehingga' di awal kalimat" not in multiline_pola, "False positive sehingga-awal on wrapped line")
 
